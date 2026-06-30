@@ -9,7 +9,7 @@ const PrivacyPolicy = () => {
   return (
     <main className="min-h-screen bg-[#0d0e12] text-gray-300 py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
-        <Link href="/" className="text-purple-500 hover:text-purple-400 text-sm font-medium flex items-center gap-2 mb-8 transition-colors">
+        <Link href="/" className="text-yellow-500 hover:text-yellow-400 text-sm font-medium flex items-center gap-2 mb-8 transition-colors">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
@@ -23,13 +23,13 @@ const PrivacyPolicy = () => {
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">1. Introduction</h2>
             <p className="leading-relaxed">
-              Welcome to <strong>Native Crush</strong>. We value your learning experience above all else. This Privacy Policy informs you about our stance on data collection and privacy while using our platform.
+              Welcome to <strong>Script Crush</strong>. We value your learning experience above all else. This Privacy Policy informs you about our stance on data collection and privacy while using our platform.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">2. Data Collection</h2>
-            <p className="leading-relaxed text-purple-400 font-medium">
+            <p className="leading-relaxed text-orange-400 font-medium">
               We do not collect, store, or process any personal data from our users.
             </p>
             <p className="leading-relaxed mt-2">

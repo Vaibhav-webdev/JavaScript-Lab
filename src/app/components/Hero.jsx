@@ -22,9 +22,9 @@ const staggerContainer = {
     },
 };
 
-const BLUE = '#3b82f6'; // Custom Blue
-const PURPLE = '#a855f7'; // Custom Purple
-const INDIGO = '#7c3aed';
+const YELLOW = '#eab308'; // Custom Yellow (Tailwind Yellow-500)
+const ORANGE = '#f97316'; // Custom Orange (Tailwind Orange-500)
+const RED = '#ef4444';    // Custom Red (Tailwind Red-500)
 
 export default function Hero() {
     const router = useRouter()
@@ -46,7 +46,7 @@ export default function Hero() {
                 >
                     {/* Pill Badge */}
                     <div variants={fadeInUp} className="self-center lg:self-start">
-                        <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-zinc-900 border border-zinc-800 text-orange-400 backdrop-blur-sm shadow-inner">
+                        <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-orange-800/10 border border-orange-800/30 text-orange-400 backdrop-blur-sm shadow-inner">
                             <Sparkles className="w-4.5 h-4.5 text-orange-400 animate-pulse" />
                             Interactive • Hands-on • Real Projects
                         </span>
@@ -57,8 +57,8 @@ export default function Hero() {
                         variants={fadeInUp}
                         className="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1]"
                     >
-                        Master <span className="bg-gradient-to-r from-purple-400 to-indigo-500 bg-clip-text text-transparent">NextJS.</span> <br />
-                        <span className="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">Build anything.</span>
+                        Build <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">Projects.</span> <br />
+                        <span className="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">Master JavaScript.</span>
                     </h1>
 
                     {/* Subtitle Description */}
@@ -66,7 +66,7 @@ export default function Hero() {
                         variants={fadeInUp}
                         className="text-zinc-400 text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed"
                     >
-                        Stop watching endless tutorials. Dive straight into a production-ready Next.js project where you master Server Components, App Router, and API Routes by writing real code. Our zero-setup, in-browser IDE lets you build, debug, and deploy real full-stack web apps instantly.
+                        No more tutorial hell. Drop the endless videos and dive straight into production-ready JavaScript projects. You’ll master core concepts like Promises, Event Loop, and Fetch APIs by writing clean, real-world code. With our zero-setup, in-browser IDE, you can build, test, and preview your vanilla JS and Node.js apps instantly.
                     </p>
 
                     {/* Action Buttons with Hover Effects */}
@@ -76,8 +76,8 @@ export default function Hero() {
                     >
                         <button onClick={() => {
                             router.push("/learn")
-                        }} className="group relative inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-purple-900/40 overflow-hidden">
-                            Start Learning
+                        }} className="group relative inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-yellow-900/40 overflow-hidden">
+                            Let's Master
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-white/0 via-white/10 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
                         </button>
@@ -125,11 +125,11 @@ export default function Hero() {
                             rx="54"
                             ry="20"
                             fill="none"
-                            stroke={BLUE}
+                            stroke={ORANGE}
                             strokeOpacity={0.55}
                             strokeWidth={1.5}
                         />
-                        <circle cx="114" cy="60" r="3" fill={BLUE} />
+                        <circle cx="114" cy="60" r="3" fill={ORANGE} />
                     </svg>
 
                     {/* Orbit 2 */}
@@ -144,11 +144,11 @@ export default function Hero() {
                                 rx="54"
                                 ry="20"
                                 fill="none"
-                                stroke={INDIGO}
+                                stroke={RED}
                                 strokeOpacity={0.45}
                                 strokeWidth={1.5}
                             />
-                            <circle cx="114" cy="60" r="3" fill={INDIGO} />
+                            <circle cx="114" cy="60" r="3" fill={RED} />
                         </g>
                     </svg>
 
@@ -164,11 +164,11 @@ export default function Hero() {
                                 rx="54"
                                 ry="20"
                                 fill="none"
-                                stroke={PURPLE}
+                                stroke={ORANGE}
                                 strokeOpacity={0.45}
                                 strokeWidth={1.5}
                             />
-                            <circle cx="114" cy="60" r="3" fill={PURPLE} />
+                            <circle cx="114" cy="60" r="3" fill={ORANGE} />
                         </g>
                     </svg>
 
@@ -177,8 +177,8 @@ export default function Hero() {
                         className="absolute inset-0 w-full h-full z-10"
                         viewBox="0 0 120 120"
                     >
-                        <circle cx="60" cy="60" r="7" fill={INDIGO} />
-                        <circle cx="60" cy="60" r="3" fill={BLUE} />
+                        <circle cx="60" cy="60" r="7" fill={YELLOW} />
+                        <circle cx="60" cy="60" r="3" fill={ORANGE} />
                     </svg>
                 </div>
             </div>
@@ -193,10 +193,10 @@ export default function Hero() {
             >
                 {[
                     // 1. हर ऑब्जेक्ट में एक यूनिक 'borderColor' क्लास जोड़ दी है 🔥
-                    { icon: Terminal, metric: "20+", label: "HANDS-ON LABS", desc: "Real projects to build", color: "#f97316", borderColor: "border-l-orange-400" },
-                    { icon: Code, metric: "100+", label: "PRACTICE CHALLENGES", desc: "Test your skills", color: "#3b82f6", borderColor: "border-l-blue-400" },
-                    { icon: Users, metric: "50K+", label: "HAPPY DEVELOPERS", desc: "Learning & growing", color: "#a855f7", borderColor: "border-l-purple-400" },
-                    { icon: CheckCircle, metric: "100%", label: "BEGINNER FRIENDLY", desc: "From zero to hero", color: "#10b981", borderColor: "border-l-emerald-400" }
+                    { icon: Terminal, metric: "30+", label: "JS MINI-PROJECTS", desc: "Build from scratch", color: "#f97316", borderColor: "border-l-orange-400" },
+                    { icon: Code, metric: "150+", label: "JS CHALLENGES", desc: "Master loops to logic", color: "#3b82f6", borderColor: "border-l-blue-400" },
+                    { icon: Users, metric: "50K+", label: "HAPPY DEVELOPERS", desc: "Coding zero to hero", color: "#f87171", borderColor: "border-l-red-400" },
+                    { icon: CheckCircle, metric: "0", label: "FRAMEWORK REQUIRED", desc: "Pure Vanilla JS focus", color: "#10b981", borderColor: "border-l-emerald-400" }
                 ].map((stat, idx) => (
                     <motion.div
                         key={idx}

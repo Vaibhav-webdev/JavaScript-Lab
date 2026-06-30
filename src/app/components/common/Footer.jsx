@@ -8,7 +8,7 @@ const Footer = () => {
 
   return (
     // Semantic <footer> tag
-    <footer className="bg-[#0d0e12] border-t border-gray-800 pt-10 pb-8" aria-labelledby="footer-heading">
+    <footer className="bg-[#12120d] border-t border-orange-800/20 pt-10 pb-8" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">Footer</h2>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,11 +22,11 @@ const Footer = () => {
           >
             <Image
               src={logoImg}
-              alt="Native Crush Logo"
+              alt="Script Crush Logo"
               priority
               className="h-8 w-auto md:h-12"
             />
-            <span className="text-white font-bold text-2xl lg:text-3xl tracking-wide">Native Crush</span>
+            <span className="text-white font-bold text-2xl lg:text-3xl tracking-wide">Script Crush</span>
           </Link>
 
           {/* Mission Text - Margin top (mt-4) aur max-width di hai taaki text center me achha dikhe */}
@@ -39,7 +39,7 @@ const Footer = () => {
         {/* Bottom Bar: Copyright and Divider */}
         <div className="mt-10 pt-8 border-t border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-500 text-center sm:text-left">
-            © {currentYear} Native Crush. All rights reserved.
+            © {currentYear} Script Crush. All rights reserved.
           </p>
 
           <div className="flex gap-6 text-xs lg:text-sm text-gray-500">

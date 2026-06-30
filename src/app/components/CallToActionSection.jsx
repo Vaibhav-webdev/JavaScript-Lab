@@ -9,21 +9,21 @@ const CallToAction = () => {
   return (
     <section className="bg-[#060608] w-full py-18 px-4 flex justify-center">
       {/* Main Container - max-width set kiya hai for larger screens */}
-      <div className="relative w-full max-w-6xl bg-[#121214] border border-gray-900 rounded-2xl p-8 md:p-14 overflow-hidden flex flex-col md:flex-row items-center gap-12 md:gap-20">
+      <div className="relative w-full max-w-6xl bg-[#121214] border border-orange-900/20 rounded-2xl p-8 md:p-14 overflow-hidden flex flex-col md:flex-row items-center gap-12 md:gap-20">
         
         {/* Background Ambient Glow - Performance friendly CSS glow */}
-        <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-purple-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-orange-600/10 rounded-full blur-[100px] pointer-events-none"></div>
 
         {/* Left Side: Graphic/Icon */}
         <div className="relative flex-shrink-0 flex justify-center items-center mt-8 lg:mt-0">
           {/* Outer glowing border/shape */}
           <div className="relative w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
              {/* Decorative lines (Reticle style) */}
-             <div className="absolute inset-0 border border-purple-500/20 rounded-3xl rotate-45 transform transition-transform hover:rotate-90 duration-700 ease-in-out"></div>
+             <div className="absolute inset-0 border border-yellow-500/20 rounded-3xl rotate-45 transform transition-transform hover:rotate-90 duration-700 ease-in-out"></div>
              
              {/* Center Cube SVG */}
              <svg 
-              className="w-20 h-20 md:w-28 md:h-28 text-white z-10 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)]" 
+              className="w-20 h-20 md:w-28 md:h-28 text-white z-10 drop-shadow-[0_0_15px_rgba(249,115,22,0.4)]" 
               viewBox="0 0 24 24" 
               fill="none" 
               stroke="currentColor" 
@@ -43,18 +43,18 @@ const CallToAction = () => {
           </p>
           
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 tracking-tight leading-tight">
-            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-600">NextJS</span> journey<br className="hidden md:block" /> starts now.
+            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-600">JavaScript</span> journey<br className="hidden md:block" /> starts now.
           </h2>
           
           <p className="text-gray-400 text-base md:text-lg mb-8 max-w-md mx-auto md:mx-0">
-            Join thousands of developers learning React the modern, practical way.
+            Join thousands of developers learning JavaScript the modern, practical way.
           </p>
           
           {/* Buttons Container */}
           <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
             <button onClick={() => {
               router.push("/learn")
-            }} className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-purple-900/40 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 group">
+            }} className="w-full sm:w-auto bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 cursor-pointer transition-all duration-200 active:scale-[0.97] shadow-lg shadow-yellow-900/40 text-white font-semibold py-3 px-6 rounded-lg flex items-center justify-center gap-2 group">
               Start Learning Now
               <svg 
                 className="w-4 h-4 transform transition-transform group-hover:translate-x-1" 

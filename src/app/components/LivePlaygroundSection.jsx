@@ -99,7 +99,7 @@ body {
                 >
                     <motion.span
                         variants={fadeInUp}
-                        className="text-xs font-semibold tracking-widest uppercase text-purple-400 mb-3 block"
+                        className="text-xs font-semibold tracking-widest uppercase text-yellow-500 mb-3 block"
                     >
                         LIVE PLAYGROUND
                     </motion.span>
@@ -127,8 +127,8 @@ body {
                             "Export & share your work"
                         ].map((feature, index) => (
                             <div key={index} className="flex items-center space-x-3">
-                                <div className="flex-shrink-0 w-5 h-5 rounded-full border border-blue-500/30 bg-blue-500/10 flex items-center justify-center">
-                                    <Check className="w-3.5 h-3.5 text-blue-400" strokeWidth={3} />
+                                <div className="flex-shrink-0 w-5 h-5 rounded-full border border-orange-500/30 bg-orange-500/10 flex items-center justify-center">
+                                    <Check className="w-3.5 h-3.5 text-yellow-400" strokeWidth={3} />
                                 </div>
                                 <span className="text-zinc-300 font-medium text-sm sm:text-base">{feature}</span>
                             </div>

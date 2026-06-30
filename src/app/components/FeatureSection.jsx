@@ -16,8 +16,8 @@ const features = [
         icon: Terminal,
         title: "Live Code Editor",
         desc: "Write, run and test React code in our in-browser playground.",
-        color: "text-purple-400",
-        bgColor: "bg-purple-500/10",
+        color: "text-yellow-400",
+        bgColor: "bg-yellow-500/10",
         className: "md:col-span-1 lg:col-span-1"
     },
     {
@@ -40,8 +40,8 @@ const features = [
         icon: Zap,
         title: "Fix The Bug",
         desc: "The exact bugs interviewers use to reject you. Fix them under the clock, live on a call.",
-        color: "text-pink-400",
-        bgColor: "bg-pink-500/10",
+        color: "text-red-400",
+        bgColor: "bg-red-500/10",
         className: "md:col-span-1 lg:col-span-1.5"
     },
     {
@@ -75,7 +75,7 @@ export default function FeaturesSection() {
     return (
         <section id='features' className="w-full bg-[#060608] text-white py-20 sm:py-28 relative overflow-hidden">
             {/* Background Radial Glow Effect */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] sm:w-[1000px] h-[350px] sm:h-[500px] bg-purple-600/5 blur-[140px] rounded-full pointer-events-none" />
+            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] sm:w-[1000px] h-[350px] sm:h-[500px] bg-orange-600/5 blur-[140px] rounded-full pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
@@ -90,13 +90,13 @@ export default function FeaturesSection() {
 
                     transition={{ duration: 0.5 }}
 
-                    className="max-w-4xl mx-auto text-center mb-16 sm:mb-24"
+                    className="max-w-5xl mx-auto text-center mb-16 sm:mb-24"
 
                 >
 
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
 
-                        Everything you need to <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-500">master NextJS</span>
+                        Everything you need to <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">master JavaScript</span>
 
                     </h2>
 

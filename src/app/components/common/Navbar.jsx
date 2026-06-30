@@ -17,7 +17,7 @@ const Navbar = () => {
 
   return (
     // Changed background to match your exact deep black theme
-    <nav className="bg-[#030303] border-b border-gray-800 top-0 sticky z-50" aria-label="Main Navigation">
+    <nav className="bg-[#12110d] border-b border-yellow-800/40 top-0 sticky z-50" aria-label="Main Navigation">
       <div className="max-w-7xl mx-auto lg:px-4">
         <div className="flex justify-between items-center h-20 px-6 lg:px-10">
 
@@ -32,10 +32,10 @@ const Navbar = () => {
               />
               {/* Changed Logo text gradient from Purple/Indigo to Yellow/Orange */}
               <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent font-bold text-2xl tracking-wide">
-                Native<span className='text-white'> Crush</span>
+                Script<span className='text-white'> Crush</span>
               </span>
               <span className="bg-gray-800 text-xs text-gray-400 px-2 py-0.5 rounded-full border border-gray-700 ml-1">
-                v3.0
+                v2.0
               </span>
             </Link>
           </div>
@@ -47,7 +47,7 @@ const Navbar = () => {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-sm"
+                    className="text-gray-300 hover:text-orange-400 transition-colors duration-200 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-sm"
                   >
                     {link.name}
                   </Link>

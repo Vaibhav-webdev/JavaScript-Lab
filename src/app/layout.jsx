@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "React Labs - Master React",
-  description: "Learn React by building real-world projects.",
+  title: "JavaScript Labs - Master JavaScript",
+  description: "Learn JavsScript by building real-world projects.",
 };
 
 export default function RootLayout({ children }) {
