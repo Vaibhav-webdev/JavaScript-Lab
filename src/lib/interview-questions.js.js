@@ -3,742 +3,319 @@
 // Each question's buggyCode is shown in the editor on start.
 // check() functions test the user's edited code as a string.
 
-export const ALL_QUESTIONS = [
+export const ALL_QUESTIONS = 
+[
   // ─── EASY 1 ────────────────────────────────────────────────────────────────
   {
     id: 1,
-    title: "The Missing Key",
+    title: "The Vanishing Filter",
     difficulty: "EASY",
     timeLimit: 180,
-    tags: ["Lists", "Rendering"],
-    bugReport:
-      "Adding or removing items from the list causes unexpected re-renders. React throws a console warning about missing keys and list updates are visually glitchy.",
-    description:
-      "This component renders a list of JavaScript frameworks. When you remove items, React doesn't know which element to unmount. Find and fix the missing key bug so the list renders stably.",
-    buggyCode: `function App() {
-  const [frameworks, setFrameworks] = useState([
-    { id: 1, name: "React" },
-    { id: 2, name: "Vue" },
-    { id: 3, name: "Angular" },
-    { id: 4, name: "Svelte" },
-  ]);
+    tags: ["Arrays", "Methods"],
+    bugReport: "getEvenNumbers always returns undefined instead of the filtered array. The function runs without errors but produces no usable result.",
+    description: "forEach does not return a new array — it returns undefined. The code tries to use forEach like filter, collecting even numbers but losing the result. Replace forEach with filter to return the filtered array.",
+    buggyCode: `function getEvenNumbers(arr) {
+  const result = arr.forEach((num) => {
+    if (num % 2 === 0) {
+      return num;
+    }
+  });
+  return result;
+}
 
-  const remove = (id) => {
-    setFrameworks(frameworks.filter((f) => f.id !== id));
-  };
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8];
+console.log(getEvenNumbers(numbers)); // Expected: [2, 4, 6, 8], Actual: undefined`,
+    fixedCode: `function getEvenNumbers(arr) {
+  const result = arr.filter((num) => {
+    return num % 2 === 0;
+  });
+  return result;
+}
 
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-6 tracking-tight text-neutral-100">JS Frameworks</h3>
-      <ul className="space-y-3">
-        {frameworks.map((fw) => (
-          <li className="flex items-center justify-between p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800 hover:border-neutral-600 transition-colors">
-            <span className="text-lg font-medium text-neutral-200">{fw.name}</span>
-            <button
-              onClick={() => remove(fw.id)}
-              className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#1a1a1a] text-red-400 border border-neutral-800 hover:bg-red-950/30 hover:border-red-800 transition-all shadow-sm"
-            >
-              Remove
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}`,
-    fixedCode: `function App() {
-  const [frameworks, setFrameworks] = useState([
-    { id: 1, name: "React" },
-    { id: 2, name: "Vue" },
-    { id: 3, name: "Angular" },
-    { id: 4, name: "Svelte" },
-  ]);
-
-  const remove = (id) => {
-    setFrameworks(frameworks.filter((f) => f.id !== id));
-  };
-
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-6 tracking-tight text-neutral-100">JS Frameworks</h3>
-      <ul className="space-y-3">
-        {frameworks.map((fw) => (
-          <li
-            key={fw.id}
-            className="flex items-center justify-between p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800 hover:border-neutral-600 transition-colors"
-          >
-            <span className="text-lg font-medium text-neutral-200">{fw.name}</span>
-            <button
-              onClick={() => remove(fw.id)}
-              className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#1a1a1a] text-red-400 border border-neutral-800 hover:bg-red-950/30 hover:border-red-800 transition-all shadow-sm"
-            >
-              Remove
-            </button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}`,
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8];
+console.log(getEvenNumbers(numbers)); // [2, 4, 6, 8]`,
     tests: [
-      {
-        label: "Each list item has a key prop",
-        check: (code) =>
-          code.includes("key={fw.id}") ||
-          code.includes("key={f.id}") ||
-          (code.includes("key=") && code.includes(".id")),
-      },
-      {
-        label: "Key uses a unique ID, not array index",
-        check: (code) =>
-          !code.match(/key=\{[^}]*index[^}]*\}/) &&
-          !code.match(/key=\{i\}/) &&
-          (code.includes("key={fw.id}") || code.includes("key={f.id}")),
-      },
-      {
-        label: "map() still renders each framework name",
-        check: (code) => code.includes("fw.name") || code.includes("f.name"),
-      },
+      { label: "Uses filter instead of forEach", check: (code) => code.includes(".filter(") && !code.includes(".forEach(") },
+      { label: "filter callback returns a boolean condition", check: (code) => code.includes("num % 2 === 0") },
+      { label: "The result is returned from the function", check: (code) => code.includes("return result") },
     ],
   },
 
   // ─── EASY 2 ────────────────────────────────────────────────────────────────
   {
     id: 2,
-    title: "The Frozen Counter",
+    title: "The Object Identity Crisis",
     difficulty: "EASY",
     timeLimit: 180,
-    tags: ["State", "Immutability"],
-    bugReport:
-      "Clicking Increment doesn't update the displayed count. The UI stays frozen at 0 even though the handler fires. React is not detecting the state change.",
-    description:
-      "This counter component mutates state directly before calling setState, which means React sees the same object reference and skips re-rendering. Fix the immutability bug.",
-    buggyCode: `function App() {
-  const [state, setState] = useState({ count: 0, label: "Counter" });
+    tags: ["Objects", "Comparison"],
+    bugReport: "findUser always returns undefined even when the target user clearly exists in the array. The search never matches.",
+    description: "Two objects with the same properties are never === equal because they are different references in memory. The find callback compares the whole object. Fix it by comparing a primitive value like id instead.",
+    buggyCode: `function findUser(users, target) {
+  return users.find((user) => user === target);
+}
 
-  const increment = () => {
-    state.count += 1;
-    setState(state);
-  };
+const users = [
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" },
+  { id: 3, name: "Charlie" },
+];
 
-  const reset = () => {
-    state.count = 0;
-    setState(state);
-  };
+const target = { id: 2, name: "Bob" };
+console.log(findUser(users, target)); // Expected: { id: 2, name: "Bob" }, Actual: undefined`,
+    fixedCode: `function findUser(users, target) {
+  return users.find((user) => user.id === target.id);
+}
 
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <p className="text-base font-medium text-neutral-500 mb-1">{state.label}</p>
-      <h1 className="text-7xl font-extrabold tracking-tighter text-blue-400 mb-6">{state.count}</h1>
-      <div className="flex gap-4 justify-center">
-        <button
-          onClick={increment}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/20"
-        >
-          Increment
-        </button>
-        <button
-          onClick={reset}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-neutral-800 text-neutral-200 hover:bg-neutral-700 transition-all"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
-  );
-}`,
-    fixedCode: `function App() {
-  const [state, setState] = useState({ count: 0, label: "Counter" });
+const users = [
+  { id: 1, name: "Alice" },
+  { id: 2, name: "Bob" },
+  { id: 3, name: "Charlie" },
+];
 
-  const increment = () => {
-    setState({ ...state, count: state.count + 1 });
-  };
-
-  const reset = () => {
-    setState({ ...state, count: 0 });
-  };
-
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <p className="text-base font-medium text-neutral-500 mb-1">{state.label}</p>
-      <h1 className="text-7xl font-extrabold tracking-tighter text-blue-400 mb-6">{state.count}</h1>
-      <div className="flex gap-4 justify-center">
-        <button
-          onClick={increment}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/20"
-        >
-          Increment
-        </button>
-        <button
-          onClick={reset}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-neutral-800 text-neutral-200 hover:bg-neutral-700 transition-all"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
-  );
-}`,
+const target = { id: 2, name: "Bob" };
+console.log(findUser(users, target)); // { id: 2, name: "Bob" }`,
     tests: [
-      {
-        label: "State is never mutated directly",
-        check: (code) =>
-          !code.includes("state.count +=") && !code.includes("state.count ="),
-      },
-      {
-        label: "setState receives a new object literal",
-        check: (code) => code.includes("setState({") || code.includes("setState( {"),
-      },
-      {
-        label: "Spread operator preserves other state fields",
-        check: (code) => code.includes("...state"),
-      },
+      { label: "Compares by a primitive property (id), not the whole object", check: (code) => code.includes("user.id") && code.includes("target.id") },
+      { label: "Does not use === to compare two objects directly", check: (code) => !code.includes("user === target") },
+      { label: "Still uses find to search the array", check: (code) => code.includes(".find(") },
     ],
   },
 
   // ─── EASY 3 ────────────────────────────────────────────────────────────────
   {
     id: 3,
-    title: "The Ghost Input",
+    title: "The Coercion Trap",
     difficulty: "EASY",
     timeLimit: 180,
-    tags: ["Forms", "Controlled Components"],
-    bugReport:
-      "The search input is completely unresponsive. Users can click it and a cursor appears, but typing does nothing. The input is visually frozen.",
-    description:
-      "A controlled React input requires both a value prop AND an onChange handler. Without onChange, the input is read-only. Add the missing handler to unfreeze the search field.",
-    buggyCode: `function App() {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState([]);
+    tags: ["Type Coercion", "Equality"],
+    bugReport: "Passing the number 0 to checkAge returns 'Invalid age' instead of 'Age is 0'. The guard clause is incorrectly rejecting valid numeric input.",
+    description: "The == operator performs type coercion: 0 == '0' is true because JavaScript converts the number to a string before comparing. Use === for strict equality so that 0 !== '0'.",
+    buggyCode: `function checkAge(age) {
+  if (age == "0") {
+    return "Invalid age";
+  }
+  return "Age is " + age;
+}
 
-  const search = () => {
-    const data = ["Next.js", "Nuxt", "Remix", "Astro", "SvelteKit"];
-    setResults(
-      data.filter((d) => d.toLowerCase().includes(query.toLowerCase()))
-    );
-  };
+console.log(checkAge(0));      // Expected: "Age is 0",       Actual: "Invalid age"
+console.log(checkAge("0"));    // Expected: "Invalid age",     Actual: "Invalid age"
+console.log(checkAge(25));     // Expected: "Age is 25",      Actual: "Age is 25"`,
+    fixedCode: `function checkAge(age) {
+  if (age === "0") {
+    return "Invalid age";
+  }
+  return "Age is " + age;
+}
 
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-5 tracking-tight text-neutral-100">Framework Search</h3>
-      <div className="flex gap-3 mb-6">
-        <input
-          value={query}
-          placeholder="Search frameworks..."
-          className="py-3 px-4 flex-1 rounded-lg border border-neutral-600 bg-[#1a1a1a] text-neutral-100 focus:ring-2 focus:ring-violet-500 focus:border-violet-500 text-lg transition-all"
-        />
-        <button
-          onClick={search}
-          className="px-6 py-3 text-lg font-semibold rounded-lg bg-violet-600 text-white hover:bg-violet-700 transition-all shadow-md shadow-violet-500/10"
-        >
-          Search
-        </button>
-      </div>
-      <div className="space-y-3">
-        {results.map((r, i) => (
-          <div
-            key={i}
-            className="p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800 font-mono text-lg text-neutral-200"
-          >
-            • {r}
-          </div>
-        ))}
-      </div>
-      {results.length === 0 && query && <p className="text-lg text-neutral-400 italic">No results found.</p>}
-    </div>
-  );
-}`,
-    fixedCode: `function App() {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState([]);
-
-  const search = () => {
-    const data = ["Next.js", "Nuxt", "Remix", "Astro", "SvelteKit"];
-    setResults(
-      data.filter((d) => d.toLowerCase().includes(query.toLowerCase()))
-    );
-  };
-
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-5 tracking-tight text-neutral-100">Framework Search</h3>
-      <div className="flex gap-3 mb-6">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search frameworks..."
-          className="py-3 px-4 flex-1 rounded-lg border border-neutral-600 bg-[#1a1a1a] text-neutral-100 focus:ring-2 focus:ring-violet-500 focus:border-violet-500 text-lg transition-all"
-        />
-        <button
-          onClick={search}
-          className="px-6 py-3 text-lg font-semibold rounded-lg bg-violet-600 text-white hover:bg-violet-700 transition-all shadow-md shadow-violet-500/10"
-        >
-          Search
-        </button>
-      </div>
-      <div className="space-y-3">
-        {results.map((r, i) => (
-          <div
-            key={i}
-            className="p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800 font-mono text-lg text-neutral-200"
-          >
-            • {r}
-          </div>
-        ))}
-      </div>
-      {results.length === 0 && query && <p className="text-lg text-neutral-400 italic">No results found.</p>}
-    </div>
-  );
-}`,
+console.log(checkAge(0));      // "Age is 0"
+console.log(checkAge("0"));    // "Invalid age"
+console.log(checkAge(25));     // "Age is 25"`,
     tests: [
-      {
-        label: "Input has an onChange handler",
-        check: (code) => code.includes("onChange"),
-      },
-      {
-        label: "onChange updates the query state",
-        check: (code) => code.includes("setQuery") && code.includes("onChange"),
-      },
-      {
-        label: "Input reads from e.target.value",
-        check: (code) =>
-          code.includes("e.target.value") || code.includes("event.target.value"),
-      },
+      { label: "Uses strict equality (===) instead of loose (==)", check: (code) => code.includes("===") && !code.includes("==") },
+      { label: "The string \"0\" is still used in the comparison", check: (code) => code.includes('"0"') || code.includes("'0'") },
+      { label: "Function still returns the age string for valid input", check: (code) => code.includes("Age is " + age) },
     ],
   },
 
   // ─── MEDIUM 1 ──────────────────────────────────────────────────────────────
   {
     id: 4,
-    title: "The Stale Closure",
+    title: "The Closure Loop",
     difficulty: "MEDIUM",
     timeLimit: 300,
-    tags: ["Closures", "Functional Updates"],
-    bugReport:
-      "Clicking 'Add 3' only increments the count by 1 instead of 3. Each individual click works fine, but when increment() is called three times in one handler, only the last update survives.",
-    description:
-      "All three increment() calls inside addThree() close over the same stale count value. Each call schedules setCount(0 + 1), so they collapse into a single update. Use the functional update form to fix this.",
-    buggyCode: `function App() {
-  const [count, setCount] = useState(0);
+    tags: ["Closures", "Scoping"],
+    bugReport: "All three functions returned by createCounters print 3 instead of 0, 1, and 2 respectively. Each closure captures the same final value of i.",
+    description: "var is function-scoped, not block-scoped. All three closures share the same i variable which equals 3 after the loop ends. Change var to let so each iteration gets its own block-scoped copy of i.",
+    buggyCode: `function createCounters() {
+  const counters = [];
+  for (var i = 0; i < 3; i++) {
+    counters.push(function () {
+      return i;
+    });
+  }
+  return counters;
+}
 
-  const increment = () => {
-    setCount(count + 1);
-  };
+const c = createCounters();
+console.log(c[0]()); // Expected: 0, Actual: 3
+console.log(c[1]()); // Expected: 1, Actual: 3
+console.log(c[2]()); // Expected: 2, Actual: 3`,
+    fixedCode: `function createCounters() {
+  const counters = [];
+  for (let i = 0; i < 3; i++) {
+    counters.push(function () {
+      return i;
+    });
+  }
+  return counters;
+}
 
-  const addThree = () => {
-    increment();
-    increment();
-    increment();
-  };
-
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <h1
-        id="count"
-        className="text-5xl font-extrabold mb-8 tracking-tighter text-emerald-400"
-      >
-        Count: {count}
-      </h1>
-      <div className="flex gap-4 justify-center">
-        <button
-          id="increment"
-          onClick={increment}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-500/20"
-        >
-          Increment
-        </button>
-        <button
-          id="add-three"
-          onClick={addThree}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-[#1a1a1a] text-emerald-400 border-2 border-emerald-700 hover:bg-emerald-950/30 transition-all shadow-md shadow-emerald-500/10"
-        >
-          Add 3
-        </button>
-      </div>
-    </div>
-  );
-}`,
-    fixedCode: `function App() {
-  const [count, setCount] = useState(0);
-
-  const increment = () => {
-    setCount((prev) => prev + 1);
-  };
-
-  const addThree = () => {
-    increment();
-    increment();
-    increment();
-  };
-
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <h1
-        id="count"
-        className="text-5xl font-extrabold mb-8 tracking-tighter text-emerald-400"
-      >
-        Count: {count}
-      </h1>
-      <div className="flex gap-4 justify-center">
-        <button
-          id="increment"
-          onClick={increment}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-500/20"
-        >
-          Increment
-        </button>
-        <button
-          id="add-three"
-          onClick={addThree}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-[#1a1a1a] text-emerald-400 border-2 border-emerald-700 hover:bg-emerald-950/30 transition-all shadow-md shadow-emerald-500/10"
-        >
-          Add 3
-        </button>
-      </div>
-    </div>
-  );
-}`,
+const c = createCounters();
+console.log(c[0]()); // 0
+console.log(c[1]()); // 1
+console.log(c[2]()); // 2`,
     tests: [
-      {
-        label: "Starts at 0",
-        check: (code) => code.includes("useState(0)"),
-      },
-      {
-        label: "Uses functional updater form (prev => ...)",
-        check: (code) =>
-          code.includes("prev =>") ||
-          code.includes("prev=>") ||
-          code.includes("p =>") ||
-          code.includes("prevCount =>"),
-      },
-      {
-        label: "'Add 3' button adds exactly 3",
-        check: (code) =>
-          (code.includes("prev =>") || code.includes("p =>") || code.includes("prevCount =>")) &&
-          code.includes("+ 1"),
-      },
+      { label: "Uses let instead of var in the for loop", check: (code) => code.includes("for (let") && !code.includes("for (var") },
+      { label: "Loop still iterates 3 times (i < 3)", check: (code) => code.includes("i < 3") },
+      { label: "Closures still return i", check: (code) => code.includes("return i") },
     ],
   },
 
   // ─── MEDIUM 2 ──────────────────────────────────────────────────────────────
   {
     id: 5,
-    title: "The Dark Mode Bug",
+    title: "The Lost Context",
     difficulty: "MEDIUM",
     timeLimit: 300,
-    tags: ["Context", "Provider"],
-    bugReport:
-      "The toggle button label updates correctly but the nested Card component always shows 'light' as the theme. Toggling does nothing to the deep UI. The Context value never reaches consumers.",
-    description:
-      "ThemeContext.Provider is missing its value prop, so all consumers receive the context default ('light') instead of the dynamic state. Pass the theme state as the Provider's value to fix it.",
-    buggyCode: `const ThemeContext = createContext("light");
+    tags: ["this", "Binding", "Callbacks"],
+    bugReport: "After calling runThreeTimes, counter.count is still 0. The increment method fires but throws: 'Cannot read properties of undefined (reading count)'. this points to the wrong thing.",
+    description: "In strict mode, passing a method as a plain callback makes 'this' undefined. this inside increment becomes undefined, causing the crash. Use .bind(counter) to permanently lock the context to the counter object.",
+    buggyCode: `"use strict";
 
-function Card() {
-  const theme = useContext(ThemeContext);
-  return (
-    <div
-      className={\`p-6 rounded-xl mt-6 shadow-sm border transition-all duration-300 \${theme === "dark" ? "bg-slate-900 text-white border-slate-700" : "bg-[#1a1a1a] text-neutral-200 border-neutral-700"}\`}
-    >
-      <p className="text-lg font-medium">
-        Current Theme: <strong id="theme-label" className="font-bold underline text-xl">{theme}</strong>
-      </p>
-    </div>
-  );
+const counter = {
+  count: 0,
+  increment: function () {
+    this.count += 1;
+    return this.count;
+  },
+};
+
+function runThreeTimes(fn) {
+  fn();
+  fn();
+  fn();
 }
 
-function App() {
-  const [theme, setTheme] = useState("light");
+runThreeTimes(counter.increment);
+console.log(counter.count); // Expected: 3, Actual: Throws Error`,
+    fixedCode: `"use strict";
 
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
-  };
+const counter = {
+  count: 0,
+  increment: function () {
+    this.count += 1;
+    return this.count;
+  },
+};
 
-  return (
-    <ThemeContext.Provider>
-      <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-        <button
-          onClick={toggleTheme}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-slate-700 text-white hover:bg-slate-600 transition-all shadow-lg"
-        >
-          Toggle (currently: {theme})
-        </button>
-        <Card />
-      </div>
-    </ThemeContext.Provider>
-  );
-}`,
-    fixedCode: `const ThemeContext = createContext("light");
-
-function Card() {
-  const theme = useContext(ThemeContext);
-  return (
-    <div
-      className={\`p-6 rounded-xl mt-6 shadow-sm border transition-all duration-300 \${theme === "dark" ? "bg-slate-900 text-white border-slate-700" : "bg-[#1a1a1a] text-neutral-200 border-neutral-700"}\`}
-    >
-      <p className="text-lg font-medium">
-        Current Theme: <strong id="theme-label" className="font-bold underline text-xl">{theme}</strong>
-      </p>
-    </div>
-  );
+function runThreeTimes(fn) {
+  fn();
+  fn();
+  fn();
 }
 
-function App() {
-  const [theme, setTheme] = useState("light");
-
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
-  };
-
-  return (
-    <ThemeContext.Provider value={theme}>
-      <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-        <button
-          onClick={toggleTheme}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-slate-700 text-white hover:bg-slate-600 transition-all shadow-lg"
-        >
-          Toggle (currently: {theme})
-        </button>
-        <Card />
-      </div>
-    </ThemeContext.Provider>
-  );
-}`,
+runThreeTimes(counter.increment.bind(counter));
+console.log(counter.count); // 3`,
     tests: [
-      {
-        label: "Provider has a value prop",
-        check: (code) => code.includes("Provider value=") || code.includes("Provider\n  value="),
-      },
-      {
-        label: "Label shows the initial theme",
-        check: (code) => code.includes("ThemeContext") && code.includes("useContext"),
-      },
-      {
-        label: "Toggling updates the deep label",
-        check: (code) => code.includes("value={theme}") && code.includes("setTheme"),
-      },
+      { label: "Uses .bind() to preserve the context", check: (code) => code.includes(".bind(") },
+      { label: "bind is called on the increment method", check: (code) => code.includes("increment.bind") || code.includes("counter.increment.bind") },
+      { label: "counter object and count property are unchanged structurally", check: (code) => code.includes("counter.count") && code.includes("count: 0") },
     ],
   },
 
   // ─── MEDIUM 3 ──────────────────────────────────────────────────────────────
   {
     id: 6,
-    title: "The Infinite Render",
+    title: "The Shallow Trap",
     difficulty: "MEDIUM",
     timeLimit: 300,
-    tags: ["useEffect", "Dependencies"],
-    bugReport:
-      "The component causes an infinite re-render loop. The loading spinner never disappears and the simulated fetch is called thousands of times per second, freezing the browser tab.",
-    description:
-      "An object declared inside the component is re-created on every render and placed in useEffect's dependency array. Since it's a new reference each time, React re-runs the effect endlessly. Remove the object from the deps array to fix it.",
-    buggyCode: `function App() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
+    tags: ["Objects", "References", "Immutability"],
+    bugReport: "After calling updateNested, the original object's settings.theme has changed to 'dark' even though the function was supposed to return a copy. The original is mutated.",
+    description: "Spread ({ ...obj }) creates a shallow copy. Nested objects like settings are still shared by reference. Deep-copy the nested object as well so the original stays untouched.",
+    buggyCode: `function updateNested(obj) {
+  const copy = { ...obj };
+  copy.settings.theme = "dark";
+  return copy;
+}
 
-  const options = { method: "GET" };
+const original = {
+  name: "MyApp",
+  settings: {
+    theme: "light",
+    fontSize: 14,
+  },
+};
 
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setUsers([
-        { id: 1, name: "Alice", role: "Admin" },
-        { id: 2, name: "Bob", role: "User" },
-        { id: 3, name: "Charlie", role: "User" },
-      ]);
-      setLoading(false);
-    }, 600);
-  }, [options]);
+const updated = updateNested(original);
+console.log(original.settings.theme); // Expected: "light", Actual: "dark"
+console.log(updated.settings.theme);  // "dark"`,
+    fixedCode: `function updateNested(obj) {
+  const copy = {
+    ...obj,
+    settings: { ...obj.settings },
+  };
+  copy.settings.theme = "dark";
+  return copy;
+}
 
-  if (loading) return <p className="text-lg text-neutral-400 italic p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">Loading users...</p>;
+const original = {
+  name: "MyApp",
+  settings: {
+    theme: "light",
+    fontSize: 14,
+  },
+};
 
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-6 tracking-tight text-neutral-100">Team</h3>
-      <div className="space-y-4">
-        {users.map((u) => (
-          <div
-            key={u.id}
-            className="flex items-center justify-between p-5 bg-[#1a1a1a] rounded-lg border border-neutral-800 hover:border-neutral-600 transition-colors shadow-sm"
-          >
-            <div>
-              <span className="text-lg font-semibold text-neutral-100">{u.name}</span>
-              <span className="mx-2 text-neutral-600">—</span>
-              <span className="text-md font-medium text-blue-400 bg-blue-950/30 px-3 py-1 rounded-full border border-blue-800">
-                {u.role}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}`,
-    fixedCode: `function App() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      setUsers([
-        { id: 1, name: "Alice", role: "Admin" },
-        { id: 2, name: "Bob", role: "User" },
-        { id: 3, name: "Charlie", role: "User" },
-      ]);
-      setLoading(false);
-    }, 600);
-  }, []);
-
-  if (loading) return <p className="text-lg text-neutral-400 italic p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">Loading users...</p>;
-
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-6 tracking-tight text-neutral-100">Team</h3>
-      <div className="space-y-4">
-        {users.map((u) => (
-          <div
-            key={u.id}
-            className="flex items-center justify-between p-5 bg-[#1a1a1a] rounded-lg border border-neutral-800 hover:border-neutral-600 transition-colors shadow-sm"
-          >
-            <div>
-              <span className="text-lg font-semibold text-neutral-100">{u.name}</span>
-              <span className="mx-2 text-neutral-600">—</span>
-              <span className="text-md font-medium text-blue-400 bg-blue-950/30 px-3 py-1 rounded-full border border-blue-800">
-                {u.role}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}`,
+const updated = updateNested(original);
+console.log(original.settings.theme); // "light"
+console.log(updated.settings.theme);  // "dark"`,
     tests: [
-      {
-        label: "useEffect has an empty dependency array",
-        check: (code) => code.includes("}, [])") || code.includes("},\n  [])") || code.includes("},\n[])"),
-      },
-      {
-        label: "options object is not in the dependency array",
-        check: (code) => !code.includes("[options]"),
-      },
-      {
-        label: "Component only fetches data once on mount",
-        check: (code) => (code.includes("}, [])") || code.includes("}, [ ])")) && !code.includes("[options]"),
-      },
+      { label: "Nested settings object is also spread", check: (code) => code.includes("settings: {") && code.includes("...obj.settings") },
+      { label: "Top-level object still uses spread", check: (code) => code.includes("...obj") },
+      { label: "The theme is assigned on the copy, not the original", check: (code) => code.includes("copy.settings.theme") && !code.includes("original.settings.theme =") },
     ],
   },
 
   // ─── MEDIUM 4 ──────────────────────────────────────────────────────────────
   {
     id: 7,
-    title: "The Memory Leak",
+    title: "The Missing Await",
     difficulty: "MEDIUM",
     timeLimit: 300,
-    tags: ["useEffect", "Cleanup", "setInterval"],
-    bugReport:
-      "After the stopwatch mounts, navigating away produces: 'Warning: Can\\'t perform a React state update on an unmounted component'. The interval keeps firing after the component is gone.",
-    description:
-      "setInterval is started inside useEffect but its ID is never stored and clearInterval is never called on cleanup. Add a return () => clearInterval(id) to fix the memory leak.",
-    buggyCode: `function App() {
-  const [seconds, setSeconds] = useState(0);
-  const [running, setRunning] = useState(false);
+    tags: ["Async", "Promises", "Await"],
+    bugReport: "fetchUserNames returns an array of Promise objects instead of the resolved user data. The console shows [Promise, Promise, Promise] instead of actual user objects.",
+    description: "Calling an async function without await returns a pending Promise, not the resolved value. Each fetchUser(id) needs to be awaited so the loop collects the actual data, not promises.",
+    buggyCode: `async function fetchUser(id) {
+  const data = { 1: "Alice", 2: "Bob", 3: "Charlie" };
+  return new Promise((resolve) => {
+    setTimeout(() => resolve({ id, name: data[id] }), 100);
+  });
+}
 
-  useEffect(() => {
-    if (running) {
-      setInterval(() => {
-        setSeconds((s) => s + 1);
-      }, 1000);
-    }
-  }, [running]);
+async function fetchUserNames(ids) {
+  const users = [];
+  for (const id of ids) {
+    const user = fetchUser(id);
+    users.push(user);
+  }
+  return users;
+}
 
-  const toggle = () => setRunning((r) => !r);
-  const reset = () => {
-    setRunning(false);
-    setSeconds(0);
-  };
+fetchUserNames([1, 2, 3]).then(console.log);
+// Expected: [{ id: 1, name: "Alice" }, ...]
+// Actual: [Promise, Promise, Promise]`,
+    fixedCode: `async function fetchUser(id) {
+  const data = { 1: "Alice", 2: "Bob", 3: "Charlie" };
+  return new Promise((resolve) => {
+    setTimeout(() => resolve({ id, name: data[id] }), 100);
+  });
+}
 
-  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
-  const ss = String(seconds % 60).padStart(2, "0");
+async function fetchUserNames(ids) {
+  const users = [];
+  for (const id of ids) {
+    const user = await fetchUser(id);
+    users.push(user);
+  }
+  return users;
+}
 
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <h1 className="text-8xl font-extrabold tracking-tighter text-neutral-100 font-mono mb-8">
-        {mm}:{ss}
-      </h1>
-      <div className="flex gap-4 justify-center">
-        <button
-          onClick={toggle}
-          className={\`px-6 py-3 text-lg font-semibold rounded-xl transition-all shadow-lg \${running ? "bg-amber-600 text-white hover:bg-amber-700" : "bg-slate-700 text-white hover:bg-slate-600"}\`}
-        >
-          {running ? "Pause" : "Start"}
-        </button>
-        <button
-          onClick={reset}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-neutral-800 text-neutral-200 hover:bg-neutral-700 transition-all"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
-  );
-}`,
-    fixedCode: `function App() {
-  const [seconds, setSeconds] = useState(0);
-  const [running, setRunning] = useState(false);
-
-  useEffect(() => {
-    if (running) {
-      const id = setInterval(() => {
-        setSeconds((s) => s + 1);
-      }, 1000);
-      return () => clearInterval(id);
-    }
-  }, [running]);
-
-  const toggle = () => setRunning((r) => !r);
-  const reset = () => {
-    setRunning(false);
-    setSeconds(0);
-  };
-
-  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
-  const ss = String(seconds % 60).padStart(2, "0");
-
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <h1 className="text-8xl font-extrabold tracking-tighter text-neutral-100 font-mono mb-8">
-        {mm}:{ss}
-      </h1>
-      <div className="flex gap-4 justify-center">
-        <button
-          onClick={toggle}
-          className={\`px-6 py-3 text-lg font-semibold rounded-xl transition-all shadow-lg \${running ? "bg-amber-600 text-white hover:bg-amber-700" : "bg-slate-700 text-white hover:bg-slate-600"}\`}
-        >
-          {running ? "Pause" : "Start"}
-        </button>
-        <button
-          onClick={reset}
-          className="px-6 py-3 text-lg font-semibold rounded-xl bg-neutral-800 text-neutral-200 hover:bg-neutral-700 transition-all"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
-  );
-}`,
+fetchUserNames([1, 2, 3]).then(console.log);
+// [{ id: 1, name: "Alice" }, { id: 2, name: "Bob" }, { id: 3, name: "Charlie" }]`,
     tests: [
-      {
-        label: "setInterval result is stored in a variable",
-        check: (code) => code.includes("= setInterval") || code.includes("=setInterval"),
-      },
-      {
-        label: "useEffect returns a cleanup function",
-        check: (code) => code.includes("return () =>") || code.includes("return function"),
-      },
-      {
-        label: "clearInterval is called in the cleanup",
-        check: (code) => code.includes("clearInterval"),
-      },
+      { label: "fetchUser call is prefixed with await", check: (code) => code.includes("await fetchUser") },
+      { label: "fetchUserNames is still an async function", check: (code) => code.includes("async function fetchUserNames") },
+      { label: "Results are still pushed into the users array", check: (code) => code.includes("users.push(user)") },
     ],
   },
 
@@ -748,419 +325,184 @@ function App() {
     title: "The Async Race",
     difficulty: "HARD",
     timeLimit: 480,
-    tags: ["async", "useEffect", "Race Condition"],
-    bugReport:
-      "Switching tabs quickly causes wrong post content to appear. If you click Post 1 → Post 2 rapidly, Post 1's response sometimes renders under Post 2's tab — a classic async race condition.",
-    description:
-      "Both effects run concurrently. The slower response overwrites the faster one. Use a cancelled flag (or AbortController) to discard stale responses after the component re-renders with a new selectedId.",
-    buggyCode: `const POSTS = {
-  1: {
-    title: "Next.js 14 Features",
-    body: "App Router, Server Actions, and more come to Next.js 14.",
-  },
-  2: {
-    title: "React Server Components",
-    body: "A new paradigm for server-side rendering in React.",
-  },
-  3: {
-    title: "TypeScript Best Practices",
-    body: "Advanced patterns for safer, more expressive code.",
-  },
+    tags: ["Async", "Race Condition", "Closures"],
+    bugReport: "Calling search('apple') then quickly search('banana') sometimes shows apple's results under banana's label. The slower response overwrites the faster one.",
+    description: "Both async calls run concurrently. If 'apple' takes longer than 'banana', its callback fires last and overwrites the correct result. Use a version counter — only update if the current version matches.",
+    buggyCode: `const DB = {
+  apple: ["Apple iPhone", "Apple MacBook"],
+  banana: ["Banana Bread", "Banana Smoothie"],
 };
 
-function App() {
-  const [selectedId, setSelectedId] = useState(1);
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(false);
+function simulateFetch(query) {
+  const delay = Math.random() * 200 + 50;
+  return new Promise((resolve) => setTimeout(() => resolve(DB[query] || []), delay));
+}
 
-  useEffect(() => {
-    setLoading(true);
-    setPost(null);
+let currentQuery = "";
+let currentResults = [];
 
-    setTimeout(() => {
-      setPost(POSTS[selectedId]);
-      setLoading(false);
-    }, 800);
-  }, [selectedId]);
+async function search(query) {
+  currentQuery = query;
+  currentResults = [];
+  const results = await simulateFetch(query);
+  currentQuery = query;
+  currentResults = results;
+  console.log("Query:", currentQuery, "Results:", currentResults);
+}
 
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <div className="flex gap-3 mb-6 border-b border-neutral-800 pb-4">
-        {[1, 2, 3].map((id) => (
-          <button
-            key={id}
-            onClick={() => setSelectedId(id)}
-            className={\`px-5 py-2.5 text-md font-semibold rounded-full transition-all \${selectedId === id ? "bg-violet-600 text-white shadow-md shadow-violet-500/20" : "text-violet-400 bg-violet-950/30 hover:bg-violet-950/40"}\`}
-          >
-            Post {id}
-          </button>
-        ))}
-      </div>
-      {loading && <p className="text-lg text-neutral-400 italic">Loading...</p>}
-      {post && (
-        <div className="space-y-4">
-          <h3 className="text-2xl font-bold tracking-tight text-neutral-100">{post.title}</h3>
-          <p className="text-lg text-neutral-300 leading-relaxed">{post.body}</p>
-        </div>
-      )}
-    </div>
-  );
-}`,
-    fixedCode: `const POSTS = {
-  1: {
-    title: "Next.js 14 Features",
-    body: "App Router, Server Actions, and more come to Next.js 14.",
-  },
-  2: {
-    title: "React Server Components",
-    body: "A new paradigm for server-side rendering in React.",
-  },
-  3: {
-    title: "TypeScript Best Practices",
-    body: "Advanced patterns for safer, more expressive code.",
-  },
+search("apple");
+search("banana"); // Sometimes shows apple's results!`,
+    fixedCode: `const DB = {
+  apple: ["Apple iPhone", "Apple MacBook"],
+  banana: ["Banana Bread", "Banana Smoothie"],
 };
 
-function App() {
-  const [selectedId, setSelectedId] = useState(1);
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(false);
+function simulateFetch(query) {
+  const delay = Math.random() * 200 + 50;
+  return new Promise((resolve) => setTimeout(() => resolve(DB[query] || []), delay));
+}
 
-  useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setPost(null);
+let currentQuery = "";
+let currentResults = [];
+let version = 0;
 
-    setTimeout(() => {
-      if (!cancelled) {
-        setPost(POSTS[selectedId]);
-        setLoading(false);
-      }
-    }, 800);
+async function search(query) {
+  const myVersion = ++version;
+  currentQuery = query;
+  currentResults = [];
+  const results = await simulateFetch(query);
+  if (myVersion === version) {
+    currentQuery = query;
+    currentResults = results;
+    console.log("Query:", currentQuery, "Results:", currentResults);
+  }
+}
 
-    return () => {
-      cancelled = true;
-    };
-  }, [selectedId]);
-
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <div className="flex gap-3 mb-6 border-b border-neutral-800 pb-4">
-        {[1, 2, 3].map((id) => (
-          <button
-            key={id}
-            onClick={() => setSelectedId(id)}
-            className={\`px-5 py-2.5 text-md font-semibold rounded-full transition-all \${selectedId === id ? "bg-violet-600 text-white shadow-md shadow-violet-500/20" : "text-violet-400 bg-violet-950/30 hover:bg-violet-950/40"}\`}
-          >
-            Post {id}
-          </button>
-        ))}
-      </div>
-      {loading && <p className="text-lg text-neutral-400 italic">Loading...</p>}
-      {post && (
-        <div className="space-y-4">
-          <h3 className="text-2xl font-bold tracking-tight text-neutral-100">{post.title}</h3>
-          <p className="text-lg text-neutral-300 leading-relaxed">{post.body}</p>
-        </div>
-      )}
-    </div>
-  );
-}`,
+search("apple");
+search("banana"); // Always shows banana's results correctly`,
     tests: [
-      {
-        label: "A cancellation flag or AbortController is declared",
-        check: (code) =>
-          code.includes("cancelled") || code.includes("AbortController") || code.includes("ignore"),
-      },
-      {
-        label: "State is only set when not cancelled",
-        check: (code) =>
-          code.includes("!cancelled") || code.includes("!ignore") || code.includes("signal.aborted"),
-      },
-      {
-        label: "useEffect returns a cleanup that sets the flag",
-        check: (code) =>
-          code.includes("return () =>") &&
-          (code.includes("cancelled = true") || code.includes("ignore = true") || code.includes(".abort()")),
-      },
+      { label: "A version counter is declared", check: (code) => code.includes("version") && code.includes("let version") },
+      { label: "Version is incremented before the async call", check: (code) => code.includes("++version") || code.includes("version++") },
+      { label: "Results are only set if version still matches", check: (code) => code.includes("myVersion === version") || code.includes("myVersion==version") },
     ],
   },
 
   // ─── HARD 2 ────────────────────────────────────────────────────────────────
   {
     id: 9,
-    title: "The Wrong Ref",
+    title: "The Listener Leak",
     difficulty: "HARD",
     timeLimit: 480,
-    tags: ["useRef", "useState", "Reactivity"],
-    bugReport:
-      "The click counter always shows 0 even after many clicks. The value increments correctly in the console, but the UI is frozen. Only the 'Last clicked' label updates.",
-    description:
-      "useRef stores a mutable value that doesn't trigger re-renders. Using it for the count means React never re-paints the total. Switch count to useState so React knows to update the display.",
-    buggyCode: `function App() {
-  const count = useRef(0);
-  const [lastClicked, setLastClicked] = useState(null);
+    tags: ["DOM", "Events", "Memory"],
+    bugReport: "Every time initCounter is called, a new click listener is added. After calling it 3 times, clicking the button fires the handler 3 times and the count jumps by 3 instead of 1.",
+    description: "The event listener is added inside initCounter but never removed. The destroy method is empty. Store the handler in a variable and call removeEventListener in destroy to clean up.",
+    buggyCode: `// Mock DOM element for testing context
+function initCounter(buttonEl) {
+  let count = 0;
 
-  const handleClick = (label) => {
-    count.current += 1;
-    setLastClicked(label);
+  buttonEl.addEventListener("click", function () {
+    count++;
+    buttonEl.textContent = "Clicked: " + count;
+  });
+
+  return {
+    getCount: function () { return count; },
+    destroy: function () {
+      // TODO: cleanup
+    },
   };
+}
 
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <h2 className="text-2xl font-semibold mb-2 tracking-tight text-neutral-100">Click Counter</h2>
-      <p className="text-2xl font-medium text-neutral-400 mb-6">
-        Total Clicks: <strong className="text-6xl font-extrabold tracking-tighter text-blue-400 ml-1.5">{count.current}</strong>
-      </p>
-      <p className="text-lg font-medium text-neutral-400 mb-8 bg-[#1a1a1a] px-4 py-2 rounded-lg inline-block border border-neutral-800">
-        Last clicked: {lastClicked ?? "None"}
-      </p>
-      <div className="flex gap-4 justify-center">
-        {["Alpha", "Beta", "Gamma"].map((label) => (
-          <button
-            key={label}
-            onClick={() => handleClick(label)}
-            className="px-6 py-3 text-lg font-semibold rounded-xl bg-slate-700 text-white hover:bg-slate-600 transition-all shadow-lg"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}`,
-    fixedCode: `function App() {
-  const [count, setCount] = useState(0);
-  const [lastClicked, setLastClicked] = useState(null);
+// Simulated usage (Testing logic structure):
+// initCounter(btn); initCounter(btn); initCounter(btn);
+// Now clicking btn increments count 3 times per click!`,
+    fixedCode: `// Mock DOM element for testing context
+function initCounter(buttonEl) {
+  let count = 0;
 
-  const handleClick = (label) => {
-    setCount((c) => c + 1);
-    setLastClicked(label);
+  function handleClick() {
+    count++;
+    buttonEl.textContent = "Clicked: " + count;
+  }
+
+  buttonEl.addEventListener("click", handleClick);
+
+  return {
+    getCount: function () { return count; },
+    destroy: function () {
+      buttonEl.removeEventListener("click", handleClick);
+    },
   };
+}
 
-  return (
-    <div className="p-8 text-center bg-[#141414] border border-neutral-800 rounded-2xl shadow-sm">
-      <h2 className="text-2xl font-semibold mb-2 tracking-tight text-neutral-100">Click Counter</h2>
-      <p className="text-2xl font-medium text-neutral-400 mb-6">
-        Total Clicks: <strong className="text-6xl font-extrabold tracking-tighter text-blue-400 ml-1.5">{count}</strong>
-      </p>
-      <p className="text-lg font-medium text-neutral-400 mb-8 bg-[#1a1a1a] px-4 py-2 rounded-lg inline-block border border-neutral-800">
-        Last clicked: {lastClicked ?? "None"}
-      </p>
-      <div className="flex gap-4 justify-center">
-        {["Alpha", "Beta", "Gamma"].map((label) => (
-          <button
-            key={label}
-            onClick={() => handleClick(label)}
-            className="px-6 py-3 text-lg font-semibold rounded-xl bg-slate-700 text-white hover:bg-slate-600 transition-all shadow-lg"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}`,
+// Safe to call multiple times if destroy() is used between calls`,
     tests: [
-      {
-        label: "count is declared with useState, not useRef",
-        check: (code) =>
-          code.includes("useState(0)") &&
-          !code.match(/const count\s*=\s*React\.useRef/) &&
-          !code.match(/const count\s*=\s*useRef/),
-      },
-      {
-        label: "count is updated via setState (no direct mutation)",
-        check: (code) => code.includes("setCount") && !code.includes("count.current"),
-      },
-      {
-        label: "UI renders the reactive count value",
-        check: (code) => code.includes("{count}") && !code.includes("count.current"),
-      },
+      { label: "Handler is stored in a named variable", check: (code) => code.includes("function handleClick") || code.includes("const handleClick") },
+      { label: "addEventListener uses the named handler reference", check: (code) => code.includes("addEventListener") && code.includes("handleClick") },
+      { label: "removeEventListener is called in destroy with the same handler", check: (code) => code.includes("removeEventListener") && code.includes("handleClick") },
     ],
   },
 
   // ─── HARD 3 ────────────────────────────────────────────────────────────────
   {
     id: 10,
-    title: "The Broken Reducer",
+    title: "The Shared State Trap",
     difficulty: "HARD",
     timeLimit: 600,
-    tags: ["useReducer", "Immutability"],
-    bugReport:
-      "Adding items to the cart is inconsistent — sometimes quantity goes up, sometimes the item doesn't appear at all. Cart total flickers. Removing items occasionally leaves ghost entries.",
-    description:
-      "The reducer mutates the existing state object and returns the same reference. React uses reference equality to detect changes, so it skips re-renders entirely. Rewrite the reducer to always return a new state object.",
-    buggyCode: `const PRODUCTS = [
-  { id: 1, name: "Next.js Course", price: 49 },
-  { id: 2, name: "React Masterclass", price: 79 },
-  { id: 3, name: "TypeScript Guide", price: 39 },
-];
+    tags: ["Objects", "References", "Immutability"],
+    bugReport: "After creating user1 with dark theme, user2 also has dark theme even though no overrides were passed. All users share and mutate the same default settings object.",
+    description: "const defaultSettings is assigned by reference, not copied. Every call to createUserSettings mutates the same object. Create a fresh copy of defaultSettings for each user using spread.",
+    buggyCode: `const defaultSettings = {
+  theme: "light",
+  language: "en",
+  notifications: true,
+};
 
-function cartReducer(state, action) {
-  switch (action.type) {
-    case "ADD": {
-      const existing = state.items.find((i) => i.id === action.product.id);
-      if (existing) {
-        existing.qty += 1;
-        return state;
-      }
-      state.items.push({ ...action.product, qty: 1 });
-      return state;
-    }
-    case "REMOVE": {
-      state.items = state.items.filter((i) => i.id !== action.id);
-      return state;
-    }
-    default:
-      return state;
+function createUserSettings(username, overrides) {
+  const settings = defaultSettings;
+  if (overrides) {
+    Object.keys(overrides).forEach(function (key) {
+      settings[key] = overrides[key];
+    });
   }
+  return { username: username, settings: settings };
 }
 
-function App() {
-  const [cart, dispatch] = useReducer(cartReducer, { items: [] });
-  const total = cart.items.reduce((s, i) => s + i.price * i.qty, 0);
+const user1 = createUserSettings("alice", { theme: "dark" });
+const user2 = createUserSettings("bob");
 
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-5 tracking-tight text-neutral-100">Products</h3>
-      <div className="space-y-3">
-        {PRODUCTS.map((p) => (
-          <div
-            key={p.id}
-            className="flex justify-between items-center p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800 hover:border-neutral-600 transition-colors shadow-sm"
-          >
-            <span className="text-lg font-medium text-neutral-200">{p.name} — {p.price} USD</span>
-            <button
-              onClick={() => dispatch({ type: "ADD", product: p })}
-              className="px-5 py-2.5 text-sm font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-md shadow-blue-500/10"
-            >
-              Add
-            </button>
-          </div>
-        ))}
-      </div>
-      <hr className="my-8 border-t border-neutral-800" />
-      <h3 className="text-2xl font-semibold mb-5 tracking-tight text-neutral-100">
-        Cart ({cart.items.reduce((s, i) => s + i.qty, 0)} items)
-      </h3>
-      <div className="space-y-2.5">
-        {cart.items.map((i) => (
-          <div
-            key={i.id}
-            className="flex justify-between items-center p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800"
-          >
-            <span className="text-lg font-medium text-neutral-200">{i.name} x{i.qty}</span>
-            <button
-              onClick={() => dispatch({ type: "REMOVE", id: i.id })}
-              className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#1a1a1a] text-red-400 border border-neutral-800 hover:bg-red-950/30 hover:border-red-800 transition-all shadow-sm"
-            >
-              Remove
-            </button>
-          </div>
-        ))}
-      </div>
-      <p className="mt-8 p-5 bg-[#1a1a1a] rounded-xl border border-neutral-800 flex items-center justify-between text-2xl font-semibold text-neutral-100">
-        <span className="text-lg text-neutral-400">Total:</span>
-        <strong className="text-blue-400 text-3xl font-bold ml-3">{total} USD</strong>
-      </p>
-    </div>
-  );
-}`,
-    fixedCode: `const PRODUCTS = [
-  { id: 1, name: "Next.js Course", price: 49 },
-  { id: 2, name: "React Masterclass", price: 79 },
-  { id: 3, name: "TypeScript Guide", price: 39 },
-];
+console.log(user1.settings.theme); // Expected: "dark",  Actual: "dark" ✓
+console.log(user2.settings.theme); // Expected: "light", Actual: "dark" ✗
+console.log(defaultSettings.theme); // Expected: "light", Actual: "dark" ✗`,
+    fixedCode: `const defaultSettings = {
+  theme: "light",
+  language: "en",
+  notifications: true,
+};
 
-function cartReducer(state, action) {
-  switch (action.type) {
-    case "ADD": {
-      const existing = state.items.find((i) => i.id === action.product.id);
-      if (existing) {
-        return {
-          ...state,
-          items: state.items.map((i) =>
-            i.id === action.product.id ? { ...i, qty: i.qty + 1 } : i
-          ),
-        };
-      }
-      return { ...state, items: [...state.items, { ...action.product, qty: 1 }] };
-    }
-    case "REMOVE":
-      return { ...state, items: state.items.filter((i) => i.id !== action.id) };
-    default:
-      return state;
+function createUserSettings(username, overrides) {
+  const settings = { ...defaultSettings };
+  if (overrides) {
+    Object.keys(overrides).forEach(function (key) {
+      settings[key] = overrides[key];
+    });
   }
+  return { username: username, settings: settings };
 }
 
-function App() {
-  const [cart, dispatch] = useReducer(cartReducer, { items: [] });
-  const total = cart.items.reduce((s, i) => s + i.price * i.qty, 0);
+const user1 = createUserSettings("alice", { theme: "dark" });
+const user2 = createUserSettings("bob");
 
-  return (
-    <div className="p-6 bg-[#141414] border border-neutral-800 rounded-xl shadow-sm">
-      <h3 className="text-2xl font-semibold mb-5 tracking-tight text-neutral-100">Products</h3>
-      <div className="space-y-3">
-        {PRODUCTS.map((p) => (
-          <div
-            key={p.id}
-            className="flex justify-between items-center p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800 hover:border-neutral-600 transition-colors shadow-sm"
-          >
-            <span className="text-lg font-medium text-neutral-200">{p.name} — {p.price} USD</span>
-            <button
-              onClick={() => dispatch({ type: "ADD", product: p })}
-              className="px-5 py-2.5 text-sm font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-md shadow-blue-500/10"
-            >
-              Add
-            </button>
-          </div>
-        ))}
-      </div>
-      <hr className="my-8 border-t border-neutral-800" />
-      <h3 className="text-2xl font-semibold mb-5 tracking-tight text-neutral-100">
-        Cart ({cart.items.reduce((s, i) => s + i.qty, 0)} items)
-      </h3>
-      <div className="space-y-2.5">
-        {cart.items.map((i) => (
-          <div
-            key={i.id}
-            className="flex justify-between items-center p-4 bg-[#1a1a1a] rounded-lg border border-neutral-800"
-          >
-            <span className="text-lg font-medium text-neutral-200">{i.name} x{i.qty}</span>
-            <button
-              onClick={() => dispatch({ type: "REMOVE", id: i.id })}
-              className="px-5 py-2.5 text-sm font-semibold rounded-md bg-[#1a1a1a] text-red-400 border border-neutral-800 hover:bg-red-950/30 hover:border-red-800 transition-all shadow-sm"
-            >
-              Remove
-            </button>
-          </div>
-        ))}
-      </div>
-      <p className="mt-8 p-5 bg-[#1a1a1a] rounded-xl border border-neutral-800 flex items-center justify-between text-2xl font-semibold text-neutral-100">
-        <span className="text-lg text-neutral-400">Total:</span>
-        <strong className="text-blue-400 text-3xl font-bold ml-3">{total} USD</strong>
-      </p>
-    </div>
-  );
-}`,
+console.log(user1.settings.theme); // "dark"
+console.log(user2.settings.theme); // "light"
+console.log(defaultSettings.theme); // "light"`,
     tests: [
-      {
-        label: "Reducer returns a new state object using spread",
-        check: (code) => code.includes("return {") && code.includes("...state"),
-      },
-      {
-        label: "ADD updates existing items with map(), not mutation",
-        check: (code) =>
-          code.includes(".map(") && (code.includes("qty + 1") || code.includes("qty: i.qty + 1")),
-      },
-      {
-        label: "REMOVE returns a new filtered array",
-        check: (code) => code.includes(".filter(") && (code.includes("return {") || code.includes("return {")),
-      },
+      { label: "Settings is assigned as a new object, not the default reference", check: (code) => code.includes("{ ...defaultSettings }") && !code.match(/settings\s*=\s*defaultSettings/) },
+      { label: "defaultSettings object itself is not modified in the function", check: (code) => !code.includes("defaultSettings.theme =") && !code.includes("defaultSettings[") },
+      { label: "Overrides are still applied to the copy", check: (code) => code.includes("settings[key] = overrides[key]") },
     ],
   },
-];
+]
 
 /** Pick one question from each difficulty tier */
 export function pickRandomQuestions() {

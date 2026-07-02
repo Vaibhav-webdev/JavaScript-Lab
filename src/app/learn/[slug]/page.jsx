@@ -28,7 +28,7 @@ const CodeEditor = dynamic(() => import("./components/CodeEditor"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center h-full bg-[#0d0d1f]">
-      <div className="w-5 h-5 border-2 border-purple-500/40 border-t-purple-500 rounded-full animate-spin" />
+      <div className="w-5 h-5 border-2 border-yellow-500/40 border-t-yellow-500 rounded-full animate-spin" />
     </div>
   ),
 });
@@ -126,7 +126,7 @@ function renderInline(text) {
     return codeParts.map((cp, j) => {
       if (cp.startsWith("`") && cp.endsWith("`")) {
         return (
-          <code key={`${i}-${j}`} className="text-purple-300 bg-purple-500/15 px-1 rounded text-xs font-mono">
+          <code key={`${i}-${j}`} className="text-yellow-300 bg-yellow-500/15 px-1 rounded text-xs font-mono">
             {cp.slice(1, -1)}
           </code>
         );
@@ -156,7 +156,7 @@ function renderMarkdown(text) {
     if (line.startsWith("- ") || line.startsWith("* ")) {
       return (
         <div key={i} className="flex gap-2 text-slate-300 text-sm leading-relaxed">
-          <span className="text-purple-400 flex-shrink-0 mt-0.5">•</span>
+          <span className="text-yellow-400 flex-shrink-0 mt-0.5">•</span>
           <span>{renderInline(line.slice(2))}</span>
         </div>
       );
@@ -190,10 +190,10 @@ function LearningInfoPanel({ question, showHint }) {
       )}
 
       {question.keyRules?.length > 0 && (
-        <div className="rounded-xl border border-blue-500/25 bg-blue-500/5 overflow-hidden">
-          <div className="flex items-center gap-2 px-3 py-2 border-b border-blue-500/20 bg-blue-500/10">
-            <BookOpen size={13} className="text-blue-400" />
-            <span className="text-blue-400 text-xs font-semibold tracking-wider uppercase">
+        <div className="rounded-xl border border-orange-500/25 bg-orange-500/5 overflow-hidden">
+          <div className="flex items-center gap-2 px-3 py-2 border-b border-orange-500/20 bg-orange-500/10">
+            <BookOpen size={13} className="text-orange-400" />
+            <span className="text-orange-400 text-xs font-semibold tracking-wider uppercase">
               Key Rules
             </span>
           </div>
@@ -203,7 +203,7 @@ function LearningInfoPanel({ question, showHint }) {
                 key={i}
                 className="text-slate-300 text-sm leading-relaxed flex gap-2"
               >
-                <span className="text-purple-400 mt-0.5 flex-shrink-0">•</span>
+                <span className="text-yellow-400 mt-0.5 flex-shrink-0">•</span>
                 <span>{rule}</span>
               </li>
             ))}
@@ -212,10 +212,10 @@ function LearningInfoPanel({ question, showHint }) {
       )}
 
       {question.task && (
-        <div className="rounded-xl border border-purple-500/25 bg-purple-500/5 overflow-hidden">
-          <div className="flex items-center gap-2 px-3 py-2 border-b border-purple-500/20 bg-purple-500/10">
-            <AlignLeft size={13} className="text-purple-400" />
-            <span className="text-purple-400 text-xs font-semibold tracking-wider uppercase">
+        <div className="rounded-xl border border-yellow-500/25 bg-yellow-500/5 overflow-hidden">
+          <div className="flex items-center gap-2 px-3 py-2 border-b border-yellow-500/20 bg-yellow-500/10">
+            <AlignLeft size={13} className="text-yellow-400" />
+            <span className="text-yellow-400 text-xs font-semibold tracking-wider uppercase">
               Your Task
             </span>
           </div>
@@ -275,7 +275,7 @@ function BugInfoPanel({ question }) {
           {question.tags.map((tag) => (
             <span
               key={tag}
-              className="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/12 text-purple-300 border border-purple-500/25"
+              className="text-xs px-2.5 py-0.5 rounded-full bg-yellow-500/12 text-yellow-300 border border-yellow-500/25"
             >
               {tag}
             </span>
@@ -302,7 +302,7 @@ function MiniProjectInfoPanel({ question, showHint }) {
   return (
     <div className="px-5 py-4 space-y-4">
       <div className="flex items-center gap-2.5">
-        <FolderGit2 size={18} className="text-purple-400 flex-shrink-0" />
+        <FolderGit2 size={18} className="text-yellow-400 flex-shrink-0" />
         <h2 className="text-xl font-bold text-white leading-tight">
           {question.title}
         </h2>
@@ -319,13 +319,13 @@ function MiniProjectInfoPanel({ question, showHint }) {
           {question.requirements.map((step, i) => (
             <div
               key={i}
-              className="rounded-xl border border-blue-500/25 bg-blue-500/5 overflow-hidden"
+              className="rounded-xl border border-orange-500/25 bg-orange-500/5 overflow-hidden"
             >
-              <div className="flex items-center gap-2 px-3 py-2 border-b border-blue-500/20 bg-blue-500/10">
-                <span className="text-blue-600 text-[10px] font-bold bg-blue-500/20 px-1.5 py-0.5 rounded">
+              <div className="flex items-center gap-2 px-3 py-2 border-b border-orange-500/20 bg-orange-500/10">
+                <span className="text-orange-600 text-[10px] font-bold bg-orange-500/20 px-1.5 py-0.5 rounded">
                   {i + 1}
                 </span>
-                <span className="text-blue-300 text-xs font-semibold">
+                <span className="text-orange-300 text-xs font-semibold">
                   {step.title}
                 </span>
               </div>
@@ -335,7 +335,7 @@ function MiniProjectInfoPanel({ question, showHint }) {
                     key={j}
                     className="text-slate-300 text-sm leading-relaxed flex gap-2"
                   >
-                    <span className="text-purple-400 mt-0.5 flex-shrink-0">•</span>
+                    <span className="text-yellow-400 mt-0.5 flex-shrink-0">•</span>
                     <span>{instr}</span>
                   </li>
                 ))}
@@ -441,7 +441,7 @@ function TestPanel({ tests, results, allPassed, onCheck }) {
       <div className="px-4 py-3 border-t border-slate-800/50 flex-shrink-0">
         <button
           onClick={onCheck}
-          className="w-full py-2.5 rounded-lg font-semibold text-sm transition-all duration-150 active:scale-[0.98] bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white shadow-lg shadow-purple-900/30"
+          className="w-full py-2.5 cursor-pointer rounded-lg font-semibold text-sm transition-all duration-150 active:scale-[0.98] bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 text-white shadow-lg shadow-yellow-900/30"
         >
           Run Tests
         </button>
@@ -466,7 +466,8 @@ function TopBar({
   onNext,
   onPrev,
   onBack,
-  onGoToStep
+  onGoToStep,
+  isExplanationOnly,
 }) {
   const isLast = currentIdx === questions.length - 1;
   const isFirst = currentIdx === 0;
@@ -474,11 +475,11 @@ function TopBar({
 
   const sectionIcon =
     type === "learning" ? (
-      <BookOpen size={16} className="text-blue-400" />
+      <BookOpen size={16} className="text-orange-400" />
     ) : type === "bug" ? (
       <Bug size={16} className="text-red-400" />
     ) : (
-      <FolderGit2 size={16} className="text-purple-400" />
+      <FolderGit2 size={16} className="text-yellow-400" />
     );
 
   const sectionLabel =
@@ -493,7 +494,7 @@ function TopBar({
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onBack}
-          className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors flex-shrink-0"
+          className="flex cursor-pointer items-center gap-1.5 text-slate-400 hover:text-white transition-colors flex-shrink-0"
           aria-label="Go back to learning page"
         >
           <ChevronLeft size={18} />
@@ -509,14 +510,14 @@ function TopBar({
           </span>
         </div>
 
-        {questions.length > 1 && (
+        {!isExplanationOnly && questions.length > 1 && (
           <div className="flex items-center gap-1.5 ml-2">
             {questions.map((_, i) => (
               <button
                 key={i}
                 onClick={() => onGoToStep(i)}
                 className={`min-w-[22px] h-[22px] flex items-center justify-center rounded-full text-[10px] font-bold border transition-all duration-300 ${i === currentIdx
-                  ? "bg-purple-600 border-purple-500 text-white scale-110 shadow-lg shadow-purple-900/50"
+                  ? "bg-yellow-600 border-yellow-500 text-white scale-110 shadow-lg shadow-yellow-900/50"
                   : i < currentIdx
                     ? "bg-slate-700 border-slate-600 text-slate-300"
                     : "bg-transparent border-slate-700 text-slate-500"
@@ -535,62 +536,70 @@ function TopBar({
       </div>
 
       {/* Right */}
-      <nav className="flex items-center gap-1.5 md:gap-2 flex-shrink-0">
-        <button
-          onClick={onReset}
-          title="Reset Code"
-          className="flex items-center gap-1 px-2 md:px-2.5 py-1.5 text-[10px] md:text-xs font-medium rounded-lg text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all active:scale-95"
-        >
-          <RotateCcw size={13} />
-          <span className="hidden lg:inline">Reset</span>
-        </button>
-
-        {hasHint && (
+      {!isExplanationOnly ? (
+        <nav className="flex items-center gap-1.5 md:gap-2 flex-shrink-0">
           <button
-            onClick={onToggleHint}
-            title="Show Hint"
-            className={`flex items-center gap-1 px-2 md:px-2.5 py-1.5 text-[10px] md:text-xs font-medium rounded-lg border transition-all active:scale-95 ${showHint
-              ? "text-amber-400 border-amber-500/40 bg-amber-500/10"
-              : "text-slate-400 hover:text-white border-slate-700/50 hover:border-slate-600"
-              }`}
+            onClick={onReset}
+            title="Reset Code"
+            className="flex cursor-pointer items-center gap-1 px-2 md:px-2.5 py-1.5 text-[10px] md:text-xs font-medium rounded-lg text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all active:scale-95"
           >
-            <Lightbulb size={13} />
-            <span className="hidden lg:inline">Hint</span>
+            <RotateCcw size={13} />
+            <span className="hidden lg:inline">Reset</span>
           </button>
-        )}
 
-        <button
-          onClick={onShowSolution}
-          title="Show Solution"
-          className="flex items-center gap-1 px-2 md:px-2.5 py-1.5 text-[10px] md:text-xs font-medium rounded-lg text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all active:scale-95"
-        >
-          <Eye size={13} />
-          <span className="hidden lg:inline">Solution</span>
-        </button>
+          {hasHint && (
+            <button
+              onClick={onToggleHint}
+              title="Show Hint"
+              className={`flex items-center cursor-pointer gap-1 px-2 md:px-2.5 py-1.5 text-[10px] md:text-xs font-medium rounded-lg border transition-all active:scale-95 ${showHint
+                ? "text-amber-400 border-amber-500/40 bg-amber-500/10"
+                : "text-slate-400 hover:text-white border-slate-700/50 hover:border-slate-600"
+                }`}
+            >
+              <Lightbulb size={13} />
+              <span className="hidden lg:inline">Hint</span>
+            </button>
+          )}
 
-        {questions.length > 1 && !isFirst && (
           <button
-            onClick={onPrev}
-            className="flex items-center gap-1 px-2 py-1.5 text-[10px] md:text-xs font-medium rounded-lg text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all active:scale-95"
-            aria-label="Previous step"
+            onClick={onShowSolution}
+            title="Show Solution"
+            className="flex items-center cursor-pointer gap-1 px-2 md:px-2.5 py-1.5 text-[10px] md:text-xs font-medium rounded-lg text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all active:scale-95"
           >
-            <ChevronLeft size={13} />
+            <Eye size={13} />
+            <span className="hidden lg:inline">Solution</span>
           </button>
-        )}
 
-        {allPassed && (
-          <button
-            onClick={onNext}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white transition-all active:scale-95 shadow-lg shadow-purple-900/30"
-          >
-            {isLast ? "Finish" : (
-              <>
-                Next <ChevronRight size={13} />
-              </>
-            )}
-          </button>
-        )}
-      </nav>
+          {questions.length > 1 && !isFirst && (
+            <button
+              onClick={onPrev}
+              className="flex items-center gap-1 px-2 py-1.5 text-[10px] md:text-xs font-medium rounded-lg text-slate-400 hover:text-white border border-slate-700/50 hover:border-slate-600 transition-all active:scale-95"
+              aria-label="Previous step"
+            >
+              <ChevronLeft size={13} />
+            </button>
+          )}
+
+          {allPassed && (
+            <button
+              onClick={onNext}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 text-white transition-all active:scale-95 shadow-lg shadow-yellow-900/30"
+            >
+              {isLast ? "Finish" : (
+                <>
+                  Next <ChevronRight size={13} />
+                </>
+              )}
+            </button>
+          )}
+        </nav>
+      ) : (
+        <nav className="flex items-center gap-1.5 md:gap-2 flex-shrink-0">
+          <span className="text-slate-600 text-[10px] font-semibold tracking-wider uppercase hidden sm:inline">
+            Read Only
+          </span>
+        </nav>
+      )}
     </header>
   );
 }
@@ -611,7 +620,7 @@ function NotFound({ onBack }) {
       </p>
       <button
         onClick={onBack}
-        className="mt-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-500 hover:to-blue-500 transition-all"
+        className="mt-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-yellow-600 to-orange-600 text-white hover:from-yellow-500 hover:to-orange-500 transition-all"
       >
         Back to Learning
       </button>
@@ -633,6 +642,11 @@ export default function LearnDetailPage() {
     () => (found ? normalizeToQuestions(found) : []),
     [found]
   );
+
+  // Check if this is explanation-only (showInApp: false in learningTopics)
+  const isExplanationOnly = useMemo(() => {
+    return found?.type === "learning" && found.item.showInApp === false;
+  }, [found]);
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const [code, setCode] = useState("");
@@ -790,223 +804,248 @@ export default function LearnDetailPage() {
         onNext={handleNext}
         onPrev={handlePrev}
         onBack={handleBack}
+        isExplanationOnly={isExplanationOnly}
       />
 
       {/* Main Workspace */}
-      <div
-        ref={containerRef}
-        className="flex-1 min-h-0 relative flex flex-row overflow-hidden"
-      >
-        {isDragging && (
-          <div className="absolute inset-0 z-40 bg-transparent cursor-grabbing" />
-        )}
-
-        {/* LEFT COLUMN */}
-        <div
-          className={
-            isDesktop
-              ? "flex flex-col h-full min-w-0"
-              : activeTab === "info" || activeTab === "editor"
-                ? "flex flex-col h-full min-w-0 w-full"
-                : "hidden"
-          }
-          style={
-            isDesktop
-              ? { flex: `0 0 ${leftWidth}%`, maxWidth: `${leftWidth}%` }
-              : undefined
-          }
-        >
-          {/* Info Panel */}
-          <div
-            className={
-              isDesktop
-                ? "flex flex-col overflow-hidden flex-shrink-0 border-b border-gray-800/60"
-                : activeTab === "info"
-                  ? "flex flex-col h-full overflow-hidden border-b border-gray-800/60"
-                  : "hidden"
-            }
-            style={
-              isDesktop
-                ? {
-                  flex: `0 0 ${leftTopHeight}%`,
-                  maxHeight: `${leftTopHeight}%`,
-                }
-                : undefined
-            }
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentQuestion.id}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="h-full overflow-y-auto"
-              >
-                {found.type === "learning" && (
-                  <LearningInfoPanel
-                    question={currentQuestion}
-                    showHint={showHint}
-                  />
-                )}
-                {found.type === "bug" && (
-                  <BugInfoPanel question={currentQuestion} />
-                )}
-                {found.type === "mini-project" && (
-                  <MiniProjectInfoPanel
-                    question={currentQuestion}
-                    showHint={showHint}
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Left Vertical Drag Handle (desktop only) */}
-          {isDesktop && (
-            <div
-              onMouseDown={createDragHandler("leftVertical")}
-              onTouchStart={createDragHandler("leftVertical")}
-              className="h-[4px] w-full bg-slate-800/80 hover:bg-purple-600/60 active:bg-purple-500 transition-colors duration-150 cursor-row-resize items-center justify-center relative group z-50 flex-shrink-0 flex"
+      {isExplanationOnly ? (
+        /* ─── EXPLANATION ONLY VIEW ─── */
+        <div className="flex-1 min-h-0 overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentQuestion.id}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 10 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="h-full overflow-y-auto px-6 py-4 md:px-10 md:py-8"
             >
-              <div className="absolute z-50 rounded-full flex flex-row gap-[4px] px-2.5 py-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-purple-600/40 shadow-xl pointer-events-none">
-                {[0, 1, 2, 3].map((i) => (
-                  <span
-                    key={i}
-                    className="block w-[3px] h-[3px] rounded-full bg-purple-400/90"
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Code Editor */}
-          <div
-            className={
-              isDesktop
-                ? "flex flex-col flex-1 min-h-0 border-r border-slate-800/60"
-                : activeTab === "editor"
-                  ? "flex flex-col flex-1 min-h-0 border-r border-slate-800/60"
-                  : "hidden"
-            }
-          >
-            <div className="flex items-center justify-between px-4 py-1.5 bg-black border-b border-slate-800/50 flex-shrink-0">
-              <span className="text-slate-600 text-[10px] font-semibold tracking-widest uppercase">
-                Editor
-              </span>
-              <span className="text-slate-700 text-[10px] font-mono">
-                JavaScript · JSX
-              </span>
-            </div>
-            <div className="flex-1 min-h-0">
-              <CodeEditor value={code} onChange={setCode} />
-            </div>
-          </div>
-        </div>
-
-        {/* HORIZONTAL DRAG HANDLE (desktop only) */}
-        {isDesktop && (
-          <div
-            onMouseDown={createDragHandler("horizontal")}
-            onTouchStart={createDragHandler("horizontal")}
-            className="w-[4px] h-full bg-slate-800/80 hover:bg-purple-600/60 active:bg-purple-500 transition-colors duration-150 cursor-col-resize items-center justify-center relative group z-50 flex-shrink-0 flex"
-          >
-            <div className="absolute z-50 rounded-full flex flex-col gap-[4px] py-2.5 px-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-purple-600/40 shadow-xl pointer-events-none">
-              {[0, 1, 2, 3].map((i) => (
-                <span
-                  key={i}
-                  className="block w-[3px] h-[3px] rounded-full bg-purple-400/90"
+              {found.type === "learning" && (
+                <LearningInfoPanel
+                  question={currentQuestion}
+                  showHint={showHint}
                 />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* RIGHT COLUMN */}
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      ) : (
+        /* ─── NORMAL 4-PANEL VIEW ─── */
         <div
-          className={
-            isDesktop
-              ? "flex flex-col h-full min-w-0"
-              : activeTab === "preview" || activeTab === "tests"
-                ? "flex flex-col h-full min-w-0 w-full"
-                : "hidden"
-          }
-          style={isDesktop ? { flex: "1 1 0%" } : undefined}
+          ref={containerRef}
+          className="flex-1 min-h-0 relative flex flex-row overflow-hidden"
         >
-          {/* Preview Panel */}
+          {isDragging && (
+            <div className="absolute inset-0 z-40 bg-transparent cursor-grabbing" />
+          )}
+
+          {/* LEFT COLUMN */}
           <div
             className={
               isDesktop
-                ? "flex flex-col overflow-hidden flex-shrink-0"
-                : activeTab === "preview"
-                  ? "flex flex-col h-full overflow-hidden"
+                ? "flex flex-col h-full min-w-0"
+                : activeTab === "info" || activeTab === "editor"
+                  ? "flex flex-col h-full min-w-0 w-full"
                   : "hidden"
             }
             style={
               isDesktop
-                ? {
-                  flex: `0 0 ${rightTopHeight}%`,
-                  maxHeight: `${rightTopHeight}%`,
-                }
+                ? { flex: `0 0 ${leftWidth}%`, maxWidth: `${leftWidth}%` }
                 : undefined
             }
           >
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#0a0a0a] border-b border-slate-800/50 flex-shrink-0">
-              <span className="text-slate-500 text-[10px] font-semibold tracking-widest uppercase">
-                Preview
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                <span className="text-amber-500/80 text-[10px] font-medium">
-                  Updates on Run Tests
-                </span>
-              </span>
+            {/* Info Panel */}
+            <div
+              className={
+                isDesktop
+                  ? "flex flex-col overflow-hidden flex-shrink-0 border-b border-gray-800/60"
+                  : activeTab === "info"
+                    ? "flex flex-col h-full overflow-hidden border-b border-gray-800/60"
+                    : "hidden"
+              }
+              style={
+                isDesktop
+                  ? {
+                    flex: `0 0 ${leftTopHeight}%`,
+                    maxHeight: `${leftTopHeight}%`,
+                  }
+                  : undefined
+              }
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentQuestion.id}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 10 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                  className="h-full overflow-y-auto"
+                >
+                  {found.type === "learning" && (
+                    <LearningInfoPanel
+                      question={currentQuestion}
+                      showHint={showHint}
+                    />
+                  )}
+                  {found.type === "bug" && (
+                    <BugInfoPanel question={currentQuestion} />
+                  )}
+                  {found.type === "mini-project" && (
+                    <MiniProjectInfoPanel
+                      question={currentQuestion}
+                      showHint={showHint}
+                    />
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
-            <div className="flex-1 min-h-0">
-              <PreviewPanel code={previewCode} refreshKey={previewKey} />
+
+            {/* Left Vertical Drag Handle (desktop only) */}
+            {isDesktop && (
+              <div
+                onMouseDown={createDragHandler("leftVertical")}
+                onTouchStart={createDragHandler("leftVertical")}
+                className="h-[4px] w-full bg-slate-800/80 hover:bg-yellow-600/60 active:bg-yellow-500 transition-colors duration-150 cursor-row-resize items-center justify-center relative group z-50 flex-shrink-0 flex"
+              >
+                <div className="absolute z-50 rounded-full flex flex-row gap-[4px] px-2.5 py-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-yellow-600/40 shadow-xl pointer-events-none">
+                  {[0, 1, 2, 3].map((i) => (
+                    <span
+                      key={i}
+                      className="block w-[3px] h-[3px] rounded-full bg-yellow-400/90"
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Code Editor */}
+            <div
+              className={
+                isDesktop
+                  ? "flex flex-col flex-1 min-h-0 border-r border-slate-800/60"
+                  : activeTab === "editor"
+                    ? "flex flex-col flex-1 min-h-0 border-r border-slate-800/60"
+                    : "hidden"
+              }
+            >
+              <div className="flex items-center justify-between px-4 py-1.5 bg-black border-b border-slate-800/50 flex-shrink-0">
+                <span className="text-slate-600 text-[10px] font-semibold tracking-widest uppercase">
+                  Editor
+                </span>
+                <span className="text-slate-700 text-[10px] font-mono">
+                  JavaScript · JSX
+                </span>
+              </div>
+              <div className="flex-1 min-h-0">
+                <CodeEditor value={code} onChange={setCode} />
+              </div>
             </div>
           </div>
 
-          {/* Right Vertical Drag Handle (desktop only) */}
+          {/* HORIZONTAL DRAG HANDLE (desktop only) */}
           {isDesktop && (
             <div
-              onMouseDown={createDragHandler("rightVertical")}
-              onTouchStart={createDragHandler("rightVertical")}
-              className="h-[4px] w-full bg-slate-800/80 hover:bg-purple-600/60 active:bg-purple-500 transition-colors duration-150 cursor-row-resize items-center justify-center relative group z-50 flex-shrink-0 flex"
+              onMouseDown={createDragHandler("horizontal")}
+              onTouchStart={createDragHandler("horizontal")}
+              className="w-[4px] h-full bg-slate-800/80 hover:bg-yellow-600/60 active:bg-yellow-500 transition-colors duration-150 cursor-col-resize items-center justify-center relative group z-50 flex-shrink-0 flex"
             >
-              <div className="absolute z-50 rounded-full flex flex-row gap-[4px] px-2.5 py-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-purple-600/40 shadow-xl pointer-events-none">
+              <div className="absolute z-50 rounded-full flex flex-col gap-[4px] py-2.5 px-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-yellow-600/40 shadow-xl pointer-events-none">
                 {[0, 1, 2, 3].map((i) => (
                   <span
                     key={i}
-                    className="block w-[3px] h-[3px] rounded-full bg-purple-400/90"
+                    className="block w-[3px] h-[3px] rounded-full bg-yellow-400/90"
                   />
                 ))}
               </div>
             </div>
           )}
 
-          {/* Test Panel */}
+          {/* RIGHT COLUMN */}
           <div
             className={
               isDesktop
-                ? "flex-1 min-h-0"
-                : activeTab === "tests"
-                  ? "flex-1 min-h-0"
+                ? "flex flex-col h-full min-w-0"
+                : activeTab === "preview" || activeTab === "tests"
+                  ? "flex flex-col h-full min-w-0 w-full"
                   : "hidden"
             }
+            style={isDesktop ? { flex: "1 1 0%" } : undefined}
           >
-            <TestPanel
-              tests={currentQuestion.tests}
-              results={testResults}
-              allPassed={allPassed}
-              onCheck={handleCheck}
-            />
+            {/* Preview Panel */}
+            <div
+              className={
+                isDesktop
+                  ? "flex flex-col overflow-hidden flex-shrink-0"
+                  : activeTab === "preview"
+                    ? "flex flex-col h-full overflow-hidden"
+                    : "hidden"
+              }
+              style={
+                isDesktop
+                  ? {
+                    flex: `0 0 ${rightTopHeight}%`,
+                    maxHeight: `${rightTopHeight}%`,
+                  }
+                  : undefined
+              }
+            >
+              <div className="flex items-center justify-between px-4 py-2.5 bg-[#0a0a0a] border-b border-slate-800/50 flex-shrink-0">
+                <span className="text-slate-500 text-[10px] font-semibold tracking-widest uppercase">
+                  Preview
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  <span className="text-amber-500/80 text-[10px] font-medium">
+                    Updates on Run Tests
+                  </span>
+                </span>
+              </div>
+              <div className="flex-1 min-h-0">
+                <PreviewPanel code={previewCode} refreshKey={previewKey} />
+              </div>
+            </div>
+
+            {/* Right Vertical Drag Handle (desktop only) */}
+            {isDesktop && (
+              <div
+                onMouseDown={createDragHandler("rightVertical")}
+                onTouchStart={createDragHandler("rightVertical")}
+                className="h-[4px] w-full bg-slate-800/80 hover:bg-yellow-600/60 active:bg-yellow-500 transition-colors duration-150 cursor-row-resize items-center justify-center relative group z-50 flex-shrink-0 flex"
+              >
+                <div className="absolute z-50 rounded-full flex flex-row gap-[4px] px-2.5 py-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-yellow-600/40 shadow-xl pointer-events-none">
+                  {[0, 1, 2, 3].map((i) => (
+                    <span
+                      key={i}
+                      className="block w-[3px] h-[3px] rounded-full bg-yellow-400/90"
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Test Panel */}
+            <div
+              className={
+                isDesktop
+                  ? "flex-1 min-h-0"
+                  : activeTab === "tests"
+                    ? "flex-1 min-h-0"
+                    : "hidden"
+              }
+            >
+              <TestPanel
+                tests={currentQuestion.tests}
+                results={testResults}
+                allPassed={allPassed}
+                onCheck={handleCheck}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* MOBILE BOTTOM TAB BAR */}
-      {!isDesktop && (
+      {/* MOBILE BOTTOM TAB BAR — hidden when explanation-only */}
+      {!isDesktop && !isExplanationOnly && (
         <nav className="flex items-center justify-around bg-[#080808] border-t border-slate-800/70 p-2 z-30 flex-shrink-0">
           {[
             { key: "info", icon: AlignLeft, label: "Task" },
@@ -1018,7 +1057,7 @@ export default function LearnDetailPage() {
               key={key}
               onClick={() => setActiveTab(key)}
               className={`flex flex-col items-center gap-1 p-2 w-16 rounded-lg transition-colors ${activeTab === key
-                ? "text-purple-400 bg-purple-500/15"
+                ? "text-yellow-400 bg-yellow-500/15"
                 : "text-slate-500 hover:text-slate-300"
                 }`}
               aria-label={`Show ${label} panel`}

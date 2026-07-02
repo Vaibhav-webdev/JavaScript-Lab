@@ -7,7 +7,7 @@ const CallToAction = () => {
   const router = useRouter()
 
   return (
-    <section className="bg-[#060608] w-full py-18 px-4 flex justify-center">
+    <section className="bg-[#060608] w-full py-18 pb-20 px-4 flex justify-center">
       {/* Main Container - max-width set kiya hai for larger screens */}
       <div className="relative w-full max-w-6xl bg-[#121214] border border-orange-900/20 rounded-2xl p-8 md:p-14 overflow-hidden flex flex-col md:flex-row items-center gap-12 md:gap-20">
         

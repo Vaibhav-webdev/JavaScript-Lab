@@ -37,7 +37,7 @@ export default function LandingScreen({ onStart }) {
         <div className="w-[520px] h-[520px] rounded-full opacity-30"
           style={{
             background:
-              "radial-gradient(ellipse at center, #7c3aed 0%, #3b82f6 45%, transparent 72%)",
+              "radial-gradient(ellipse at center, #f59e0b 0%, #f97316 45%, transparent 72%)",
             filter: "blur(90px)",
           }}
         />
@@ -51,7 +51,7 @@ export default function LandingScreen({ onStart }) {
         className="relative z-10 w-full max-w-xl text-center"
       >
         {/* Icon */}
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-6 bg-gradient-to-br from-purple-600/30 to-blue-600/30 border border-purple-500/30 backdrop-blur-sm"
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-6 bg-gradient-to-br from-yellow-600/30 to-orange-600/40 border border-yellow-500/30 backdrop-blur-sm"
         >
           <Terminal size={36} className="text-purple-300" />
         </div>
@@ -82,8 +82,8 @@ export default function LandingScreen({ onStart }) {
           <ul className="space-y-3">
             {RULES.map(({ icon: Icon, text }, i) => (
               <li key={i} className="flex items-start gap-3">
-                <span className="flex-shrink-0 mt-0.5 w-5 h-5 rounded-md flex items-center justify-center bg-purple-500/15 border border-purple-500/25">
-                  <Icon size={11} className="text-purple-400" />
+                <span className="flex-shrink-0 mt-0.5 w-5 h-5 rounded-md flex items-center justify-center bg-orange-500/15 border border-yellow-500/25">
+                  <Icon size={11} className="text-yellow-400" />
                 </span>
                 <span className="text-slate-300 text-sm leading-relaxed">{text}</span>
               </li>
@@ -93,32 +93,32 @@ export default function LandingScreen({ onStart }) {
 
         {/* CTA */}
         <motion.div
-  initial={{ opacity: 0, y: 10 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ delay: 0.55, duration: 0.4 }}
-  // Badlaav: sm:max-w-xl jisse badi screen par dono buttons ko khuli jagah mile
-  className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md sm:max-w-xl mx-auto px-4 sm:px-0"
->
-  <button
-    onClick={onStart}
-    // sm:w-48 ya sm:w-auto use kar sakte hain flex-1 ke sath consistent width ke liye
-    className="group relative inline-flex items-center justify-center gap-1 w-full sm:w-52 px-6 lg:px-8 py-3.5 rounded-xl font-semibold text-white text-sm lg:text-base overflow-hidden bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-purple-900/40 white-space-nowrap"
-  >
-    <span className="truncate">Start the interview</span>
-    <ChevronRight
-      size={18}
-      className="transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
-    />
-  </button>
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55, duration: 0.4 }}
+          // Badlaav: sm:max-w-xl jisse badi screen par dono buttons ko khuli jagah mile
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md sm:max-w-xl mx-auto px-4 sm:px-0"
+        >
+          <button
+            onClick={onStart}
+            // sm:w-48 ya sm:w-auto use kar sakte hain flex-1 ke sath consistent width ke liye
+            className="group relative inline-flex items-center justify-center gap-1 w-full sm:w-52 px-6 lg:px-8 py-3.5 rounded-xl font-semibold text-white text-sm lg:text-base overflow-hidden bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 cursor-pointer transition-all duration-200 active:scale-[0.97] shadow-lg shadow-yellow-900/40 white-space-nowrap"
+          >
+            <span className="truncate">Start the interview</span>
+            <ChevronRight
+              size={18}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
+            />
+          </button>
 
-  <a
-    href="/"
-    className="group relative inline-flex items-center justify-center gap-2 w-full sm:w-52 px-6 lg:px-8 py-3.5 rounded-xl font-semibold text-gray-400 text-sm lg:text-base overflow-hidden bg-zinc-900 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-gray-900/40 white-space-nowrap"
-  >
-    <MoveLeft size={18} className="text-gray-400 shrink-0" /> 
-    <span className="truncate">Back to curriculum</span>
-  </a>
-</motion.div>
+          <a
+            href="/"
+            className="group relative inline-flex items-center justify-center gap-2 w-full sm:w-52 px-6 lg:px-8 py-3.5 rounded-xl font-semibold text-gray-400 text-sm lg:text-base overflow-hidden bg-zinc-900 transition-all duration-200 active:scale-[0.97] shadow-lg shadow-gray-900/40 white-space-nowrap"
+          >
+            <MoveLeft size={18} className="text-gray-400 shrink-0" />
+            <span className="truncate">Back to curriculum</span>
+          </a>
+        </motion.div>
       </motion.div>
     </div>
   );

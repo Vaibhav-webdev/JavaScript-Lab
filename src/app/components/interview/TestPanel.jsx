@@ -24,7 +24,7 @@ export default function TestPanel({
           <button
             onClick={onCheck}
             className="px-3 py-1 text-xs font-semibold rounded-md
-              bg-purple-600 hover:bg-purple-500 text-white
+              bg-yellow-600 hover:bg-yellow-500 cursor-pointer text-white
               transition-colors duration-150 active:scale-95"
           >
             Check

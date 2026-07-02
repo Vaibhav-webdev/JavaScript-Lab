@@ -66,863 +66,1257 @@ export const DIFFICULTY_MAP = {
 export const learningTopics = [
   {
     "id": "01",
-    "slug": "intro-architecture",
-    "title": "Intro & Project Architecture",
-    "icon": "Layout",
-    "overview": "Understand Next.js project structure, the app directory, and how files map to routes.",
-    "explanation": "## What is Next.js?\n\nNext.js is a production-grade React framework built by Vercel that extends React with powerful full-stack capabilities. Unlike a traditional Create React App setup where everything runs in the browser, Next.js introduces a hybrid rendering model — meaning your pages can be rendered on the server, at build time, or on the client, depending on what each page needs.\n\n## Why Does Project Architecture Matter?\n\nIn Next.js, your file structure IS your routing system. There's no separate router configuration file — the framework automatically maps folders inside `app/` to URL paths. This convention-over-configuration approach means that understanding the project structure is the single most important foundational skill. If you don't understand how files map to routes, everything else (data fetching, middleware, layouts) becomes confusing.\n\n## The App Directory Structure\n\n- **`app/`** — This is the router. Every folder inside it becomes a URL segment. For example, `app/dashboard/settings/` maps to `/dashboard/settings`.\n- **`app/page.jsx`** — This is the homepage (`/`). Every route segment needs a `page.jsx` to be publicly accessible. Without it, the route exists but returns a 404.\n- **`app/layout.jsx`** — This is the root layout that wraps ALL pages. It's where you put your `<html>`, `<body>` tags, global providers, and fonts. Every layout also receives a `children` prop.\n- **`app/loading.jsx`** — Automatically shown as a loading UI while the page's data is being fetched.\n- **`app/error.jsx`** — Catches runtime errors for the route segment and shows a fallback UI.\n- **`app/not-found.jsx`** — Custom 404 page for unmatched routes.\n- **`app/globals.css`** — Global styles imported in the root layout.\n- **`public/`** — Static assets (images, fonts, icons) served directly at the root URL.\n- **`next.config.js`** — Configuration for Webpack, redirects, rewrites, environment variables, and image domains.\n- **`package.json`** — Dependencies and scripts (`dev`, `build`, `start`, `lint`).\n\n## Server Components vs Client Components\n\nBy default, every component inside `app/` is a **Server Component** — it runs on the server, never ships JavaScript to the browser, and can directly access databases and file systems. To make a component interactive (use state, effects, event handlers, browser APIs), you must add `'use client'` at the very top of the file. This creates a clear boundary between server and client code.\n\n## Key Takeaway\n\nThe architecture is designed so that the framework handles the hard parts (routing, code-splitting, rendering) while you focus on building UI and logic. Understanding this structure before writing any code saves hours of debugging later.",
+    "slug": "intro-js-architecture",
+    "title": "Introduction to JavaScript",
+    "icon": "BookOpen",
+    "overview": "Understand the core nature of JS, its history, how engines compile code, and the foundational paradigm it follows.",
+    "explanation": "## What is JavaScript?\n\nJavaScript is a high-level, dynamic, multi-paradigm programming language. Initially created to make web pages interactive, it has evolved into a universal language capable of running on servers (Node.js), desktops (Electron), and even embedded systems.\n\n## ECMAScript: The Standard\n\nJavaScript is an implementation of the ECMAScript (ES) specification. The TC39 committee governs this spec. When you hear \"ES6\" or \"ES2015\", it refers to a specific version of this specification that introduced massive upgrades like `let`, `const`, arrow functions, and classes.\n\n## How JavaScript Engines Work\n\nEngines like Google V8 (Chrome/Node.js), SpiderMonkey (Firefox), and JavaScriptCore (Safari) don't just 'read' your code. They use a Just-In-Time (JIT) compilation process:\n1. **Parsing:** Reads code and creates an Abstract Syntax Tree (AST).\n2. **Interpretation:** Quickly converts AST to byte code and runs it (fast startup).\n3. **Profiling & Compilation:** Identifies 'hot' code (run frequently) and compiles it to highly optimized machine code (fast execution).\n\n## Single-Threaded Nature\n\nJavaScript has a single call stack. It can only execute one piece of code at a time. It handles concurrency not via multiple threads, but via an Event Loop and asynchronous callbacks (which we will cover later).\n\n## Key Takeaway\n\nUnderstanding that JS is compiled just-in-time and runs on a single thread is crucial. It explains why long-running synchronous operations block the entire program, paving the way for understanding async patterns later.",
     "keyRules": [
-      "The 'app/' directory is the router — each folder is a route",
-      "page.jsx inside a folder makes it a publicly accessible route",
-      "layout.jsx wraps all pages in that segment",
-      "Use 'use client' directive for client-side components",
-      "Server Components are the default — no JS shipped to browser",
-      "loading.jsx, error.jsx, not-found.jsx are special reserved files"
+      "ECMAScript (ES) is the standard specification; JavaScript is the implementation",
+      "V8 uses JIT compilation: Parsing -> Bytecode -> Optimized Machine Code",
+      "JavaScript is single-threaded with a single call stack",
+      "It supports Object-Oriented, Functional, and Procedural paradigms"
     ],
-    "task": "Create a simple App component that renders a heading 'Welcome to Next.js' and a paragraph describing what you'll learn.",
-    "hint": "This is a basic JSX exercise — just return a div with h1 and p tags.",
+    "task": "Write a script that logs your environment's JS engine info and uses typeof to check the data type of a number, a string, and a boolean.",
+    "hint": "Use console.log() to print the values and typeof operator to check their types.",
     "learnings": [
-      { "title": "Dynamic & Catch-all Routes", "desc": "Implementing slug-based routing, optional catch-all parameters, and generating static paths." },
-      { "title": "Route Groups & Parallel Routes", "desc": "Organizing code without affecting URL structure, building simultaneous multi-view dashboards." },
-      { "title": "Intercepting Routes (Modals)", "desc": "Creating rich, shareable URLs for overlays and modals that load seamlessly in-context." },
-      { "title": "Link Component & Programmatic Routing", "desc": "Optimizing client-side navigation using next/link, useRouter hook, and prefetching behaviors." }
+      { "title": "ECMAScript Specifications", "desc": "Understanding the TC39 process, stage proposals, and how features become standard." },
+      { "title": "Engine Internals (V8)", "desc": "Deep dive into Ignition (interpreter) and TurboFan (optimizing compiler)." },
+      { "title": "JIT vs AOT Compilation", "desc": "Comparing Just-In-Time (JS) with Ahead-Of-Time (C++/Rust) compilation models." }
     ],
-    "starterCode": `function App() {
-    return (
-    <div>\n      \n    </div>\n  );\n}`,
-    "solutionCode": "function App() {\n  return (\n    <div>\n      <h1>Welcome to Next.js</h1>\n      <p>I will learn server-side rendering, routing, and more!</p>\n    </div>\n  );\n}",
-    "exampleCode": "// 📁 Typical Next.js App Directory Structure\n\napp/\n├── layout.jsx          // Root layout (html, body, fonts, providers)\n├── page.jsx            // Homepage → /\n├── globals.css         // Global styles\n├── loading.jsx         // Root loading spinner\n├── error.jsx           // Root error boundary\n├── not-found.jsx       // Custom 404 page\n├── blog/\n│   ├── page.jsx        // Blog listing → /blog\n│   └── [slug]/\n│       └── page.jsx    // Blog post → /blog/my-post\n├── dashboard/\n│   ├── layout.jsx      // Dashboard layout (sidebar, auth guard)\n│   ├── page.jsx        // Dashboard home → /dashboard\n│   └── settings/\n│       └── page.jsx    // Settings → /dashboard/settings\n└── api/\n    └── users/\n        └── route.js    // API endpoint → /api/users\n\npublic/\n├── logo.png\n└── favicon.ico\n\nnext.config.js          // Framework configuration\npackage.json            // Dependencies & scripts",
+    "starterCode": `// Task: Log the environment info and check types\n\n// 1. Log a string describing the execution environment\n\n\n// 2. Define a number, a string, and a boolean\n\n\n// 3. Log the typeof each variable\n`,
+    "solutionCode": `// Task: Log the environment info and check types\n\n// 1. Log a string describing the execution environment\nconsole.log("Running in a JavaScript Engine environment.");\n\n// 2. Define a number, a string, and a boolean\nconst age = 25;\nconst name = "JavaScript";\nconst isActive = true;\n\n// 3. Log the typeof each variable\nconsole.log(typeof age);      // "number"\nconsole.log(typeof name);     // "string"\nconsole.log(typeof isActive); // "boolean"`,
+    "exampleCode": `// 🧠 JavaScript Engine Flow Example\n\n// 1. This code is parsed into an AST\nfunction calculateSum(a, b) {\n  return a + b;\n}\n\n// 2. Initially interpreted as bytecode (fast to start)\nlet result = calculateSum(5, 10);\nconsole.log("Sum:", result);\n\n// 3. If called repeatedly, V8's TurboFan compiler\n// will optimize this function into raw machine code.\nfor (let i = 0; i < 10000; i++) {\n  calculateSum(i, i + 1);\n}`,
     "tests": [
-      { "description": "Renders an <h1> element", "check": "code => /<h1>[\\s\\S]*?<\\/h1>/.test(code)" },
-      { "description": "h1 contains 'Next.js'", "check": "code => /<h1>[\\s\\S]*?Next\\.js[\\s\\S]*?<\\/h1>/.test(code)" },
-      { "description": "Renders a <p> element", "check": "code => /<p>[\\s\\S]*?<\\/p>/.test(code)" }
+      { "id": "t1", "description": "Should use console.log", "check": "code => /console\\.log\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should use the typeof operator", "check": "code => /typeof\\s+/.test(code)" },
+      { "id": "t3", "description": "Should define a number variable", "check": "code => /const\\s+\\w+\\s*=\\s*\\d+/.test(code) || /let\\s+\\w+\\s*=\\s*\\d+/.test(code)" },
+      { "id": "t4", "description": "Should define a string variable", "check": "code => /=\\s*[\"'].*[\"']/.test(code)" }
     ]
   },
   {
     "id": "02",
-    "slug": "routing-navigation",
-    "title": "Routing & Navigation Deep Dive",
-    "icon": "Compass",
-    "overview": "Master complex layout patterns, dynamic navigation pipelines, and advanced routing architectures for modern web apps.",
-    "explanation": "## How Next.js Routing Works\n\nNext.js uses a **file-system based router** — there are no route configuration files. Every folder inside `app/` automatically becomes a URL segment. This means your file explorer IS your route map. The depth of nesting in folders directly translates to the depth of URL paths.\n\n## Static Routes\n\nThe simplest form of routing. A folder like `app/about/page.jsx` automatically maps to `/about`. No configuration needed. These are ideal for pages that don't change based on user input — like an About page, Contact page, or Pricing page.\n\n## Dynamic Routes\n\nWhen you need URLs that change based on data (like blog posts, user profiles, product pages), you use **dynamic segments** with square bracket notation:\n\n- `app/blog/[slug]/page.jsx` → matches `/blog/hello-world`, `/blog/nextjs-tutorial`, etc.\n- The value inside `[]` is accessible via the `params` prop: `params.slug`\n- Multiple dynamic segments: `app/shop/[category]/[productId]/page.jsx`\n\n## Catch-All Routes\n\nFor deeply nested or unpredictable URL structures, use catch-all segments with `...`:\n\n- `app/docs/[...slug]/page.jsx` → matches `/docs/a`, `/docs/a/b`, `/docs/a/b/c`\n- The `params.slug` becomes an array: `['a', 'b', 'c']`\n- Optional catch-all with double brackets: `app/docs/[[...slug]]/page.jsx` — also matches `/docs` itself (slug is undefined)\n\n## Route Groups\n\nSometimes you want to organize code without affecting the URL. Use parentheses:\n\n- `app/(marketing)/about/page.jsx` → still maps to `/about` (the `marketing` folder is invisible in the URL)\n- This is perfect for grouping pages that share a layout: `app/(dashboard)/layout.jsx` wraps all dashboard pages\n- You can even have multiple route groups at the same level with different layouts\n\n## Parallel Routes\n\nParallel routes let you render multiple pages in the same layout simultaneously using `@` notation:\n\n- `app/dashboard/@overview/page.jsx` and `app/dashboard/@analytics/page.jsx`\n- In the parent layout: `children` becomes `{ overview, analytics }` slots\n- Perfect for split-view dashboards, side panels, or multi-tab interfaces\n- Each slot can independently load, error, and have its own loading state\n\n## Intercepting Routes\n\nThis is Next.js's secret weapon for modal patterns. By using `(.)` notation, you can \"intercept\" a navigation and show it in a modal instead of a full page:\n\n- `app/dashboard/@modal/(.)photos/[id]/page.jsx` — intercepts navigation to `/photos/123`\n- When the user clicks a photo link, it opens in a modal overlay\n- When the user directly visits `/photos/123` (refresh), it loads as a full page\n- The modal is shareable, bookmarkable, and works without JavaScript\n\n## The Link Component\n\nAlways use `next/link` instead of `<a>` tags. It provides:\n- **Automatic prefetching** — Next.js fetches the linked page's code when the link enters the viewport\n- **Client-side navigation** — No full page reload, instant transitions\n- **Scroll preservation** — Maintains scroll position on back/forward\n- **Automatic code-splitting** — Only loads the JS for the page you're navigating to",
+    "slug": "variables-memory-scope",
+    "title": "Variables & Memory Allocation",
+    "icon": "Variable",
+    "overview": "Master data declarations, modern keywords, scoping rules, and how the engine hoists variables in memory.",
+    "explanation": "## The Problem with `var`\n\nHistorically, JavaScript only had `var`. It is **function-scoped**, meaning if you declare it inside an `if` block or a `for` loop, it leaks out and is accessible in the entire function. This leads to unexpected bugs and polluted global scopes.\n\n## The Modern Fix: `let` and `const`\n\nES6 introduced `let` and `const`, which are **block-scoped**. They are strictly confined to the nearest set of curly braces `{}`. \n- Use `const` when the variable reference will not change (arrays and objects included—just don't reassign the variable).\n- Use `let` when the variable reference *will* change (like a loop counter).\n\n## Hoisting Mechanism\n\nAll variables (`var`, `let`, `const`) are 'hoisted' to the top of their scope during the compilation phase. However, how they behave differs:\n- **`var`**: Hoisted and initialized with `undefined`. You can use it before declaration (bad practice).\n- **`let` / `const`**: Hoisted but **not initialized**. Accessing them before the declaration line throws a `ReferenceError`. This 'dead zone' between the scope start and the declaration line is called the **Temporal Dead Zone (TDZ)**.\n\n## Memory Allocation\n\nPrimitives (String, Number, Boolean, etc.) are stored directly in the 'Stack' memory where the variable lives. Non-primitives (Objects, Arrays) are stored in the 'Heap', and the variable in the Stack holds a pointer (reference) to that Heap memory.",
     "keyRules": [
-      "Folders inside app/ map directly to URL paths",
-      "Dynamic segments use [param] — e.g., blog/[slug]",
-      "Catch-all segments use [...slug] for nested paths",
-      "Route groups (folder) don't affect the URL structure",
-      "Parallel routes use @folder for simultaneous views",
-      "Intercepting routes use (.) for modal patterns",
-      "Use next/link for client-side navigation with prefetch"
+      "Avoid var in modern JS; prefer let and const",
+      "let and const are block-scoped (confined to {})",
+      "var is function-scoped (leaks out of if/for blocks)",
+      "let/const are hoisted but exist in the Temporal Dead Zone (TDZ) until declaration",
+      "Primitives go to Stack, Objects/Arrays go to Heap (via reference)"
     ],
-    "task": "Create a component that renders a list of route paths including a dynamic route [slug], and highlights the currently selected path. Use useState to track the active route.",
-    "hint": "Create an array of route objects with path and label. Use useState to track which is active, and apply conditional styles.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const [currentPath, setCurrentPath] = useState(\"/dashboard\");\n  const routes = [\n    { path: \"/dashboard\", label: \"Dashboard\" },\n    { path: \"/dashboard/settings\", label: \"Settings\" },\n    { path: \"/dashboard/profile\", label: \"Profile\" },\n    { path: \"/blog/[slug]\", label: \"Blog Post (Dynamic)\" },\n  ];\n  const params = { slug: \"my-first-post\" };\n\n  function resolvePath(template, p) {\n    return template.replace(/\\[([^\\]]+)\\]/, (_, key) => p[key] || key);\n  }\n\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Dynamic Routing Demo</h1>\n      <p style={{ color: \"#94a3b8\", marginBottom: 16, fontSize: 13 }}>Click routes to navigate (simulated)</p>\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: 6, marginBottom: 20 }}>\n        {routes.map((r) => (\n          <button key={r.path} onClick={() => setCurrentPath(r.path)} style={{ padding: \"8px 14px\", borderRadius: 6, border: \"none\", cursor: \"pointer\", background: currentPath === r.path ? \"rgba(139,92,246,0.2)\" : \"rgba(255,255,255,0.04)\", color: currentPath === r.path ? \"#a78bfa\" : \"#94a3b8\", fontSize: 13, textAlign: \"left\", fontWeight: currentPath === r.path ? 600 : 400, borderLeft: currentPath === r.path ? \"3px solid #8b5cf6\" : \"3px solid transparent\" }}>\n            {r.label}\n          </button>\n        ))}\n      </div>\n      <div style={{ padding: 14, borderRadius: 8, background: \"rgba(96,165,250,0.08)\", border: \"1px solid rgba(96,165,250,0.15)\" }}>\n        <span style={{ color: \"#60a5fa\", fontSize: 12, fontWeight: 600 }}>CURRENT PATH:</span>\n        <code style={{ color: \"#e2e8f0\", marginLeft: 8, fontSize: 14 }}>{resolvePath(currentPath, params)}</code>\n      </div>\n    </div>\n  );\n}",
-    "exampleCode": "// 📁 Routing Patterns in Next.js\n\n// 1️⃣ Static Route\n// app/about/page.jsx → /about\nexport default function AboutPage() {\n  return <h1>About Us</h1>;\n}\n\n// 2️⃣ Dynamic Route\n// app/blog/[slug]/page.jsx → /blog/my-first-post\nexport default function BlogPost({ params }) {\n  return <h1>Post: {params.slug}</h1>;\n}\n\n// 3️⃣ Catch-All Route\n// app/docs/[...slug]/page.jsx → /docs/a/b/c\nexport default function DocsPage({ params }) {\n  // params.slug = ['a', 'b', 'c']\n  return <h1>Path: {params.slug.join(' > ')}</h1>;\n}\n\n// 4️⃣ Route Group (no URL impact)\n// app/(marketing)/about/page.jsx → /about\n// app/(marketing)/contact/page.jsx → /contact\n// Both share: app/(marketing)/layout.jsx\n\n// 5️⃣ Parallel Routes\n// app/dashboard/@overview/page.jsx\n// app/dashboard/@analytics/page.jsx\n// Parent layout receives: { overview, analytics }\n\n// 6️⃣ Intercepting Route (Modal pattern)\n// app/@modal/(.)photos/[id]/page.jsx\n// Intercepts /photos/123 → shows in modal\n// Direct visit to /photos/123 → full page\n\n// 7️⃣ Navigation with next/link\nimport Link from 'next/link';\n\nexport default function Nav() {\n  return (\n    <nav>\n      <Link href=\"/\" prefetch>Home</Link>\n      <Link href=\"/blog/[slug]\" as=\"/blog/hello\">Post</Link>\n      <Link href={{ pathname: '/search', query: { q: 'nextjs' } }}>\n        Search\n      </Link>\n    </nav>\n  );\n}\n\n// 8️⃣ Programmatic Navigation\n'use client';\nimport { useRouter, usePathname } from 'next/navigation';\n\nfunction SearchBar() {\n  const router = useRouter();\n  const pathname = usePathname(); // e.g. \"/dashboard\"\n\n  function handleSearch(query) {\n    router.push(`/search?q=${query}`);\n    // router.replace() — no history entry\n    // router.back() — go back\n    // router.refresh() — re-fetch server data\n  }\n}",
+    "task": "Demonstrate the difference between var and let inside an if block. Try to log both outside the block to show how var leaks but let throws a TDZ error (comment out the let error to keep script running).",
+    "hint": "Create an if(true) block. Declare a variable with var and another with let. Log them outside the block.",
     "learnings": [
-      { "title": "Dynamic & Catch-all Routes", "desc": "Implementing slug-based routing, optional catch-all parameters, and generating static paths." },
-      { "title": "Route Groups & Parallel Routes", "desc": "Organizing code without affecting URL structure, building simultaneous multi-view dashboards." },
-      { "title": "Intercepting Routes (Modals)", "desc": "Creating rich, shareable URLs for overlays and modals that load seamlessly in-context." },
-      { "title": "Link Component & Programmatic Routing", "desc": "Optimizing client-side navigation using next/link, useRouter hook, and prefetching behaviors." }
+      { "title": "Stack vs Heap Memory", "desc": "How primitives are copied by value and objects are copied by reference." },
+      { "title": "Temporal Dead Zone Deep Dive", "desc": "Why TDZ exists and how it prevents accessing variables before initialization." },
+      { "title": "Variable Shadowing", "desc": "Declaring a variable in an inner scope with the same name as an outer scope." }
     ],
+    "starterCode": `// Task: Demonstrate var leaking vs let block scope\n\nfunction checkScope() {\n  if (true) {\n    var varVariable = "I am var";\n    let letVariable = "I am let";\n  }\n\n  // 1. Try logging varVariable (this will work)\n  \n\n  // 2. Try logging letVariable (this will throw ReferenceError)\n  // Comment it out after testing so the script finishes\n  \n}\n\ncheckScope();`,
+    "solutionCode": `// Task: Demonstrate var leaking vs let block scope\n\nfunction checkScope() {\n  if (true) {\n    var varVariable = "I am var";\n    let letVariable = "I am let";\n  }\n\n  // 1. Try logging varVariable (this will work)\n  console.log("Outside block:", varVariable); // Works! var leaked.\n\n  // 2. Try logging letVariable (this will throw ReferenceError)\n  // Comment it out after testing so the script finishes\n  // console.log(letVariable); // ReferenceError: letVariable is not defined\n}\n\ncheckScope();`,
+    "exampleCode": `// 🧠 Hoisting & TDZ in Action\n\n// --- VAR HOISTING ---\nconsole.log(myVar); // undefined (hoisted, initialized to undefined)\nvar myVar = 10;\n\n// --- LET/CONST TDZ ---\n// console.log(myLet); // ReferenceError: Cannot access 'myLet' before initialization\nlet myLet = 20;\n\n// --- BLOCK SCOPING ---\nlet x = 10;\n{\n  let x = 20; // Completely separate variable (shadows outer x)\n console.log("Inside block:", x); // 20\n}\nconsole.log("Outside block:", x); // 10\n\n// --- CONST RULES ---\nconst PI = 3.14;\n// PI = 3.15; // TypeError: Assignment to constant variable.\n\n// Note: const objects/arrays CAN be mutated internally!\nconst user = { name: "Ali" };\nuser.name = "Hamza"; // This is ALLOWED (mutating heap memory)\n// user = {}; // This is FORBIDDEN (reassigning stack reference)`,
     "tests": [
-      { "id": "t1", "description": "Should use useState for current path", "check": "code => /useState\\s*\\(/.test(code)" },
-      { "id": "t2", "description": "Should have dynamic route pattern [slug]", "check": "code => code.includes(\"[slug]\")" },
-      { "id": "t3", "description": "Should have route resolution logic", "check": "code => /replace\\s*\\(/.test(code) && /\\[/.test(code)" },
-      { "id": "t4", "description": "Should render Dashboard route", "check": "code => code.includes(\"Dashboard\")" },
-      { "id": "t5", "description": "Should render at least 4 routes", "check": "code => (code.match(/path:\\s*\"/g) || []).length >= 4" }
+      { "id": "t1", "description": "Should use the var keyword", "check": "code => /var\\s+\\w+/.test(code)" },
+      { "id": "t2", "description": "Should use the let keyword", "check": "code => /let\\s+\\w+/.test(code)" },
+      { "id": "t3", "description": "Should have an if block", "check": "code => /if\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should log the var variable outside the block", "check": "code => /console\\.log\\s*\\(.*varVariable/.test(code)" }
     ]
   },
   {
     "id": "03",
-    "slug": "server-components-rendering",
-    "title": "Server Components & Rendering Strategies",
-    "icon": "Cpu",
-    "overview": "Architect ultra-fast web pages by leveraging Next.js rendering runtimes — SSR, SSG, ISR, and Partial Prerendering.",
-    "explanation": "## The Rendering Problem\n\nIn traditional React (Client-Side Rendering / CSR), the server sends a nearly empty HTML file with a `<script>` tag. The browser downloads the JavaScript, parses it, executes it, makes API calls, and THEN renders the UI. Users see a blank page or loading spinner during all of this. This is terrible for SEO, slow on weak devices, and creates a poor First Contentful Paint (FCP).\n\nNext.js solves this by offering **multiple rendering strategies** — you choose the right one for each page based on its data requirements.\n\n## Server-Side Rendering (SSR)\n\n**What:** The server generates the complete HTML for every single request. The user receives a fully rendered page immediately.\n\n**How:** In the `app/` directory, components are Server Components by default. Any `async` data fetching (direct database queries, API calls) happens on the server before the HTML is sent.\n\n**When to use:** Pages with real-time or personalized data — user dashboards, social feeds, live scores, search results. Any page where the content changes on every request.\n\n**Trade-off:** Slightly slower Time to First Byte (TTFB) because the server does work on every request, but the user sees content immediately (no blank screen).\n\n## Static Site Generation (SSG)\n\n**What:** Pages are rendered once at build time (when you run `next build`) and the resulting HTML is cached and served to every user.\n\n**How:** If a page has no dynamic data fetching (no `await` calls, no `cookies()`, no `headers()`), Next.js automatically treats it as static. You can also use `generateStaticParams()` for dynamic routes.\n\n**When to use:** Content that doesn't change between requests — blog posts, documentation pages, marketing landing pages, product catalogs updated infrequently.\n\n**Trade-off:** Blazing fast (served from CDN edge), but content becomes stale until you rebuild. Not suitable for personalized or real-time data.\n\n## Incremental Static Regeneration (ISR)\n\n**What:** The best of both worlds — pages are served as static HTML (fast), but can be re-rendered in the background after a specified time interval.\n\n**How:** Add `export const revalidate = 60;` (seconds) at the top of your page. The first request gets the cached static page. After 60 seconds, the next request still gets the cached page, but Next.js triggers a background re-render. The following request gets the fresh page.\n\n**When to use:** E-commerce product pages (price updates every few minutes), CMS-driven content (blog posts edited occasionally), dashboard stats that can be slightly stale.\n\n**Trade-off:** Near-SSG performance with automatic freshness, but there's always a window of stale data (the revalidation interval).\n\n## Partial Prerendering (PPR) — Experimental\n\n**What:** A single page can have BOTH static and dynamic parts. The static \"shell\" is served instantly from cache, while dynamic \"holes\" are streamed in from the server.\n\n**How:** Wrap dynamic components in `<Suspense fallback={...}>`. The static parts of the page are pre-rendered at build time, and the suspended parts are streamed on each request.\n\n**When to use:** Pages that are mostly static but have small dynamic sections — a documentation page with a \"last updated\" timestamp, a product page with a real-time stock indicator, a blog post with a dynamic comment count.\n\n## React Server Components (RSC)\n\nThis is the underlying technology that makes all of this possible. Server Components:\n- Run ONLY on the server (zero client-side JavaScript)\n- Can directly access databases, file systems, environment variables\n- Can use `async/await` directly in the component body\n- Cannot use `useState`, `useEffect`, event handlers, or browser APIs\n- Pass serializable data as props to Client Components\n\nClient Components (`'use client'`):\n- Run on both server (initial render) and client (hydration)\n- Can use hooks, state, effects, event listeners\n- Cannot directly access databases or server-only APIs\n- Can import and render Server Components as children",
+    "slug": "data-types-foundations",
+    "title": "Data Types Foundations",
+    "icon": "Binary",
+    "overview": "Deep dive into primitive and non-primitive value categories, understanding how JavaScript represents data under the hood.",
+    "explanation": "## The 8 Data Types\n\nJavaScript has exactly 8 data types. 7 are **Primitives** (immutable, copied by value) and 1 is **Non-Primitive** (mutable, copied by reference).\n\n### The 7 Primitives:\n1. **String**: Text sequence (`\"Hello\"`, `'World'`, `` `Template` ``)\n2. **Number**: 64-bit double-precision floats. Includes `Infinity`, `-Infinity`, and `NaN`.\n3. **BigInt**: For integers larger than `Number.MAX_SAFE_INTEGER` (e.g., `9007199254740991n`)\n4. **Boolean**: Logical entity (`true` or `false`)\n5. **Undefined**: Default value for uninitialized variables.\n6. **Null**: Intentional absence of any object value.\n7. **Symbol**: Guaranteed unique identifier (e.g., `Symbol('id')`)\n\n### The 1 Non-Primitive:\n8. **Object**: Collections of properties (includes Arrays, Functions, Dates, Maps, Sets—everything else is an object).\n\n## The `typeof` Quirk\n\n`typeof null` returns `\"object\"`. This is a famous historical bug in JavaScript from its first implementation that was never fixed to maintain backward compatibility.\n\n## Mutability\n\nIf you change a primitive, JS creates a new value in memory. If you change a property of an object, JS modifies the existing memory in the Heap.",
     "keyRules": [
-      "Components are Server Components by default in the app/ directory",
-      "Add 'use client' at the top to make a component a Client Component",
-      "SSR is ideal for dynamic, real-time data pages",
-      "SSG is best for blogs, docs, and marketing pages",
-      "ISR adds revalidation to SSG for periodic updates",
-      "PPR combines static shells with dynamic streaming holes",
-      "Server Components can directly await async operations"
+      "There are 7 primitive types and 1 object type",
+      "Primitives are immutable and copied by value",
+      "Objects (including Arrays/Functions) are mutable and copied by reference",
+      "typeof null returns 'object' (historical bug)",
+      "BigInt is created by appending 'n' to an integer (e.g., 10n)"
     ],
-    "task": "Create a component that displays four rendering strategies (SSR, SSG, ISR, PPR) as cards, each showing the strategy name, full form, description, and a use case.",
-    "hint": "Define an array of strategy objects with name, full, color, desc, and when properties. Map over them to render styled cards.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const strategies = [\n    { name: \"SSR\", full: \"Server-Side Rendering\", color: \"#60a5fa\", desc: \"Rendered on every request\", when: \"Dynamic data, real-time\" },\n    { name: \"SSG\", full: \"Static Site Generation\", color: \"#a78bfa\", desc: \"Rendered at build time\", when: \"Blog, docs, marketing\" },\n    { name: \"ISR\", full: \"Incremental Static Regen\", color: \"#fbbf24\", desc: \"Static + background revalidate\", when: \"E-commerce, CMS content\" },\n    { name: \"PPR\", full: \"Partial Prerendering\", color: \"#34d399\", desc: \"Static shell + dynamic holes\", when: \"Mixed static/dynamic pages\" },\n  ];\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Rendering Strategies</h1>\n      <p style={{ color: \"#94a3b8\", marginBottom: 16, fontSize: 13 }}>Choose the right strategy for each route</p>\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: 10 }}>\n        {strategies.map((s) => (\n          <div key={s.name} style={{ padding: 14, borderRadius: 8, background: \"rgba(255,255,255,0.03)\", border: \"1px solid rgba(255,255,255,0.07)\" }}>\n            <div style={{ display: \"flex\", alignItems: \"center\", gap: 10, marginBottom: 6 }}>\n              <span style={{ background: s.color, color: \"#000\", fontWeight: 700, fontSize: 11, padding: \"2px 8px\", borderRadius: 4 }}>{s.name}</span>\n              <span style={{ color: \"#cbd5e1\", fontSize: 13 }}>{s.full}</span>\n            </div>\n            <p style={{ color: \"#94a3b8\", fontSize: 12, margin: 0 }}>{s.desc}</p>\n            <p style={{ color: s.color, fontSize: 11, marginTop: 4, margin: \"4px 0 0\" }}>Use case: {s.when}</p>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}",
-    "exampleCode": "// 🔄 Rendering Strategies in Next.js\n\n// 1️⃣ SSR — Server-Side Rendering (default for dynamic pages)\n// app/dashboard/page.jsx\n// Runs on EVERY request — fresh data each time\nexport default async function DashboardPage() {\n  const users = await db.user.findMany(); // Direct DB query!\n  return (\n    <div>\n      <h1>Dashboard</h1>\n      <p>{users.length} active users</p>\n    </div>\n  );\n}\n\n// 2️⃣ SSG — Static Site Generation\n// app/about/page.jsx\n// Rendered ONCE at build time — served from CDN\nexport default function AboutPage() {\n  return <h1>About Us — This page was built at compile time</h1>;\n}\n\n// For dynamic routes with SSG:\n// app/blog/[slug]/page.jsx\nexport async function generateStaticParams() {\n  const posts = await db.post.findMany({ select: { slug: true } });\n  return posts.map((post) => ({ slug: post.slug }));\n}\nexport default async function BlogPost({ params }) {\n  const post = await db.post.findUnique({\n    where: { slug: params.slug }\n  });\n  return <article>{post.title}</article>;\n}\n\n// 3️⃣ ISR — Incremental Static Regeneration\n// app/products/page.jsx\n// Served as static HTML, revalidated every 60 seconds\nexport const revalidate = 60; // seconds\n\nexport default async function ProductsPage() {\n  const products = await fetch('https://api.store.com/products', {\n    next: { revalidate: 60 }\n  }).then(res => res.json());\n  return <div>{/* render products */}</div>;\n}\n\n// 4️⃣ PPR — Partial Prerendering (experimental)\n// app/page.jsx\nimport { Suspense } from 'react';\n\nexport default function Page() {\n  return (\n    <div>\n      {/* Static shell — pre-rendered at build time */}\n      <header>My Store</header>\n      <nav>Home | Products | Contact</nav>\n\n      {/* Dynamic hole — streamed on each request */}\n      <Suspense fallback={<p>Loading cart...</p>}>\n        <CartWidget /> // Shows real-time cart items\n      </Suspense>\n\n      {/* Static again */}\n      <footer>© 2024</footer>\n    </div>\n  );\n}\n\n// 5️⃣ Server Component vs Client Component\n\n// Server Component (default) — NO 'use client'\n// ✅ Can use async/await, fetch, db queries\n// ❌ Cannot use useState, useEffect, onClick\nasync function UserProfile({ id }) {\n  const user = await db.user.findUnique({ where: { id } });\n  return <h1>{user.name}</h1>;\n}\n\n// Client Component — needs 'use client'\n// ✅ Can use hooks, event handlers, browser APIs\n// ❌ Cannot directly access db, fs, env vars\n'use client';\nimport { useState } from 'react';\nfunction LikeButton() {\n  const [likes, setLikes] = useState(0);\n  return <button onClick={() => setLikes(l => l + 1)}>❤️ {likes}</button>;\n}",
+    "task": "Create a variable for each of the 7 primitive data types and use typeof to log their types. Also, specifically demonstrate the typeof null bug.",
+    "hint": "Declare a string, number, bigint, boolean, undefined, null, and symbol. Log them with typeof.",
     "learnings": [
-      { "title": "React Server Components (RSC)", "desc": "Understanding the paradigm shift: Server Components vs Client Components ('use client') and boundaries." },
-      { "title": "SSR vs SSG vs ISR", "desc": "Configuring Server-Side Rendering, Static Site Generation, and Incremental Static Regeneration at scale." },
-      { "title": "Partial Prerendering (PPR)", "desc": "Combining static shells with dynamic server-rendered holes for instant initial page loads." },
-      { "title": "Edge vs Node.js Runtimes", "desc": "Choosing between heavy global server runtimes and lightweight, ultra-fast distributed Edge execution." }
+      { "title": "Primitive Immutability", "desc": "Why string methods return new strings instead of modifying the original." },
+      { "title": "NaN is a Number", "desc": "Understanding why typeof NaN === 'number' and how to reliably check for NaN using Number.isNaN()." },
+      { "title": "Symbol Use Cases", "desc": "Using Symbols as hidden object keys to avoid property collisions." }
     ],
+    "starterCode": `// Task: Log the type of all 7 primitives\n\n// 1. String\n\n// 2. Number\n\n// 3. BigInt\n\n// 4. Boolean\n\n// 5. Undefined\n\n// 6. Null (Demonstrate the bug here)\n\n// 7. Symbol\n`,
+    "solutionCode": `// Task: Log the type of all 7 primitives\n\n// 1. String\nconst str = "Hello";\nconsole.log(typeof str); // "string"\n\n// 2. Number\nconst num = 42;\nconsole.log(typeof num); // "number"\n\n// 3. BigInt\nconst big = 9007199254740991n;\nconsole.log(typeof big); // "bigint"\n\n// 4. Boolean\nconst bool = false;\nconsole.log(typeof bool); // "boolean"\n\n// 5. Undefined\nlet und;\nconsole.log(typeof und); // "undefined"\n\n// 6. Null (Demonstrate the bug here)\nconst nul = null;\nconsole.log(typeof nul); // "object" (The famous JS bug!)\n\n// 7. Symbol\nconst sym = Symbol("id");\nconsole.log(typeof sym); // "symbol"`,
+    "exampleCode": `// 🧠 Primitives vs References\n\n// Primitives are copied by VALUE\nlet a = 10;\nlet b = a; // b gets a copy of the value 10\nb = 20;\nconsole.log(a); // 10 (a is unaffected)\n\n// Objects are copied by REFERENCE\nlet objA = { name: "Ali" };\nlet objB = objA; // objB gets the memory ADDRESS of objA\nobjB.name = "Hamza";\nconsole.log(objA.name); // "Hamza" (objA is affected!)\n\n// --- NaN Quirks ---\nconsole.log(typeof NaN);        // "number"\nconsole.log(NaN === NaN);       // false (NaN is not equal to itself!)\nconsole.log(Number.isNaN(NaN)); // true (The correct way to check)`,
     "tests": [
-      { "id": "t1", "description": "Should list SSR strategy", "check": "code => code.includes(\"SSR\")" },
-      { "id": "t2", "description": "Should list SSG strategy", "check": "code => code.includes(\"SSG\")" },
-      { "id": "t3", "description": "Should list ISR strategy", "check": "code => code.includes(\"ISR\")" },
-      { "id": "t4", "description": "Should list PPR strategy", "check": "code => code.includes(\"PPR\")" },
-      { "id": "t5", "description": "Should describe when to use each strategy", "check": "code => code.includes(\"Use case\") || code.includes(\"when\")" }
+      { "id": "t1", "description": "Should define a BigInt variable", "check": "code => /\\d+n/.test(code)" },
+      { "id": "t2", "description": "Should define a Symbol variable", "check": "code => /Symbol\\s*\\(/.test(code)" },
+      { "id": "t3", "description": "Should define a null variable", "check": "code => /null/.test(code)" },
+      { "id": "t4", "description": "Should log typeof for all variables", "check": "code => (code.match(/typeof\\s+/g) || []).length >= 7" }
     ]
   },
   {
     "id": "04",
-    "slug": "data-fetching-caching",
-    "title": "Data Fetching, Caching & Revalidation",
-    "icon": "RefreshCw",
-    "overview": "Build highly optimized data synchronization layers with granular and aggressive caching mechanics of Next.js.",
-    "explanation": "## Why Caching Matters in Next.js\n\nWithout caching, every page visit would trigger database queries, API calls, and full re-renders — even for the same data. This would make your app slow, expensive to run, and unable to handle traffic spikes. Next.js provides a **four-layer caching architecture** that automatically deduplicates and stores data at different levels of granularity.\n\n## Layer 1: Request Memoization\n\n**Scope:** Single server render (one request)\n**What it does:** If you call `fetch('https://api.example.com/users')` multiple times in the same render tree (in different components), Next.js only makes the actual network request ONCE. The result is memoized and reused for all components in that render.\n\n**Important:** This is NOT persistent. It only lasts for the duration of a single request. The next user's request will trigger a fresh fetch.\n\n**When it matters:** You have a deeply nested component tree where multiple components need the same user data or configuration. Without memoization, you'd make 5 identical API calls in one render.\n\n## Layer 2: Data Cache\n\n**Scope:** Across requests and deployments (persistent)\n**What it does:** The fetched data is stored on the server's filesystem or in a persistent cache. Subsequent requests for the same URL get the cached response instantly — no network call, no database query.\n\n**How to control it:**\n- `fetch('url', { cache: 'force-cache' })` — always cache (default)\n- `fetch('url', { cache: 'no-store' })` — never cache (always fresh)\n- `fetch('url', { next: { revalidate: 60 } })` — cache but revalidate after 60 seconds\n\n**When to bypass:** Real-time data (stock prices, live chat), user-specific data that changes per request, POST/PUT responses.\n\n## Layer 3: Full Route Cache\n\n**Scope:** Build time and revalidation\n**What it does:** After a page is rendered (either at build time for SSG or on first request for SSR), the entire HTML + React Server Component payload is stored. This includes the rendered HTML and a serialized representation of the component tree. Future visits get this pre-built output.\n\n**How it's invalidated:** When you revalidate data (time-based or on-demand), the route cache for that page is also invalidated and the page is re-rendered.\n\n**Important:** This cache only stores the Server Component output. Client Components still need to hydrate on the browser.\n\n## Layer 4: Router Cache\n\n**Scope:** Client-side, per browser session\n**What it does:** When a user navigates between pages using `next/link`, Next.js stores the RSC payload of visited routes in the browser's memory. Going back to a previous page is instant — no server request needed.\n\n**How it works:**\n- Pages the user has visited are cached for a duration\n- Prefetched pages (links in viewport) are cached with shorter duration\n- `router.refresh()` invalidates this cache and re-fetches from server\n\n**Caveat:** This can cause users to see stale data after mutations. Always call `router.refresh()` after a Server Action or form submission to update the Router Cache.\n\n## On-Demand Revalidation\n\nInstead of waiting for a time interval, you can trigger revalidation programmatically:\n\n- `revalidatePath('/blog')` — revalidates all data cached for this path\n- `revalidatePath('/blog/[slug]', 'page')` — revalidates specific page type\n- `revalidateTag('posts')` — revalidates all fetch calls tagged with `'posts'`\n\nTags are assigned during fetch: `fetch('url', { next: { tags: ['posts'] } })`",
+    "slug": "operators-expressions",
+    "title": "Operators & Expressions",
+    "icon": "Calculator",
+    "overview": "Utilize mathematics, logic gates, and modern short-circuit operators to build complex evaluations safely.",
+    "explanation": "## Arithmetic & Assignment\n\nStandard math operators (`+`, `-`, `*`, `/`, `%`, `**`) combined with assignment (`=`, `+=`, `-=`).\n*Note:* The `%` (modulo) operator returns the remainder, heavily used for wrapping numbers (like array indexes or angles).\n\n## Comparison Operators\n\nAlways use **Strict Equality (`===`)**. It checks both value AND type.\n**Loose Equality (`==`)** performs type coercion before comparing, leading to unpredictable results (e.g., `\"5\" == 5` is `true`, `null == undefined` is `true`).\n\n## Logical Operators & Short-Circuiting\n\n- `&&` (AND): Returns the first **falsy** value. If all are truthy, returns the last value.\n- `||` (OR): Returns the first **truthy** value. If all are falsy, returns the last value.\n\n## Modern Safe Operators (ES2020)\n\n- **Nullish Coalescing (`??`)**: Returns the right side ONLY if the left side is exactly `null` or `undefined`. Unlike `||`, it treats `0` and `\"\"` as valid values.\n- **Optional Chaining (`?.`)**: Safely accesses deeply nested object properties. If a link in the chain is `null` or `undefined`, it short-circuits and returns `undefined` instead of throwing an error.\n\n## Ternary Operator\n\n`condition ? exprIfTrue : exprIfFalse`. The only operator that takes three operands. Keep it simple; don't nest ternaries.",
     "keyRules": [
-      "Request Memoization deduplicates identical fetch() calls within one render",
-      "Data Cache persists fetched data across requests and deployments",
-      "Full Route Cache stores the complete rendered HTML and RSC payload",
-      "Router Cache is a client-side cache for visited routes",
-      "Use revalidatePath or revalidateTag for on-demand revalidation",
-      "Use cache: 'no-store' for real-time or user-specific data",
-      "Always call router.refresh() after mutations to update Router Cache"
+      "Always use === instead of ==",
+      "|| returns the first truthy value, && returns the first falsy value",
+      "?? only checks for null/undefined (treats 0 and '' as valid)",
+      "?. prevents 'Cannot read property of undefined' errors",
+      "Do not nest ternary operators"
     ],
-    "task": "Create an interactive component that displays four caching layers as buttons. When a button is clicked, show details about that caching layer including its description and scope.",
-    "hint": "Use useState to track the selected cache type. Define an array of cache type objects with key, label, desc, scope, and color. Conditionally render the details panel based on the selected cache.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const [cacheType, setCacheType] = useState(\"requestMemo\");\n  const cacheTypes = [\n    { key: \"requestMemo\", label: \"Request Memoization\", desc: \"Deduplicates fetch() calls during a single server render\", scope: \"Per-request\", color: \"#60a5fa\" },\n    { key: \"dataCache\", label: \"Data Cache\", desc: \"Persists fetched data across requests and deployments\", scope: \"Persistent\", color: \"#a78bfa\" },\n    { key: \"fullRoute\", label: \"Full Route Cache\", desc: \"Caches the entire rendered HTML+RSC payload at build time\", scope: \"Build-time / Revalidation\", color: \"#fbbf24\" },\n    { key: \"routerCache\", label: \"Router Cache\", desc: \"Client-side cache for visited routes in the browser\", scope: \"Session / Time-based\", color: \"#34d399\" },\n  ];\n  const selected = cacheTypes.find(c => c.key === cacheType);\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Next.js Caching Layers</h1>\n      <p style={{ color: \"#94a3b8\", marginBottom: 16, fontSize: 13 }}>Click each layer to learn more</p>\n      <div style={{ display: \"flex\", gap: 6, flexWrap: \"wrap\", marginBottom: 16 }}>\n        {cacheTypes.map((c) => (\n          <button key={c.key} onClick={() => setCacheType(c.key)} style={{ padding: \"6px 12px\", borderRadius: 6, border: \"none\", cursor: \"pointer\", fontSize: 12, background: cacheType === c.key ? c.color + \"22\" : \"rgba(255,255,255,0.04)\", color: cacheType === c.key ? c.color : \"#64748b\", fontWeight: cacheType === c.key ? 600 : 400, borderLeft: cacheType === c.key ? \"3px solid \" + c.color : \"3px solid transparent\" }}>{c.label}</button>\n        ))}\n      </div>\n      {selected && (\n        <div style={{ padding: 16, borderRadius: 8, background: selected.color + \"0d\", border: \"1px solid \" + selected.color + \"22\" }}>\n          <h3 style={{ color: selected.color, margin: \"0 0 6px\" }}>{selected.label}</h3>\n          <p style={{ color: \"#cbd5e1\", fontSize: 13, margin: \"0 0 4px\" }}>{selected.desc}</p>\n          <p style={{ color: \"#64748b\", fontSize: 11, margin: 0 }}>Scope: {selected.scope}</p>\n        </div>\n      )}\n    </div>\n  );\n}",
-    "exampleCode": "// 🗄️ Data Fetching & Caching in Next.js\n\n// 1️⃣ Basic Server Component Fetch (uses all caches by default)\n// app/users/page.jsx\nasync function getUsers() {\n  // This fetch is:\n  // - Request Memoized (deduped in same render)\n  // - Data Cached (persisted across requests)\n  // - Full Route Cached (HTML+RSC stored)\n  const res = await fetch('https://api.example.com/users');\n  return res.json();\n}\n\nexport default async function UsersPage() {\n  const users = await getUsers();\n  return <ul>{users.map(u => <li key={u.id}>{u.name}</li>)}</ul>;\n}\n\n// 2️⃣ Force No Cache (always fresh — SSR on every request)\nasync function getLiveScore() {\n  const res = await fetch('https://api.sports.com/score', {\n    cache: 'no-store'  // Bypasses Data Cache & Full Route Cache\n  });\n  return res.json();\n}\n\n// 3️⃣ Time-Based Revalidation (ISR)\nasync function getProducts() {\n  const res = await fetch('https://api.store.com/products', {\n    next: { revalidate: 300 }  // Revalidate every 5 minutes\n  });\n  return res.json();\n}\n\n// 4️⃣ Tag-Based Revalidation\n// During fetch — assign a tag\nasync function getPosts() {\n  const res = await fetch('https://api.blog.com/posts', {\n    next: { tags: ['blog-posts'] }\n  });\n  return res.json();\n}\n\n// In a Server Action — trigger revalidation\n'use server';\nimport { revalidateTag } from 'next/cache';\n\nexport async function createPost(formData) {\n  await db.post.create({ data: { title: formData.get('title') } });\n  revalidateTag('blog-posts'); // Purges all 'blog-posts' cached data\n}\n\n// 5️⃣ Path-Based Revalidation\n'use server';\nimport { revalidatePath } from 'next/cache';\n\nexport async function updateProfile(formData) {\n  await db.user.update({\n    where: { id: formData.get('id') },\n    data: { name: formData.get('name') }\n  });\n  revalidatePath('/profile');   // Revalidates this specific path\n  revalidatePath('/dashboard'); // Revalidates another path\n}\n\n// 6️⃣ Router Cache — Client-side navigation\n'use client';\nimport { useRouter } from 'next/navigation';\n\nexport function CreatePostButton() {\n  const router = useRouter();\n\n  async function handleSubmit() {\n    await fetch('/api/posts', { method: 'POST', body: ... });\n    router.push('/blog');      // Navigate to blog\n    router.refresh();          // ⚠️ CRITICAL: Clear Router Cache\n    // Without refresh(), user sees stale data from Router Cache!\n  }\n}",
+    "task": "Create an object representing a user configuration. Use optional chaining to safely read a nested property, and use ?? to provide a fallback if the value is null or undefined. Compare ?? with || to show the difference when the value is 0.",
+    "hint": "Create an object like `config.theme.fontSize`. Set it to 0. Use `||` and `??` to fallback to 16, and log the difference.",
     "learnings": [
-      { "title": "Server-side Fetching Mechanics", "desc": "Fetching async data directly inside Server Components safely without exposing private tokens." },
-      { "title": "Next.js Cache Extended API", "desc": "Mastering request memoization, Data Cache, Full Route Cache, and Router Cache." },
-      { "title": "Time-based & On-demand Revalidation", "desc": "Using revalidatePath and revalidateTag to purge stale data across edge networks." },
-      { "title": "TanStack Query with RSC", "desc": "Integrating React Query for robust client-side state fetching alongside server hydration." }
+      { "title": "Short-Circuit Evaluation Logic", "desc": "How && and || decide which value to return without evaluating the rest." },
+      { "title": "Bitwise Operators", "desc": "Using &, |, ^, ~ for low-level binary manipulations and fast math." },
+      { "title": "Comma Operator", "desc": "Evaluating multiple expressions and returning the last one." }
     ],
+    "starterCode": `// Task: Demonstrate ?? vs || and Optional Chaining\n\nconst config = {\n  theme: {\n    // fontSize is intentionally missing or 0\n    fontSize: 0 \n  }\n};\n\n// 1. Safely get fontSize using optional chaining\n\n\n// 2. Use || to fallback to 16 (Notice the bug with 0)\n\n\n// 3. Use ?? to fallback to 16 (Correct behavior with 0)\n`,
+    "solutionCode": `// Task: Demonstrate ?? vs || and Optional Chaining\n\nconst config = {\n  theme: {\n    // fontSize is intentionally missing or 0\n    fontSize: 0 \n  }\n};\n\n// 1. Safely get fontSize using optional chaining\nconst size = config?.theme?.fontSize;\n\n// 2. Use || to fallback to 16 (Notice the bug with 0)\nconst sizeOr = size || 16; \nconsole.log("With ||:", sizeOr); // 16 (Incorrectly treats 0 as false)\n\n// 3. Use ?? to fallback to 16 (Correct behavior with 0)\nconst sizeNullish = size ?? 16; \nconsole.log("With ??:", sizeNullish); // 0 (Correctly keeps 0)`,
+    "exampleCode": `// 🧠 Advanced Operator Magic\n\n// --- Logical Assignment Operators ---\nlet x = 10;\nx ||= 20; // x = x || 20 (assigns if falsy)\nx &&= 5;  // x = x && 5  (assigns if truthy)\nx ??= 99; // x = x ?? 99  (assigns if null/undefined)\n\n// --- Optional Chaining with Function Calls ---\nconst user = { name: "Ali" };\nconst id = user.getId?.(); // Returns undefined, doesn't crash\n\n// --- Ternary vs Short Circuit ---\n// Bad (nesting):\n// const val = a ? b ? c : d : e;\n\n// Good (early returns / variables):\nconst age = 20;\nconst status = age >= 18 ? "Adult" : "Minor";`,
     "tests": [
-      { "id": "t1", "description": "Should use useState", "check": "code => /useState\\s*\\(/.test(code)" },
-      { "id": "t2", "description": "Should include Request Memoization", "check": "code => code.includes(\"Request Memoization\")" },
-      { "id": "t3", "description": "Should include Data Cache", "check": "code => code.includes(\"Data Cache\")" },
-      { "id": "t4", "description": "Should include Router Cache", "check": "code => code.includes(\"Router Cache\")" },
-      { "id": "t5", "description": "Should show details on selection", "check": "code => /selected\\s*&&/.test(code) || code.includes(\"selected &&\")" }
+      { "id": "t1", "description": "Should use optional chaining operator", "check": "code => /\\?\\./.test(code)" },
+      { "id": "t2", "description": "Should use nullish coalescing operator", "check": "code => /\\?\\?/.test(code)" },
+      { "id": "t3", "description": "Should use logical OR operator", "check": "code => /\\|\\|/.test(code)" },
+      { "id": "t4", "description": "Should have an object with nested properties", "check": "code => /\\{\\s*[\\w]+\\s*:\\s*\\{/.test(code)" }
     ]
   },
   {
     "id": "05",
-    "slug": "server-actions-mutations",
-    "title": "Server Actions & Mutation Layer",
-    "icon": "Zap",
-    "overview": "Eliminate API boilerplate by mutating server data securely and directly from user-facing React components.",
-    "explanation": "## The Problem Server Actions Solve\n\nBefore Server Actions, every form submission or data mutation in a Next.js app required a multi-step dance:\n\n1. Create an API route (`app/api/create-post/route.js`)\n2. Write the handler function with request/response parsing\n3. In the client component, write a `fetch()` call with the right method, headers, and body\n4. Handle loading states manually\n5. Handle errors manually\n6. After success, manually revalidate or redirect\n\nServer Actions eliminate ALL of this boilerplate. You define a function, mark it with `'use server'`, and call it directly from your component — no API routes, no fetch calls, no manual error handling.\n\n## How Server Actions Work\n\nA Server Action is an `async` function that runs exclusively on the server. It has two forms:\n\n**Inline Server Action:** Defined directly inside a Server Component and passed to a form's `action` prop.\n\n**Module Server Action:** Defined in a separate file with `'use server'` at the top, imported into a Client Component. This is the most common pattern.\n\nWhen the user submits a form or clicks a button that triggers a Server Action:\n1. The browser sends a POST request to the same page URL\n2. Next.js intercepts it, identifies it as a Server Action call\n3. The function executes on the server with full access to DB, env vars, etc.\n4. The result (success/error) is sent back to the client\n5. Next.js automatically handles revalidation and state updates\n\n## Form Integration\n\nThe most natural use case. Instead of `onSubmit` + `fetch()`:\n\n```jsx\n<form action={createPost}>  // Direct reference to Server Action\n  <input name=\"title\" />\n  <button type=\"submit\">Create</button>\n</form>\n```\n\nThe form data is automatically serialized and passed to the Server Action as a `FormData` object. No `e.preventDefault()`, no `new FormData()`, no JSON.stringify.\n\n## useActionState\n\nFor managing the state of a Server Action (pending, success, error), use the `useActionState` hook:\n\n```jsx\nconst [state, formAction, isPending] = useActionState(createPost, initialState);\n```\n- `state` — the return value from the Server Action (can include errors, success messages)\n- `formAction` — pass this to the form's `action` prop\n- `isPending` — boolean, true while the action is executing (use for loading spinners)\n\n## useOptimistic\n\nFor instant UI feedback before the server confirms:\n\n```jsx\nconst [optimisticTodos, addOptimisticTodo] = useOptimistic(todos, (state, newTodo) => {\n  return [...state, { ...newTodo, sending: true }];\n});\n```\n\nWhen you call `addOptimisticTodo(newItem)`, the UI updates IMMEDIATELY with the new item. In the background, the Server Action runs. If it fails, React automatically rolls back to the previous state.\n\n## Progressive Enhancement\n\nServer Actions work even WITHOUT JavaScript. If the user has JS disabled or the JS bundle hasn't loaded yet, the form still submits via a standard HTML form POST. The Server Action still executes. This is a massive accessibility and reliability win that traditional `fetch()`-based forms cannot provide.\n\n## Security Considerations\n\n- Server Actions are protected by CSRF tokens automatically (Next.js injects them)\n- Input validation should happen inside the Server Action (use Zod)\n- Never trust client-side validation alone — always validate on the server\n- Use `redirect()` or `revalidatePath()` inside actions for post-mutation flow",
+    "slug": "type-coercion-mechanics",
+    "title": "Type Conversion & Coercion",
+    "icon": "Shuffle",
+    "overview": "Understand implicit engine adjustments and forced explicit type casting to avoid hidden bugs.",
+    "explanation": "## What is Coercion?\n\nType coercion is the automatic or manual conversion of values from one data type to another (e.g., String to Number).\n\n## Implicit Coercion (The Danger Zone)\n\nJavaScript automatically coerces types when operators encounter mismatched types.\n- **The `+` Trap**: If EITHER operand is a string, `+` does string concatenation. `\"5\" + 5` becomes `\"55\"`.\n- **The `-` Trick**: The `-` operator ONLY works with numbers. `\"5\" - 1` becomes `4` (JS implicitly converts \"5\" to 5).\n- **Boolean Coercion**: In logical contexts (if, &&, ||), JS coerces values to booleans based on **Truthy/Falsy** rules.\n\n## Truthy vs Falsy Values\n\nThere are exactly **7 falsy values** in JS:\n`false`, `0`, `-0`, `0n` (BigInt), `\"\"` (empty string), `null`, `undefined`, `NaN`.\n**Everything else is truthy** (including `\"0\"`, `[]` empty arrays, `{}` empty objects).\n\n## Explicit Conversion (The Safe Way)\n\nNever rely on implicit coercion for business logic. Use built-in wrappers:\n- `Number(\"42\")` -> `42` (Returns `NaN` if invalid)\n- `String(42)` -> `\"42\"`\n- `Boolean(1)` -> `true`\n- `parseInt(\"42px\", 10)` -> `42` (Parses from start until non-numeric char)",
     "keyRules": [
-      "Server Actions are defined with 'use server' directive",
-      "They can be passed to form action attributes directly",
-      "Use useActionState for managing pending, error, and success states",
-      "useOptimistic provides instant UI feedback before server confirms",
-      "Server Actions work even without JavaScript (progressive enhancement)",
-      "Always validate input inside the Server Action with Zod or similar",
-      "Use redirect() or revalidatePath() after mutations for proper flow"
+      "+ with a string triggers concatenation, not addition",
+      "-, *, / automatically convert strings to numbers",
+      "There are exactly 7 falsy values (false, 0, NaN, '', null, undefined, 0n)",
+      "Empty arrays [] and objects {} are truthy!",
+      "Always use Number(), String(), Boolean() for explicit casting"
     ],
-    "task": "Create a todo list app with a form that adds new items. Use useState for the todos array and input field. Prevent default form submission and add the new todo to the list when the form is submitted.",
-    "hint": "Use two useState hooks — one for the todos array and one for the input string. In the form's onSubmit handler, prevent default, append the new todo, and clear the input.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const [todos, setTodos] = useState([\"Learn Server Actions\", \"Build a form\"]);\n  const [input, setInput] = useState(\"\");\n  function handleSubmit(e) {\n    e.preventDefault();\n    if (!input.trim()) return;\n    setTodos((prev) => [...prev, input.trim()]);\n    setInput(\"\");\n  }\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20, maxWidth: 400 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Server Actions Demo</h1>\n      <p style={{ color: \"#94a3b8\", fontSize: 13, marginBottom: 16 }}>Simulated form with action (no API route needed)</p>\n      <form onSubmit={handleSubmit} style={{ display: \"flex\", gap: 8, marginBottom: 16 }}>\n        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder=\"Add a todo...\" style={{ flex: 1, padding: \"8px 12px\", borderRadius: 6, border: \"1px solid #334155\", background: \"#0f172a\", color: \"#e2e8f0\", fontSize: 13 }} />\n        <button type=\"submit\" style={{ padding: \"8px 16px\", borderRadius: 6, border: \"none\", background: \"#8b5cf6\", color: \"#fff\", fontWeight: 600, fontSize: 13, cursor: \"pointer\" }}>Add</button>\n      </form>\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: 6 }}>\n        {todos.map((t, i) => (\n          <div key={i} style={{ padding: \"8px 12px\", borderRadius: 6, background: \"rgba(139,92,246,0.08)\", border: \"1px solid rgba(139,92,246,0.15)\", color: \"#cbd5e1\", fontSize: 13 }}>{t}</div>\n        ))}\n      </div>\n    </div>\n  );\n}",
-    "exampleCode": "// ⚡ Server Actions — Complete Patterns\n\n// 📁 app/actions/posts.ts\n'use server';\n\nimport { z } from 'zod';\nimport { revalidatePath } from 'next/cache';\nimport { redirect } from 'next/navigation';\n\n// Input validation schema\nconst createPostSchema = z.object({\n  title: z.string().min(3, 'Title must be at least 3 characters'),\n  content: z.string().min(10, 'Content must be at least 10 characters'),\n});\n\n// Server Action with validation & error handling\nexport async function createPost(prevState: any, formData: FormData) {\n  const result = createPostSchema.safeParse({\n    title: formData.get('title'),\n    content: formData.get('content'),\n  });\n\n  if (!result.success) {\n    return { error: result.error.flatten().fieldErrors };\n  }\n\n  try {\n    await db.post.create({\n      data: { title: result.data.title, content: result.data.content }\n    });\n    revalidatePath('/blog'); // Refresh the blog listing\n    return { success: true };\n  } catch (error) {\n    return { error: 'Failed to create post' };\n  }\n}\n\n// 📁 app/blog/new/page.jsx\n'use client';\nimport { useActionState } from 'react';\nimport { createPost } from '@/app/actions/posts';\n\nexport default function NewPostPage() {\n  const [state, formAction, isPending] = useActionState(createPost, null);\n\n  return (\n    <form action={formAction}>\n      <input name=\"title\" placeholder=\"Post title\" />\n      {state?.error?.title && <span>{state.error.title[0]}</span>}\n\n      <textarea name=\"content\" placeholder=\"Write your post...\" />\n      {state?.error?.content && <span>{state.error.content[0]}</span>}\n\n      <button type=\"submit\" disabled={isPending}>\n        {isPending ? 'Creating...' : 'Create Post'}\n      </button>\n\n      {state?.success && <p>Post created successfully!</p>}\n      {state?.error && !state.error.title && <p>{state.error}</p>}\n    </form>\n  );\n}\n\n// 🔄 Optimistic UI Pattern\n'use client';\nimport { useOptimistic } from 'react';\nimport { addTodo } from '@/app/actions/todos';\n\nexport function TodoList({ initialTodos }) {\n  const [todos, addOptimisticTodo] = useOptimistic(\n    initialTodos,\n    (state, newTodo) => [...state, { ...newTodo, id: 'temp', sending: true }]\n  );\n\n  async function handleSubmit(formData) {\n    const text = formData.get('todo');\n    addOptimisticTodo({ text }); // UI updates INSTANTLY\n    await addTodo(formData);     // Server confirms in background\n  }\n\n  return (\n    <form action={handleSubmit}>\n      <input name=\"todo\" />\n      <button type=\"submit\">Add</button>\n      <ul>\n        {todos.map(t => (\n          <li key={t.id} style={{ opacity: t.sending ? 0.5 : 1 }}>\n            {t.text}\n          </li>\n        ))}\n      </ul>\n    </form>\n  );\n}",
+    "task": "Create a function `analyzeType(value)` that explicitly converts the input to a Number, String, and Boolean, and returns an object logging these conversions. Then test it with a truthy value (e.g., \"Hello\") and a falsy value (e.g., \"\" or 0).",
+    "hint": "Use the Number(), String(), and Boolean() wrapper functions inside your function and return them as an object.",
     "learnings": [
-      { "title": "Server Actions Foundations", "desc": "Defining async server functions, secure execution endpoints, and form action attributes." },
-      { "title": "Form Validation & Error States", "desc": "Integrating Zod validations with action pipelines and handling states with useActionState." },
-      { "title": "Optimistic UI Updates", "desc": "Using the useOptimistic hook to update UI instantly before server confirmation." },
-      { "title": "Progressive Enhancement", "desc": "Ensuring functionalities work reliably even when JavaScript is disabled or slow." }
+      { "title": "ToPrimitive & ToNumber Abstract Operations", "desc": "The internal ECMA spec algorithms JS uses to decide how to coerce objects." },
+      { "title": "Loose Equality Coercion Algorithm", "desc": "Step-by-step what happens when you use == between different types." },
+      { "title": "Edge Cases with +", "desc": "Why [] + [] is \"\" and {} + [] is 0." }
     ],
+    "starterCode": `// Task: Create an explicit type converter function\n\nfunction analyzeType(value) {\n  // Return an object with num, str, and bool conversions\n  \n}\n\n// Test with a truthy value\nconsole.log(analyzeType("Hello"));\n\n// Test with a falsy value\nconsole.log(analyzeType(0));`,
+    "solutionCode": `// Task: Create an explicit type converter function\n\nfunction analyzeType(value) {\n  // Return an object with num, str, and bool conversions\n  return {\n    original: value,\n    toNumber: Number(value),\n    toString: String(value),\n    toBoolean: Boolean(value)\n  };\n}\n\n// Test with a truthy value\nconsole.log(analyzeType("Hello")); \n// { original: 'Hello', toNumber: NaN, toString: 'Hello', toBoolean: true }\n\n// Test with a falsy value\nconsole.log(analyzeType(0));\n// { original: 0, toNumber: 0, toString: '0', toBoolean: false }`,
+    "exampleCode": `// 🧠 Coercion Quirks & Rules\n\n// --- Implicit Coercion ---\nconsole.log(\"5\" + 3);     // "53" (String concat)\nconsole.log(\"5\" - 3);     // 2 (Math subtraction)\nconsole.log(true + 2);    // 3 (true becomes 1)\nconsole.log(false + 2);   // 2 (false becomes 0)\n\n// --- The Falsy Traps ---\nif ("") console.log("1"); // Won't run\nif (0) console.log("2");  // Won't run\nif ([]) console.log("3"); // RUNS! [] is truthy\nif ({}) console.log("4"); // RUNS! {} is truthy\n\n// --- Explicit Parsing ---\nconsole.log(parseInt("42px", 10)); // 42\nconsole.log(parseFloat("3.14abc")); // 3.14\nconsole.log(Number(""));            // 0\nconsole.log(Number(" "));           // 0\nconsole.log(Number(null));          // 0 (Weird!)\nconsole.log(Number(undefined));     // NaN`,
     "tests": [
-      { "id": "t1", "description": "Should use useState for todos", "check": "code => /useState\\s*\\(\\s*\\[/.test(code)" },
-      { "id": "t2", "description": "Should have a form with onSubmit", "check": "code => code.includes(\"onSubmit\") && code.includes(\"<form\")" },
-      { "id": "t3", "description": "Should have an input controlled by state", "check": "code => code.includes(\"onChange\") && code.includes(\"value={input}\")" },
-      { "id": "t4", "description": "Should add new items to the list", "check": "code => /setTodos\\s*\\(\\s*\\(?prev/.test(code) || /setTodos\\s*\\(\\s*\\[\\s*\\.\\.\\./.test(code)" },
-      { "id": "t5", "description": "Should prevent default form submission", "check": "code => code.includes(\"preventDefault\")" }
+      { "id": "t1", "description": "Should define analyzeType function", "check": "code => /function\\s+analyzeType/.test(code) || /const\\s+analyzeType\\s*=/.test(code)" },
+      { "id": "t2", "description": "Should use Number() for conversion", "check": "code => /Number\\s*\\(/.test(code)" },
+      { "id": "t3", "description": "Should use String() for conversion", "check": "code => /String\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should use Boolean() for conversion", "check": "code => /Boolean\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "Should return an object with the conversions", "check": "code => /return\\s*\\{/.test(code)" }
     ]
   },
   {
     "id": "06",
-    "slug": "api-routes-middleware",
-    "title": "API Routes & Middleware Layer",
-    "icon": "Network",
-    "overview": "Build powerful backend architectures, webhooks, and request filtration policies natively within your app.",
-    "explanation": "## When Do You Need API Routes?\n\nWith Server Actions handling most mutations, you might wonder if API routes are still needed. Yes — they are essential for:\n\n- **Webhooks** from third-party services (Stripe, GitHub, Slack) that send POST requests to your endpoints\n- **Third-party integrations** that need a REST API to call (mobile apps, external services)\n- **File uploads** and binary data handling\n- **SSE (Server-Sent Events)** and WebSocket upgrade endpoints\n- **Public APIs** that other developers consume\n\n## Route Handlers (app/api/)\n\nRoute Handlers replace the old `pages/api/` pattern. They live inside `app/api/` and export named functions corresponding to HTTP methods:\n\n```js\n// app/api/users/route.js\nexport async function GET(request) { /* handle GET */ }\nexport async function POST(request) { /* handle POST */ }\nexport async function PUT(request) { /* handle PUT */ }\nexport async function DELETE(request) { /* handle DELETE */ }\nexport async function PATCH(request) { /* handle PATCH */ }\nexport async function HEAD(request) { /* handle HEAD */ }\nexport async function OPTIONS(request) { /* handle OPTIONS */ }\n```\n\nEach function receives a standard `Request` object and must return a `Response` (or use Next.js's `NextResponse` helper).\n\n## Reading Data from Requests\n\n- **JSON body:** `const body = await request.json()`\n- **Form data:** `const formData = await request.formData()`\n- **URL search params:** `request.nextUrl.searchParams.get('q')`\n- **Headers:** `request.headers.get('authorization')`\n- **Cookies:** `request.cookies.get('session')`\n\n## Dynamic Route Handlers\n\nJust like pages, API routes support dynamic segments:\n\n```js\n// app/api/users/[id]/route.js\nexport async function GET(request, { params }) {\n  const user = await db.user.findUnique({ where: { id: params.id } });\n  return NextResponse.json(user);\n}\n```\n\n## Middleware\n\nMiddleware is code that runs **before** a request is completed. It sits between the incoming request and your route/page. Think of it as a gatekeeper.\n\n**Where it runs:** On the Edge runtime by default (ultra-fast, runs on CDN nodes worldwide, NOT on your Node.js server).\n\n**What it can do:**\n- **Redirect** users (e.g., redirect unauthenticated users to `/login`)\n- **Rewrite** URLs (e.g., `/legacy-page` → `/new-page` without changing the browser URL)\n- **Modify headers** (add CORS headers, security headers)\n- **Geo-routing** (redirect users to region-specific pages based on IP)\n- **A/B testing** (route users to different page versions)\n- **Auth checks** (verify JWT tokens before allowing access)\n\n**What it CANNOT do:**\n- Access databases (Edge runtime has limited Node.js APIs)\n- Use heavy dependencies\n- Read/modify response body\n\n## Middleware Configuration\n\n```js\n// middleware.js (must be in project root, NOT in app/)\nimport { NextResponse } from 'next/server';\n\nexport const config = {\n  matcher: ['/dashboard/:path*', '/api/:path*']\n  // Only runs on these paths — improves performance\n};\n\nexport function middleware(request) {\n  const token = request.cookies.get('session')?.value;\n\n  if (!token && request.nextUrl.pathname.startsWith('/dashboard')) {\n    return NextResponse.redirect(new URL('/login', request.url));\n  }\n\n  // Add security headers to all API responses\n  const response = NextResponse.next();\n  response.headers.set('X-Frame-Options', 'DENY');\n  return response;\n}\n```",
+    "slug": "cli-io-primitives",
+    "title": "Input & Output Primitives",
+    "icon": "Monitor",
+    "overview": "Manage standard CLI runtime logs, process arguments, and advanced terminal output formatting using core console methods.",
+    "explanation": "## Standard Output in JS\n\nIn JavaScript, the primary way to interact with the runtime environment is through the `console` object. While browsers provide `alert()` or `prompt()`, pure JavaScript (like Node.js) relies entirely on `console` methods for standard I/O.\n\n## Core Console Methods\n\n- **`console.log()`**: Standard output for general telemetry and debugging.\n- **`console.error()`**: Prints to the standard error stream (`stderr`). Useful for logging failures separately from standard output.\n- **`console.warn()`**: Outputs a warning message (typically styled with yellow text in terminals).\n- **`console.table()`**: Takes an array or object and prints it as a beautifully formatted ASCII table in the terminal. Extremely useful for inspecting data structures.\n- **`console.time()` & `console.timeEnd()`**: Starts and stops a high-resolution timer to measure how long a block of code takes to execute.\n\n## CLI Input via `process.argv`\n\nSince we don't have browser `prompt()`, the standard way to pass input to a vanilla JS script running in a terminal is via command-line arguments. \n\nThe `process.argv` property returns an array where:\n- Element 0: The path to the Node executable\n- Element 1: The path to the script file\n- Elements 2+: The actual arguments passed by the user\n\nWe use `.slice(2)` to extract just the user-provided arguments.",
     "keyRules": [
-      "Route Handlers live in app/api/ folder and export HTTP method functions",
-      "Use NextResponse.json() to return JSON responses",
-      "Middleware runs on the Edge runtime by default for maximum speed",
-      "Middleware can redirect, rewrite, or modify request/response headers",
-      "Use streaming responses for large data or AI payloads",
-      "Use config.matcher to limit middleware to specific paths",
-      "Middleware cannot access databases or use Node.js-only APIs"
+      "Use console.log() for standard output and console.error() for failures",
+      "console.table() is the best way to visualize arrays/objects in CLI",
+      "Use console.time() and console.timeEnd() to benchmark performance",
+      "process.argv contains execution paths in indexes 0 and 1, user args start at index 2",
+      "Use process.argv.slice(2) to get an array of actual user inputs"
     ],
-    "task": "Create a component that simulates an API route handler interface. Display buttons for GET, POST, PUT, DELETE methods, show the corresponding endpoint path, and display a sample JSON response.",
-    "hint": "Use useState to track the selected HTTP method. Create objects mapping methods to colors and endpoint paths. Display the selected method's endpoint and a sample JSON response.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const [method, setMethod] = useState(\"GET\");\n  const [response, setResponse] = '{ \\n  \"users\": [\\n    { \"id\": 1, \"name\": \"Alice\" },\\n    { \"id\": 2, \"name\": \"Bob\" }\\n  ]\\n}';\n  const methods = [\"GET\", \"POST\", \"PUT\", \"DELETE\"];\n  const colors = { GET: \"#34d399\", POST: \"#60a5fa\", PUT: \"#fbbf24\", DELETE: \"#f87171\" };\n  const endpoints = { GET: \"/api/users\", POST: \"/api/users\", PUT: \"/api/users/:id\", DELETE: \"/api/users/:id\" };\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Route Handlers</h1>\n      <p style={{ color: \"#94a3b8\", fontSize: 13, marginBottom: 16 }}>app/api/users/route.js</p>\n      <div style={{ display: \"flex\", gap: 6, marginBottom: 12 }}>\n        {methods.map((m) => (\n          <button key={m} onClick={() => setMethod(m)} style={{ padding: \"6px 14px\", borderRadius: 6, border: \"none\", cursor: \"pointer\", fontSize: 12, fontWeight: 700, background: method === m ? colors[m] + \"22\" : \"rgba(255,255,255,0.04)\", color: method === m ? colors[m] : \"#64748b\", borderLeft: method === m ? \"3px solid \" + colors[m] : \"3px solid transparent\" }}>{m}</button>\n        ))}\n      </div>\n      <div style={{ padding: 8, borderRadius: 6, background: \"rgba(96,165,250,0.08)\", marginBottom: 12 }}>\n        <code style={{ color: \"#60a5fa\", fontSize: 13 }}>{endpoints[method]}</code>\n      </div>\n      <pre style={{ padding: 14, borderRadius: 8, background: \"#0f172a\", color: \"#a78bfa\", fontSize: 12, margin: 0, overflow: \"auto\", border: \"1px solid #1e293b\" }}>{response}</pre>\n    </div>\n  );\n}",
-    "exampleCode": "// 🌐 API Routes & Middleware\n\n// 1️⃣ Basic Route Handler — REST API\n// app/api/users/route.js\nimport { NextResponse } from 'next/server';\nimport { db } from '@/lib/db';\n\n// GET /api/users — List all users\nexport async function GET(request) {\n  const users = await db.user.findMany({\n    select: { id: true, name: true, email: true }\n  });\n  return NextResponse.json({ users });\n}\n\n// POST /api/users — Create a user\nexport async function POST(request) {\n  const body = await request.json();\n  const user = await db.user.create({\n    data: { name: body.name, email: body.email }\n  });\n  return NextResponse.json(user, { status: 201 });\n}\n\n// 2️⃣ Dynamic Route Handler\n// app/api/users/[id]/route.js\nexport async function GET(request, { params }) {\n  const user = await db.user.findUnique({\n    where: { id: params.id }\n  });\n  if (!user) {\n    return NextResponse.json(\n      { error: 'User not found' },\n      { status: 404 }\n    );\n  }\n  return NextResponse.json(user);\n}\n\nexport async function DELETE(request, { params }) {\n  await db.user.delete({ where: { id: params.id } });\n  return NextResponse.json({ success: true });\n}\n\n// 3️⃣ Streaming Response (for AI/Large Data)\n// app/api/chat/route.js\nexport async function POST(request) {\n  const { message } = await request.json();\n\n  const stream = new ReadableStream({\n    async start(controller) {\n      const response = await fetch('https://api.openai.com/v1/chat/completions', {\n        method: 'POST',\n        headers: { 'Authorization': `Bearer ${process.env.OPENAI_KEY}` },\n        body: JSON.stringify({ model: 'gpt-4', messages: [{ role: 'user', content: message }], stream: true })\n      });\n      const reader = response.body.getReader();\n      while (true) {\n        const { done, value } = await reader.read();\n        if (done) break;\n        controller.enqueue(value);\n      }\n      controller.close();\n    }\n  });\n\n  return new Response(stream, {\n    headers: { 'Content-Type': 'text/plain; charset=utf-8' }\n  });\n}\n\n// 4️⃣ Middleware — Auth Guard\n// middleware.js (project root, NOT in app/)\nimport { NextResponse } from 'next/server';\n\nexport const config = {\n  matcher: [\n    '/dashboard/:path*',    // Protect all dashboard routes\n    '/api/(?!public).*:path*', // Protect API routes except /api/public/*\n  ]\n};\n\nexport function middleware(request) {\n  const session = request.cookies.get('session')?.value;\n  const { pathname } = request.nextUrl;\n\n  // Unauthenticated user trying to access protected route\n  if (!session) {\n    const loginUrl = new URL('/login', request.url);\n    loginUrl.searchParams.set('callbackUrl', pathname);\n    return NextResponse.redirect(loginUrl);\n  }\n\n  // Add security headers\n  const response = NextResponse.next();\n  response.headers.set('X-Frame-Options', 'DENY');\n  response.headers.set('X-Content-Type-Options', 'nosniff');\n  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');\n\n  return response;\n}\n\n// 5️⃣ Middleware — Geo-Routing\nexport function middleware(request) {\n  const country = request.geo?.country; // e.g., 'IN', 'US', 'GB'\n  const url = request.nextUrl.clone();\n\n  if (country === 'IN' && url.pathname === '/pricing') {\n    url.pathname = '/pricing/in';\n    return NextResponse.rewrite(url);\n  }\n}",
+    "task": "Read a name from process.argv (fallback to 'Guest'). Greet the user. Then, define an array of user objects and log it using console.table. Finally, use console.time/timeEnd to measure a loop of 1 million iterations.",
+    "hint": "Extract args using process.argv.slice(2)[0]. Create the array, pass it to console.table(). Wrap a for loop in console.time('loop') and console.timeEnd('loop').",
     "learnings": [
-      { "title": "Route Handlers (REST APIs)", "desc": "Writing custom GET, POST, PUT, DELETE endpoints with NextResponse primitives." },
-      { "title": "Advanced Next.js Middleware", "desc": "Interacting with incoming requests for geo-routing, header mutations, and sub-domain redirects." },
-      { "title": "Streaming & Server-Sent Events", "desc": "Leveraging NDJSON and readable streams to pipe large AI payloads or live data feeds." }
+      { "title": "Standard Streams (stdin, stdout, stderr)", "desc": "Understanding how data flows into and out of a process at the OS level." },
+      { "title": "Console Grouping", "desc": "Using console.group() and console.groupEnd() to indent nested logs." },
+      { "title": "String Substitutions", "desc": "Using %s, %d, and %o placeholders in console.log()." }
     ],
+    "starterCode": `// Task: CLI I/O and Benchmarking\n\n// 1. Get name from CLI args, fallback to "Guest"\nconst name = undefined; // Extract from process.argv here\n\n// 2. Greet the user\n\n\n// 3. Define an array of objects and log with console.table\n\n\n// 4. Benchmark a loop of 1,000,000 iterations\n`,
+    "solutionCode": `// Task: CLI I/O and Benchmarking\n\n// 1. Get name from CLI args, fallback to "Guest"\nconst name = process.argv.slice(2)[0] || "Guest";\n\n// 2. Greet the user\nconsole.log(\`Hello, \${name}! Welcome to the CLI.\`);\n\n// 3. Define an array of objects and log with console.table\nconst users = [\n  { id: 1, name: "Ali", role: "Admin" },\n  { id: 2, name: "Bob", role: "User" },\n  { id: 3, name: "Charlie", role: "User" }\n];\nconsole.table(users);\n\n// 4. Benchmark a loop of 1,000,000 iterations\nconsole.time("loop_benchmark");\nfor (let i = 0; i < 1000000; i++) {\n  // Empty loop for benchmarking purposes\n}\nconsole.timeEnd("loop_benchmark");`,
+    "exampleCode": `// 🧠 Advanced Console & Process Tricks\n\n// --- String Substitutions ---\nconsole.log("Name: %s, Age: %d", "Ali", 25);\nconsole.log("Object: %o", { key: "value" });\n\n// --- Grouping ---\nconsole.group("User Details");\nconsole.log("Name: Ali");\nconsole.log("Age: 25");\nconsole.groupEnd();\n\n// --- Error & Warn Streams ---\nconsole.warn("This is a warning!");\nconsole.error("This is an error!");\n\n// --- Process Arguments ---\n// Run: node script.js --port 3000 --env prod\nconst args = process.argv.slice(2);\n// args = ['--port', '3000', '--env', 'prod']`,
     "tests": [
-      { "id": "t1", "description": "Should show GET, POST, PUT, DELETE methods", "check": "code => code.includes(\"GET\") && code.includes(\"POST\") && code.includes(\"PUT\") && code.includes(\"DELETE\")" },
-      { "id": "t2", "description": "Should use useState for selected method", "check": "code => /useState\\s*\\(\\s*[\"']GET[\"']\\s*\\)/.test(code)" },
-      { "id": "t3", "description": "Should display API endpoint path", "check": "code => code.includes(\"/api/users\")" },
-      { "id": "t4", "description": "Should show response data", "check": "code => code.includes(\"response\")" }
+      { "id": "t1", "description": "Should use process.argv", "check": "code => /process\\.argv/.test(code)" },
+      { "id": "t2", "description": "Should use .slice(2) on argv", "check": "code => /process\\.argv\\.slice\\s*\\(\\s*2\\s*\\)/.test(code)" },
+      { "id": "t3", "description": "Should use console.table", "check": "code => /console\\.table\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should use console.time and timeEnd", "check": "code => /console\\.time\\s*\\(/.test(code) && /console\\.timeEnd\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "Should have a fallback value for the name", "check": "code => /\\|\\|\\s*[\"']Guest[\"']/.test(code)" }
     ]
   },
   {
     "id": "07",
-    "slug": "database-integration",
-    "title": "Database Integration & Full-Stack Core",
-    "icon": "Database",
-    "overview": "Connect server runtimes to databases with type-safe ORMs, connection pooling, and transaction management.",
-    "explanation": "## Why Database Integration is Different in Next.js\n\nIn a traditional React app (CSR), your frontend can NEVER directly talk to a database — it always goes through an API. But in Next.js, Server Components and Server Actions run ON THE SERVER, meaning they can directly query databases without any API layer. This eliminates an entire tier of boilerplate.\n\nHowever, this power comes with responsibility: you must understand WHERE and HOW your database code runs, especially in serverless environments.\n\n## Choosing an ORM\n\n**Prisma** — The most popular ORM in the Next.js ecosystem:\n- Declarative schema file (`schema.prisma`) that defines your data model\n- Auto-generated, fully type-safe client (`prisma.user.findMany()`)\n- Built-in migrations system (`prisma migrate dev`)\n- Excellent TypeScript support with zero manual typing\n- Prisma Accelerate for serverless connection pooling\n\n**Drizzle ORM** — The lightweight, SQL-first alternative:\n- Schema defined in TypeScript (not a custom DSL)\n- Generates SQL that you can see and optimize\n- Extremely fast — minimal overhead over raw SQL\n- Great for developers who want SQL control with type safety\n- Works natively with Neon, PlanetScale, Turso\n\n## The Schema Layer\n\nYour schema is the single source of truth for your data model. It defines tables, columns, types, relations, and constraints. Both Prisma and Drizzle generate TypeScript types from this schema, so your entire data layer is end-to-end type-safe.\n\n## Connection Pooling — The Serverless Problem\n\nThis is the #1 gotcha in Next.js database integration. In serverless environments (Vercel, AWS Lambda), each function invocation can create a new database connection. If 100 users visit simultaneously, you might open 100 connections — most databases have a limit of 20-100 connections. You'll get \"Connection pool exhausted\" errors.\n\n**Solutions:**\n- **Prisma Accelerate** — A proxy that maintains a connection pool and forwards queries over HTTP\n- **Neon Serverless Driver** — Uses WebSocket-based connections that are much cheaper to open/close\n- **PgBouncer** — A standalone connection pooler you can host (works with any Postgres setup)\n- **@prisma/adapter-neon** — Prisma's native adapter for Neon's serverless driver\n\n## Transactions\n\nFor operations that must succeed or fail together (e.g., transfer money from A to B), use database transactions:\n\n```js\nawait prisma.$transaction([\n  prisma.account.update({ where: { id: fromId }, data: { balance: { decrement: 100 } } }),\n  prisma.account.update({ where: { id: toId }, data: { balance: { increment: 100 } } })\n]);\n```\n\nIf either update fails, both are rolled back. No partial state.\n\n## Security Rules\n\n- **NEVER** put database credentials in client components — they'll be shipped to the browser\n- Store credentials in `.env` files (never commit to git)\n- Use `prisma.$extends()` for row-level security logic\n- Always validate/sanitize user input before database operations\n- Use `select` to limit which columns are returned (never return password hashes)",
+    "slug": "conditions-logical-paths",
+    "title": "Conditions & Logical Paths",
+    "icon": "GitFork",
+    "overview": "Direct execution logic using structural evaluation paths, branching code based on dynamic values.",
+    "explanation": "## Controlling Program Flow\n\nConditions allow your program to make decisions. Instead of executing every line top-to-bottom, you can create branches that only run when specific criteria are met.\n\n## `if / else if / else`\nThe most flexible form of conditionals. JavaScript evaluates the condition in parentheses. If it's truthy, the block executes. You can chain multiple conditions using `else if`.\n\n## The `switch` Statement\n\nA cleaner alternative when you are comparing a SINGLE value against multiple exact matches (not ranges, not complex logical evaluations).\n\n**How it works:**\n1. It evaluates the expression in `switch(expression)`.\n2. It looks for a `case` that strictly matches (`===`) the result.\n3. If found, it executes that block.\n4. **Crucial:** It uses \"fall-through\". If you don't write `break;` at the end of a case, it will continue executing the NEXT case's code even if the values don't match.\n\n## Nested Conditions\n\nYou can put `if` statements inside other `if` statements. While sometimes necessary, deep nesting makes code hard to read. It's often better to use early returns (guard clauses) or logical operators (`&&`, `||`) to flatten the structure.",
     "keyRules": [
-      "Database queries should only run in Server Components or Server Actions",
-      "Use Prisma or Drizzle for type-safe database access",
-      "Connection pooling prevents connection exhaustion in serverless",
-      "Use transactions for atomic multi-step operations",
-      "Never expose database credentials to client-side code",
-      "Always use select() to limit returned columns",
-      "Define your schema as the single source of truth for data models"
+      "Use if/else for complex logic or range checks (e.g., > 90)",
+      "Use switch for strict equality matches against a single value",
+      "ALWAYS use 'break;' inside switch cases to prevent fall-through",
+      "Avoid deeply nested if statements; use early returns instead"
     ],
-    "task": "Create a component that displays a Prisma schema definition showing a User model with id, name, email, and posts fields, and a Post model with id, title, content, author, and authorId fields, with a relation between them.",
-    "hint": "Define the schema as a template string. Use a pre element with syntax-highlighting styles to display it. Include @id, @default, @unique, and @relation decorators.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const schema = `\nmodel User {\n  id        Int      @id @default(autoincrement())\n  name      String\n  email     String   @unique\n  posts     Post[]\n  createdAt DateTime @default(now())\n}\n\nmodel Post {\n  id       Int    @id @default(autoincrement())\n  title    String\n  content  String\n  author   User   @relation(fields: [authorId], references: [id])\n  authorId Int\n}`;\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Prisma Schema</h1>\n      <p style={{ color: \"#94a3b8\", fontSize: 13, marginBottom: 16 }}>schema.prisma — Type-safe database models</p>\n      <pre style={{ padding: 16, borderRadius: 8, background: \"#0f172a\", color: \"#a78bfa\", fontSize: 12, margin: 0, overflow: \"auto\", border: \"1px solid #1e293b\", lineHeight: 1.6 }}>{schema}</pre>\n    </div>\n  );\n}",
-    "exampleCode": "// 🗄️ Database Integration with Prisma\n\n// 📁 prisma/schema.prisma\ngenerator client {\n  provider = \"prisma-client-js\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id        Int      @id @default(autoincrement())\n  name      String\n  email     String   @unique\n  password  String   // Never select this in queries!\n  role      Role     @default(USER)\n  posts     Post[]\n  profile   Profile?\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n\n  @@map(\"users\") // Maps to \"users\" table in DB\n}\n\nmodel Post {\n  id        Int      @id @default(autoincrement())\n  title     String\n  content   String?\n  published Boolean  @default(false)\n  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)\n  authorId  Int\n  tags      PostTag[]\n  createdAt DateTime @default(now())\n\n  @@index([authorId]) // Performance index\n  @@map(\"posts\")\n}\n\nenum Role {\n  USER\n  ADMIN\n}\n\n// 📁 lib/db.ts — Singleton Prisma Client\nimport { PrismaClient } from '@prisma/client';\n\nconst globalForPrisma = globalThis;\nconst prisma = globalForPrisma.prisma || new PrismaClient();\n\nif (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;\n// Prevents multiple instances during hot-reload in development\n\nexport { prisma };\n\n// 📁 app/users/page.jsx — Query in Server Component\nimport { prisma } from '@/lib/db';\n\nexport default async function UsersPage() {\n  // ✅ Runs on server — no credentials exposed to client\n  const users = await prisma.user.findMany({\n    select: {           // Only select needed columns\n      id: true,\n      name: true,\n      email: true,\n      _count: { select: { posts: true } } // Count without loading\n    },\n    where: { role: 'ADMIN' },\n    orderBy: { createdAt: 'desc' },\n    take: 20,\n  });\n\n  return (\n    <ul>\n      {users.map(u => (\n        <li key={u.id}>\n          {u.name} — {u._count.posts} posts\n        </li>\n      ))}\n    </ul>\n  );\n}\n\n// 📁 app/actions/create-post.ts — Query in Server Action\n'use server';\nimport { prisma } from '@/lib/db';\nimport { revalidatePath } from 'next/cache';\n\nexport async function createPost(formData: FormData) {\n  const title = formData.get('title') as string;\n  const content = formData.get('content') as string;\n  const authorId = formData.get('authorId') as string;\n\n  // Transaction: create post + update user post count\n  await prisma.$transaction(async (tx) => {\n    await tx.post.create({\n      data: { title, content, authorId: Number(authorId) }\n    });\n    // Additional operations in same transaction...\n  });\n\n  revalidatePath('/blog');\n}\n\n// 📁 .env — Connection with pooling (Neon/Prisma Accelerate)\n// Direct connection (development):\nDATABASE_URL=\"postgresql://user:pass@localhost:5432/mydb\"\n\n// Pooled connection (production/Vercel):\nDATABASE_URL=\"postgresql://user:pass@ep-cool-name-12345.us-east-2.aws.neon.tech/mydb?sslmode=require&pgbouncer=true\"",
+    "task": "Create two functions: 1) `getGrade(score)` using if/else if to return 'A', 'B', 'C', or 'F'. 2) `getDayType(day)` using a switch statement to return 'Weekend', 'Weekday', or 'Invalid'.",
+    "hint": "In getGrade, check highest scores first (e.g., if score >= 90). In getDayType, group Saturday/Sunday for Weekend, Monday-Friday for Weekday, and default for Invalid.",
     "learnings": [
-      { "title": "ORMs: Prisma & Drizzle", "desc": "Defining type-safe schemas, managing migrations, and executing clean server queries." },
-      { "title": "Connection Pooling in Serverless", "desc": "Preventing serverless connection exhaustion via Prisma Accelerate or Neon serverless driver." },
-      { "title": "Transactions & Security Gates", "desc": "Handling complex atomic transactions and setting up row-level security." }
+      { "title": "Guard Clauses", "desc": "Flattening nested if/else structures by returning early." },
+      { "title": "Switch Fall-Through Intentionally", "desc": "Omitting break to group multiple cases to execute the same logic." },
+      { "title": "Ternary Operator Nesting", "desc": "Why nesting ternaries is bad practice and how to avoid it." }
     ],
+    "starterCode": `// Task: Implement If/Else and Switch logic\n\nfunction getGrade(score) {\n  // Return 'A' for >= 90, 'B' for >= 80, 'C' for >= 70, 'F' otherwise\n  \n}\n\nfunction getDayType(day) {\n  // Use switch to return 'Weekend', 'Weekday', or 'Invalid'\n  \n}\n\n// Test cases\nconsole.log(getGrade(95)); // Expect "A"\nconsole.log(getGrade(85)); // Expect "B"\nconsole.log(getDayType("Saturday")); // Expect "Weekend"\nconsole.log(getDayType("Tuesday")); // Expect "Weekday"\nconsole.log(getDayType("Funday")); // Expect "Invalid"`,
+    "solutionCode": `// Task: Implement If/Else and Switch logic\n\nfunction getGrade(score) {\n  // Return 'A' for >= 90, 'B' for >= 80, 'C' for >= 70, 'F' otherwise\n  if (score >= 90) {\n    return "A";\n  } else if (score >= 80) {\n    return "B";\n  } else if (score >= 70) {\n    return "C";\n  } else {\n    return "F";\n  }\n}\n\nfunction getDayType(day) {\n  // Use switch to return 'Weekend', 'Weekday', or 'Invalid'\n  switch (day) {\n    case "Saturday":\n    case "Sunday":\n      return "Weekend";\n    case "Monday":\n    case "Tuesday":\n    case "Wednesday":\n    case "Thursday":\n    case "Friday":\n      return "Weekday";\n    default:\n      return "Invalid";\n  }\n}\n\n// Test cases\nconsole.log(getGrade(95)); // Expect "A"\nconsole.log(getGrade(85)); // Expect "B"\nconsole.log(getDayType("Saturday")); // Expect "Weekend"\nconsole.log(getDayType("Tuesday")); // Expect "Weekday"\nconsole.log(getDayType("Funday")); // Expect "Invalid"`,
+    "exampleCode": `// 🧠 Flattening Nested Ifs (Guard Clauses)\n\n// BAD (Nested):\nfunction processUser(user) {\n  if (user) {\n    if (user.isActive) {\n      if (user.role === "admin") {\n        return "Admin Access";\n      }\n    }\n  }\n  return "No Access";\n}\n\n// GOOD (Guard Clauses):\nfunction processUserClean(user) {\n  if (!user) return "No Access";\n  if (!user.isActive) return "No Access";\n  if (user.role !== "admin") return "No Access";\n  \n  return "Admin Access";\n}`,
     "tests": [
-      { "id": "t1", "description": "Should show a User model", "check": "code => code.includes(\"model User\")" },
-      { "id": "t2", "description": "Should show a Post model", "check": "code => code.includes(\"model Post\")" },
-      { "id": "t3", "description": "Should have relation between User and Post", "check": "code => code.includes(\"@relation\")" },
-      { "id": "t4", "description": "Should use @id and @default", "check": "code => code.includes(\"@id\") && code.includes(\"@default\")" }
+      { "id": "t1", "description": "Should have an if/else if structure", "check": "code => /else\\s+if/.test(code)" },
+      { "id": "t2", "description": "Should have a switch statement", "check": "code => /switch\\s*\\(/.test(code)" },
+      { "id": "t3", "description": "Should use 'break' or implicit return in switch", "check": "code => /break;/.test(code) || /case.*return/.test(code)" },
+      { "id": "t4", "description": "Should handle a default case in switch", "check": "code => /default\\s*:/.test(code)" },
+      { "id": "t5", "description": "Should group Saturday and Sunday in switch", "check": "code => /case\\s*\"Saturday\"/.test(code) && /case\\s*\"Sunday\"/.test(code)" }
     ]
   },
   {
     "id": "08",
-    "slug": "auth-authorization",
-    "title": "Authentication & Authorization Security",
-    "icon": "Shield",
-    "overview": "Protect private layouts, configure multi-tenant rollouts, and authenticate users via industry-standard protocols.",
-    "explanation": "## Authentication vs Authorization\n\nThese are two fundamentally different concepts that are often confused:\n\n- **Authentication (AuthN)** — \"Who are you?\" — Verifying identity via passwords, OAuth, magic links, biometrics\n- **Authorization (AuthZ)** — \"What can you do?\" — Determining permissions, roles, and access levels after authentication\n\nA user can be authenticated (logged in) but not authorized (doesn't have permission to access a specific resource). Your app needs BOTH.\n\n## Auth.js (NextAuth.js)\n\nThe most flexible, standards-based auth solution for Next.js:\n\n**How it works:**\n1. You configure \"providers\" (Google, GitHub, email/password, etc.)\n2. Auth.js handles the OAuth dance, session creation, and token management\n3. A `SessionProvider` wraps your app (client-side) or you call `auth()` (server-side)\n4. Sessions can be stored in a database (more secure) or in JWTs (stateless, faster)\n\n**JWT vs Database sessions:**\n- JWT: Session data encoded in a token, no DB lookup needed, but can't revoke immediately\n- Database: Session ID in cookie, data looked up from DB on each request, can revoke instantly\n\n**Server-side session check (recommended):**\n```js\nimport { auth } from '@/auth';\nconst session = await auth();\nif (!session) redirect('/login');\n```\n\n**Client-side session check:**\n```js\n'use client';\nimport { useSession } from 'next-auth/react';\nconst { data: session, status } = useSession();\nif (status === 'unauthenticated') redirect('/login');\n```\n\n## B2C Identity Providers (Clerk / Kinde)\n\nIf you don't want to build auth from scratch, these provide pre-built solutions:\n\n**Clerk:**\n- Pre-built UI components (SignIn, SignUp, UserButton, UserProfile)\n- Handles password reset, email verification, 2FA, SSO\n- Middleware integration: `clerkMiddleware()` protects routes automatically\n- Organization support for multi-tenant apps\n- Webhooks for syncing user data to your database\n\n**Kinde:**\n- Similar to Clerk but with a simpler API surface\n- Built-in feature flags and audience management\n- Generous free tier\n\n## Role-Based Access Control (RBAC)\n\nAfter a user is authenticated, you need to control what they can access:\n\n**Implementation layers:**\n1. **Layout level** — Check role in a layout component, redirect if unauthorized\n2. **Page level** — Check role in the page component, show 403 if unauthorized\n3. **Component level** — Conditionally render UI elements based on role (hide admin buttons from regular users)\n4. **API level** — Check role in Route Handlers or Middleware before processing\n5. **Database level** — Row-level security (RLS) in PostgreSQL, or query filtering by ownership\n\n**Common role hierarchy:**\n- `SUPER_ADMIN` — Full system access, manage other admins\n- `ADMIN` — Manage users, content, settings\n- `EDITOR` — Create and edit content\n- `VIEWER` — Read-only access\n- `UNAUTHENTICATED` — Public access only\n\n## Security Best Practices\n\n- **HTTPS only** — Never transmit credentials over HTTP\n- **HttpOnly cookies** — Prevent XSS from stealing session tokens\n- **CSRF protection** — Server Actions have built-in CSRF tokens\n- **Rate limiting** — Use Middleware to limit login attempts\n- **Password hashing** — Use bcrypt/argon2, never store plain text\n- **Input sanitization** — Validate everything server-side with Zod\n- **Least privilege** — Database users should only have minimum required permissions",
+    "slug": "loops-iterations",
+    "title": "Loops & Iterations",
+    "icon": "Repeat",
+    "overview": "Automate repetitive tasks using standard and specialized loop structures for arrays and objects.",
+    "explanation": "## Why Loops?\n\nLoops allow you to execute a block of code multiple times without rewriting it. JavaScript provides several loop constructs, each suited for specific data structures.\n\n## Standard Loops\n- **`for`**: The classic loop. Best when you know exactly how many times you want to iterate, or when you need access to the index.\n- **`while`**: Runs as long as a condition is true. Best when the number of iterations is unknown.\n- **`do...while`**: Always executes the block AT LEAST ONCE, then checks the condition. Useful for input validation (though less common in pure JS than UI-based languages).\n\n## Specialized Iterators\n- **`for...of`**: Designed for **iterable objects** (Arrays, Strings, Maps, Sets). It gives you the VALUES directly. This is the modern, safest way to loop over arrays.\n- **`for...in`**: Designed for **enumerable properties of objects**. It gives you the KEYS (strings). \n\n### The `for...in` Trap\n**Never use `for...in` to loop over an Array.** It loops over all enumerable properties, including inherited prototype methods (like `Array.prototype.forEach` if someone modified it) and it returns string keys ('0', '1', '2') instead of numbers, which can cause weird type coercion bugs.",
     "keyRules": [
-      "Use Auth.js (NextAuth) for flexible, standards-based authentication",
-      "Clerk or Kinde provide drop-in auth with pre-built UI components",
-      "RBAC uses roles (admin, editor, viewer) to control access levels",
-      "Protect Server Components by checking session at the component level",
-      "Protect API routes by verifying tokens in middleware or route handlers",
-      "Use HttpOnly cookies for session storage (not localStorage)",
-      "Implement RBAC at layout, page, component, API, and database levels"
+      "Use 'for' when you need the numeric index",
+      "Use 'for...of' to iterate over Arrays, Strings, or Maps (gives values)",
+      "Use 'for...in' ONLY for plain Objects to get keys",
+      "NEVER use 'for...in' on Arrays",
+      "Use 'while' when the number of iterations is dynamic/unknown"
     ],
-    "task": "Create a component that demonstrates Role-Based Access Control. Show buttons for admin, editor, and viewer roles. When a role is selected, display the permissions associated with that role as styled tags.",
-    "hint": "Define a permissions object mapping roles to arrays of permission strings. Use useState for the selected role. Map over the permissions array to render styled permission tags.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const [role, setRole] = useState(\"admin\");\n  const permissions = {\n    admin: [\"Read\", \"Write\", \"Delete\", \"Manage Users\"],\n    editor: [\"Read\", \"Write\"],\n    viewer: [\"Read\"],\n  };\n  const colors = { admin: \"#a78bfa\", editor: \"#60a5fa\", viewer: \"#94a3b8\" };\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Role-Based Access Control</h1>\n      <p style={{ color: \"#94a3b8\", fontSize: 13, marginBottom: 16 }}>Switch roles to see permissions</p>\n      <div style={{ display: \"flex\", gap: 6, marginBottom: 16 }}>\n        {Object.keys(permissions).map((r) => (\n          <button key={r} onClick={() => setRole(r)} style={{ padding: \"6px 14px\", borderRadius: 6, border: \"none\", cursor: \"pointer\", fontSize: 12, fontWeight: 600, textTransform: \"capitalize\", background: role === r ? colors[r] + \"22\" : \"rgba(255,255,255,0.04)\", color: role === r ? colors[r] : \"#64748b\", borderLeft: role === r ? \"3px solid \" + colors[r] : \"3px solid transparent\" }}>{r}</button>\n        ))}\n      </div>\n      <div style={{ display: \"flex\", gap: 8, flexWrap: \"wrap\" }}>\n        {permissions[role].map((p) => (\n          <span key={p} style={{ padding: \"6px 12px\", borderRadius: 20, fontSize: 12, fontWeight: 500, background: colors[role] + \"15\", color: colors[role], border: \"1px solid \" + colors[role] + \"30\" }}>{p}</span>\n        ))}\n      </div>\n    </div>\n  );\n}",
-    "exampleCode": "// 🔐 Authentication & Authorization in Next.js\n\n// 1️⃣ Auth.js Configuration\n// auth.ts (project root)\nimport NextAuth from 'next-auth';\nimport GitHub from 'next-auth/providers/github';\nimport Credentials from 'next-auth/providers/credentials';\nimport { db } from '@/lib/db';\nimport bcrypt from 'bcryptjs';\n\nexport const { handlers, auth, signIn, signOut } = NextAuth({\n  providers: [\n    GitHub({ clientId: process.env.GITHUB_ID, clientSecret: process.env.GITHUB_SECRET }),\n    Credentials({\n      async authorize(credentials) {\n        const user = await db.user.findUnique({ where: { email: credentials.email } });\n        if (!user || !bcrypt.compareSync(credentials.password, user.password)) {\n          return null; // Auth failed\n        }\n        return { id: user.id, name: user.name, email: user.email, role: user.role };\n      }\n    })\n  ],\n  callbacks: {\n    async jwt({ token, user }) {\n      if (user) token.role = user.role; // Add role to JWT\n      return token;\n    },\n    async session({ session, token }) {\n      session.user.role = token.role; // Expose role in session\n      return session;\n    }\n  },\n  pages: { signIn: '/login' },\n  session: { strategy: 'jwt' } // or 'database'\n});\n\n// 2️⃣ Protect Server Components\n// app/dashboard/page.jsx\nimport { auth } from '@/auth';\nimport { redirect } from 'next/navigation';\n\nexport default async function DashboardPage() {\n  const session = await auth();\n  if (!session) redirect('/login');\n  if (session.user.role !== 'ADMIN') redirect('/unauthorized');\n\n  return <h1>Welcome, {session.user.name}</h1>;\n}\n\n// 3️⃣ Protect with Middleware\n// middleware.ts\nimport { auth } from '@/auth';\nimport { NextResponse } from 'next/server';\n\nexport default auth((req) => {\n  const isLoggedIn = !!req.auth;\n  const isOnDashboard = req.nextUrl.pathname.startsWith('/dashboard');\n\n  if (isOnDashboard && !isLoggedIn) {\n    return NextResponse.redirect(new URL('/login', req.url));\n  }\n\n  // RBAC in middleware\n  if (req.nextUrl.pathname.startsWith('/admin') && req.auth?.user?.role !== 'ADMIN') {\n    return NextResponse.redirect(new URL('/unauthorized', req.url));\n  }\n\n  return NextResponse.next();\n});\n\nexport const config = { matcher: ['/dashboard/:path*', '/admin/:path*'] };\n\n// 4️⃣ RBAC Utility\n// lib/permissions.ts\nconst ROLE_PERMISSIONS = {\n  SUPER_ADMIN: ['read', 'write', 'delete', 'manage_users', 'manage_settings'],\n  ADMIN: ['read', 'write', 'delete', 'manage_users'],\n  EDITOR: ['read', 'write'],\n  VIEWER: ['read'],\n};\n\nexport function hasPermission(userRole: string, permission: string): boolean {\n  return ROLE_PERMISSIONS[userRole]?.includes(permission) ?? false;\n}\n\n// Usage in Server Component:\n// if (!hasPermission(session.user.role, 'delete')) {\n//   return <p>Access denied</p>;\n// }\n\n// 5️⃣ Clerk Alternative (Drop-in Auth)\n// middleware.ts\nimport { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';\n\nconst isProtectedRoute = createRouteMatcher(['/dashboard(.*)', '/settings(.*)']);\n\nexport default clerkMiddleware(async (auth, req) => {\n  if (isProtectedRoute(req)) await auth.protect();\n});\n\nexport const config = { matcher: ['/((?!.*\\\\..*|_next).*)', '/', '/(api|trpc)(.*)'] };",
+    "task": "Create an array of colors and an object representing a car. Use 'for...of' to print the array values. Use 'for...in' to print the object keys and values. Finally, use a 'while' loop to count down from 3 to 1.",
+    "hint": "Loop through the array with `for (const color of colors)`. Loop through the object with `for (const key in car)`. Set a counter to 3 for the while loop.",
     "learnings": [
-      { "title": "Auth.js (NextAuth) Integration", "desc": "Implementing session providers, JWT vs database strategies, and custom login portals." },
-      { "title": "B2C Identity Providers (Clerk/Kinde)", "desc": "Setting up drop-in multi-tenant user authentication, webhooks, and profile structures." },
-      { "title": "Role-Based Access Control (RBAC)", "desc": "Securing layouts, API endpoints, and individual actions based on permissions." }
+      { "title": "Iterable Protocols", "desc": "How objects become iterable by defining a [Symbol.iterator] method." },
+      { "title": "Loop Performance", "desc": "Micro-benchmarks of for vs for...of vs while in modern V8 engines." },
+      { "title": "Breaking and Continuing", "desc": "Controlling loop flow (covered in detail in the next topic)." }
     ],
+    "starterCode": `// Task: Demonstrate for...of, for...in, and while\n\nconst colors = ["Red", "Green", "Blue"];\nconst car = { brand: "Toyota", model: "Corolla", year: 2020 };\n\n// 1. Loop through colors using for...of\n\n\n// 2. Loop through car properties using for...in\n\n\n// 3. Count down from 3 to 1 using while\n`,
+    "solutionCode": `// Task: Demonstrate for...of, for...in, and while\n\nconst colors = ["Red", "Green", "Blue"];\nconst car = { brand: "Toyota", model: "Corolla", year: 2020 };\n\n// 1. Loop through colors using for...of\nconsole.log("--- Colors ---");\nfor (const color of colors) {\n  console.log(color);\n}\n\n// 2. Loop through car properties using for...in\nconsole.log("--- Car Specs ---");\nfor (const key in car) {\n  console.log(\`\${key}: \${car[key]}\`);\n}\n\n// 3. Count down from 3 to 1 using while\nconsole.log("--- Countdown ---");\nlet count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count--;\n}`,
+    "exampleCode": `// 🧠 The for...in Array Trap\n\nconst arr = ["a", "b", "c"];\narr.customProp = "Oops!";\n\n// BAD: for...in loops over custom properties and uses string keys\nfor (const key in arr) {\n  console.log(typeof key); // "string" (not number!)\n  console.log(key);        // "0", "1", "2", "customProp"\n}\n\n// GOOD: for...of only loops over iterable values\nfor (const val of arr) {\n  console.log(val); // "a", "b", "c"\n}`,
     "tests": [
-      { "id": "t1", "description": "Should have admin, editor, viewer roles", "check": "code => code.includes(\"admin\") && code.includes(\"editor\") && code.includes(\"viewer\")" },
-      { "id": "t2", "description": "Should use useState for role", "check": "code => /useState\\s*\\(\\s*[\"']/.test(code)" },
-      { "id": "t3", "description": "Should display permissions for selected role", "check": "code => /permissions\\[role\\]/.test(code) || /permissions\\.get/.test(code)" },
-      { "id": "t4", "description": "Should have Read permission", "check": "code => code.includes(\"Read\")" }
+      { "id": "t1", "description": "Should use for...of loop", "check": "code => /for\\s*\\(\\s*const\\s+\\w+\\s+of\\s+/.test(code)" },
+      { "id": "t2", "description": "Should use for...in loop", "check": "code => /for\\s*\\(\\s*const\\s+\\w+\\s+in\\s+/.test(code)" },
+      { "id": "t3", "description": "Should use a while loop", "check": "code => /while\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should access object value using bracket notation in for...in", "check": "code => /car\\[key\\]/.test(code) || /\\w+\\[\\w+\\]/.test(code)" },
+      { "id": "t5", "description": "Should decrement a counter in the while loop", "check": "code => /\\w+--/.test(code) || /--\\w+/.test(code)" }
     ]
   },
   {
     "id": "09",
-    "slug": "state-management-hydration",
-    "title": "State Management & Server Hydration",
-    "icon": "Code",
-    "overview": "Coordinate state across server-to-client handoffs without UI flickering or hydration mismatch bugs.",
-    "explanation": "## The Server-Client State Problem\n\nIn traditional React, all state lives in the browser. Simple. But Next.js has a server-to-client boundary that introduces unique challenges:\n\n1. **Server Components** can fetch data but can't use `useState` or `useEffect`\n2. **Client Components** can use state but can't directly access the database\n3. Data must flow from server to client as **serializable props**\n4. The initial client render must match the server render exactly (**hydration matching**)\n\nIf you get this wrong, you'll see React hydration errors, flickering UI, or stale data.\n\n## How Data Flows: Server → Client\n\nThe correct pattern is a one-way flow:\n\n1. **Server Component** fetches data from DB/API\n2. Server Component passes data as props to a **Client Component**\n3. Client Component uses that data as **initial state**\n4. Client Component manages any subsequent local state changes\n\n```jsx\n// Server Component\nasync function Page() {\n  const posts = await db.post.findMany(); // Server-only\n  return <PostList initialPosts={posts} />; // Pass as prop\n}\n\n// Client Component\n'use client';\nfunction PostList({ initialPosts }) {\n  const [posts, setPosts] = useState(initialPosts); // Initialize from prop\n  // Now client can modify state locally\n}\n```\n\n## Hydration Mismatch — The Most Common Bug\n\nReact expects the server-rendered HTML and the first client render to be **identical**. If they differ, React throws a hydration warning and forces a re-render, causing visual flickering.\n\n**Common causes:**\n- Using `Date.now()` or `Math.random()` in initial render (different values on server vs client)\n- Using `window` or `localStorage` before `useEffect`\n- Conditionally rendering based on browser-only state\n- Relying on state that changes between server and client render\n\n**Fixes:**\n- Use `useEffect` for any browser-only logic (runs only on client)\n- Use `suppressHydrationWarning` on specific elements (last resort)\n- Initialize state from server-fetched data, not browser APIs\n\n## URL as Source of Truth\n\nFor filterable, paginated UIs (product listings, search results, dashboards), the URL is the best state manager:\n\n- `/products?category=shoes&sort=price&page=2`\n- State is **shareable** (send the URL to someone)\n- State is **bookmarkable** (browser back/forward works)\n- State is **SSR-compatible** (server reads searchParams and renders correctly)\n- No hydration mismatch (URL is identical on server and client)\n\nIn Next.js App Router, use `searchParams` prop in page components:\n```jsx\nexport default async function ProductsPage({ searchParams }) {\n  const { category, sort, page } = searchParams;\n  const products = await db.product.findMany({ where: { category } });\n  return <ProductGrid products={products} />;\n}\n```\n\n## Global State: Zustand & Redux\n\nFor truly global state (theme, cart, user preferences), you can use Zustand or Redux. But there's a critical rule in Next.js:\n\n**NEVER create a store at module scope on the server.** If you do, all users on the same server instance will share the same store — User A's cart appears in User B's session!\n\n**Correct pattern — Factory function:**\n```js\n// lib/store.ts\nimport { create } from 'zustand';\n\nexport function createCartStore() {\n  return create((set) => ({\n    items: [],\n    addItem: (item) => set((state) => ({ items: [...state.items, item] })),\n  }));\n}\n\n// In Client Component:\n'use client';\nimport { createContext, useRef } from 'react';\nimport { createCartStore } from '@/lib/store';\n\nexport const CartStoreContext = createContext(null);\n\nexport function CartProvider({ children }) {\n  const storeRef = useRef(null);\n  if (!storeRef.current) storeRef.current = createCartStore(); // One per component tree\n  return (\n    <CartStoreContext.Provider value={storeRef.current}>\n      {children}\n    </CartStoreContext.Provider>\n  );\n}\n```",
+    "slug": "control-keywords",
+    "title": "Control Keywords",
+    "icon": "CornerDownLeft",
+    "overview": "Manipulate loop iterations and function execution instantly using break, continue, and return.",
+    "explanation": "## Altering Default Flow\n\nBy default, loops run to completion and functions run to their final closing brace. Control keywords let you short-circuit this default behavior.\n\n## `break`\nCompletely terminates the loop or switch statement immediately. Execution continues on the line *after* the loop. \n*Use case:* Searching an array. Once you find the item you are looking for, there is no need to keep checking the rest of the array. `break` saves CPU cycles.\n\n## `continue`\nSkips the remaining code inside the current iteration and jumps straight to the next iteration of the loop.\n*Use case:* Filtering out unwanted values. If you encounter an invalid item, `continue` skips it without you having to wrap the entire loop body in a massive `if/else` block.\n\n## `return`\nImmediately exits the *entire function*, optionally passing a value back to the caller. If used inside a loop, it doesn't just break the loop—it kills the whole function.\n*Use case:* Guard clauses (early returns). If parameters are invalid, `return` immediately instead of wrapping all your logic in an `if` block.\n\n## Order of Operations\n\nThese keywords only affect their immediate enclosing block. If you have a nested loop, `break` only breaks out of the inner loop, not the outer one (unless you use labeled statements, which are rarely used).",
     "keyRules": [
-      "Only pass serializable data from Server to Client Components",
-      "Create global store instances per-request, never at module scope on server",
-      "URL searchParams can serve as the single source of truth for filters",
-      "Avoid hydration mismatches by keeping server and initial client state identical",
-      "Use Zustand or Redux with proper factory patterns in full-stack apps",
-      "Use useEffect for any browser-only APIs (window, localStorage, etc.)",
-      "Never use Date.now(), Math.random(), or window in initial render"
+      "break terminates the entire loop immediately",
+      "continue skips the rest of the current iteration and moves to the next",
+      "return exits the entire function, not just the loop",
+      "Use break when searching to stop once found",
+      "Use continue to skip unwanted items cleanly"
     ],
-    "task": "Create a searchable list component. Use useState for the search input, define an array of items, filter them based on the search term using .filter() and .includes(), and display the filtered results. Show a 'No results found' message when the filter returns empty.",
-    "hint": "Create a controlled input with value and onChange. Use items.filter() with toLowerCase().includes() to match the search term. Conditionally render a message when filtered.length === 0.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const [search, setSearch] = useState(\"\");\n  const items = [\"Next.js Docs\", \"React Tutorial\", \"TypeScript Guide\", \"Tailwind CSS\", \"Prisma ORM\"];\n  const filtered = items.filter((i) => i.toLowerCase().includes(search.toLowerCase()));\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20, maxWidth: 360 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>URL as State</h1>\n      <p style={{ color: \"#94a3b8\", fontSize: 13, marginBottom: 16 }}>searchParams as single source of truth</p>\n      <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder=\"Filter items...\" style={{ width: \"100%\", padding: \"8px 12px\", borderRadius: 6, border: \"1px solid #334155\", background: \"#0f172a\", color: \"#e2e8f0\", fontSize: 13, boxSizing: \"border-box\", marginBottom: 12 }} />\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: 6 }}>\n        {filtered.map((item) => (\n          <div key={item} style={{ padding: \"8px 12px\", borderRadius: 6, background: \"rgba(96,165,250,0.08)\", border: \"1px solid rgba(96,165,250,0.15)\", color: \"#cbd5e1\", fontSize: 13 }}>{item}</div>\n        ))}\n        {filtered.length === 0 && <p style={{ color: \"#64748b\", fontSize: 13, textAlign: \"center\" }}>No results found</p>}\n      </div>\n    </div>\n  );\n}",
-    "exampleCode": "// 🧠 State Management & Hydration in Next.js\n\n// 1️⃣ Correct Server → Client Data Flow\n// app/posts/page.jsx (Server Component)\nimport { db } from '@/lib/db';\nimport { PostList } from './PostList'; // Client Component\n\nexport default async function PostsPage() {\n  // Fetch on server — secure, no credentials exposed\n  const posts = await db.post.findMany({\n    orderBy: { createdAt: 'desc' },\n    take: 20,\n  });\n\n  // Pass as serializable prop to Client Component\n  return <PostList initialPosts={posts} />;\n}\n\n// app/posts/PostList.jsx (Client Component)\n'use client';\nimport { useState } from 'react';\n\nexport function PostList({ initialPosts }) {\n  // Initialize client state from server prop\n  const [posts, setPosts] = useState(initialPosts);\n  const [filter, setFilter] = useState('all');\n\n  const filtered = filter === 'all' ? posts : posts.filter(p => p.category === filter);\n\n  return (\n    <div>\n      <select value={filter} onChange={e => setFilter(e.target.value)}>\n        <option value=\"all\">All</option>\n        <option value=\"tech\">Tech</option>\n        <option value=\"design\">Design</option>\n      </select>\n      {filtered.map(post => <PostCard key={post.id} post={post} />)}\n    </div>\n  );\n}\n\n// 2️⃣ URL as State (searchParams)\n// app/products/page.jsx\nexport default async function ProductsPage({ searchParams }) {\n  const { q, category, sort, page = '1' } = searchParams;\n\n  const products = await db.product.findMany({\n    where: {\n      category: category || undefined,\n      OR: q ? [\n        { name: { contains: q, mode: 'insensitive' } },\n        { description: { contains: q, mode: 'insensitive' } },\n      ] : undefined,\n    },\n    orderBy: { [sort || 'createdAt']: 'desc' },\n    take: 12,\n    skip: (Number(page) - 1) * 12,\n  });\n\n  return (\n    <div>\n      {/* URL updates = state updates = shareable & bookmarkable */}\n      <SearchForm currentQuery={q} />\n      <ProductGrid products={products} />\n    </div>\n  );\n}\n\n// 3️⃣ Zustand with Factory Pattern (prevents state leakage)\n// lib/cart-store.ts\nimport { create } from 'zustand';\n\nexport function createCartStore() {\n  return create<CartState>((set) => ({\n    items: [],\n    addItem: (product) => set((state) => ({\n      items: [...state.items, { ...product, qty: 1 }]\n    })),\n    removeItem: (id) => set((state) => ({\n      items: state.items.filter(i => i.id !== id)\n    })),\n    getTotal: () => { /* ... */ },\n  }));\n}\n\n// app/providers.jsx\n'use client';\nimport { createContext, useRef } from 'react';\nimport { createCartStore } from '@/lib/cart-store';\n\nexport const CartContext = createContext(null);\n\nexport function Providers({ children }) {\n  // Create ONE store instance per provider mount (not per request on server)\n  const storeRef = useRef();\n  if (!storeRef.current) {\n    storeRef.current = createCartStore();\n  }\n\n  return (\n    <CartContext.Provider value={storeRef.current}>\n      {children}\n    </CartContext.Provider>\n  );\n}\n\n// 4️⃣ Avoiding Hydration Mismatch\n'use client';\nimport { useState, useEffect } from 'react';\n\nfunction ThemeToggle() {\n  const [theme, setTheme] = useState('dark'); // Same on server & client\n\n  // Read from localStorage ONLY in useEffect (client-only)\n  useEffect(() => {\n    const saved = localStorage.getItem('theme');\n    if (saved) setTheme(saved);\n  }, []);\n\n  // ❌ WRONG — causes hydration mismatch:\n  // const [theme, setTheme] = useState(localStorage.getItem('theme'));\n}\n\n// 5️⃣ Session State from Auth\n// app/layout.jsx\nimport { SessionProvider } from 'next-auth/react';\n\nexport default function RootLayout({ children, session }) {\n  return (\n    <html>\n      <body>\n        <SessionProvider session={session}>\n          {children}\n        </SessionProvider>\n      </body>\n    </html>\n  );\n}",
+    "task": "Write a function `findFirstMultiple(arr, divisor)` that loops through an array and uses 'break' to return the first number divisible by the divisor. Write another function `logOdds(arr)` that uses 'continue' to skip even numbers and only log odd ones.",
+    "hint": "In findFirstMultiple, use `if (num % divisor === 0) { break/return; }`. In logOdds, use `if (num % 2 === 0) { continue; }`.",
     "learnings": [
-      { "title": "Server-to-Client State Handoff", "desc": "Passing heavy configuration data or pre-fetched arrays safely via serializable props." },
-      { "title": "Zustand & Redux in Full-Stack", "desc": "Creating unique state stores per request to avoid multi-user state leakage." },
-      { "title": "URL Context State", "desc": "Utilizing searchParams as the single source of truth for dashboard filters." }
+      { "title": "Labeled Statements", "desc": "Using outerLoop: and break outerLoop; to break out of nested loops." },
+      { "title": "Return vs Break inside Loops", "desc": "How return inside a loop stops the function entirely, which can cause bugs if you intended to just skip an iteration." }
     ],
+    "starterCode": "// Task: Demonstrate break and continue\n\nfunction findFirstMultiple(arr, divisor) {\n  // Loop through arr, return the first number divisible by divisor\n  // Hint: Use break or return when found\n}\n\nfunction logOdds(arr) {\n  // Loop through arr, use continue to skip even numbers\n  // Log only the odd numbers\n}\n\n// Tests\nconsole.log(findFirstMultiple([4, 5, 10, 12], 5)); // Expect 5\nconsole.log(logOdds([1, 2, 3, 4, 5])); // Expect to log 1, 3, 5",
+    "solutionCode": "// Task: Demonstrate break and continue\n\nfunction findFirstMultiple(arr, divisor) {\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] % divisor === 0) {\n      return arr[i]; // Returns immediately, ending the function\n    }\n  }\n  return null; // Fallback if none found\n}\n\nfunction logOdds(arr) {\n  for (let i = 0; i < arr.length; i++) {\n    if (arr[i] % 2 === 0) {\n      continue; // Skips the console.log below and moves to next iteration\n    }\n    console.log(arr[i]);\n  }\n}\n\n// Tests\nconsole.log(\"Found:\", findFirstMultiple([4, 5, 10, 12], 5)); // 5\nconsole.log(\"Odds:\");\nlogOdds([1, 2, 3, 4, 5]); // Logs 1, 3, 5",
+    "exampleCode": "// 🧠 Advanced Control Flow\n\n// --- Labeled Break for Nested Loops ---\nouterLoop: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (i === 1 && j === 1) {\n      console.log(`Breaking out at i=\${i}, j=\${j}`);\n      break outerLoop; // Breaks BOTH loops\n    }\n  }\n}\n\n// --- Return inside a Loop (Be Careful) ---\nfunction hasOddNumber(arr) {\n  arr.forEach(num => {\n    if (num % 2 !== 0) {\n      return true; // ⚠️ BUG: This only returns from the forEach callback, not the function!\n    }\n  });\n  return false;\n}",
     "tests": [
-      { "id": "t1", "description": "Should use useState for search", "check": "code => /useState\\s*\\(\\s*[\"'][\"']\\s*\\)/.test(code)" },
-      { "id": "t2", "description": "Should filter items based on search", "check": "code => /\\.filter\\s*\\(/.test(code) && /\\.includes\\s*\\(/.test(code)" },
-      { "id": "t3", "description": "Should have a controlled input", "check": "code => code.includes(\"value={search}\") && code.includes(\"onChange\")" },
-      { "id": "t4", "description": "Should handle empty results", "check": "code => code.includes(\"No results\") || code.includes(\"0\")" }
+      { "id": "t1", "description": "Should use 'return' to exit the first function early", "check": "code => /return\\s+arr\\[i\\]/.test(code)" },
+      { "id": "t2", "description": "Should use 'continue' in the second function", "check": "code => /continue;/.test(code)" },
+      { "id": "t3", "description": "Should check for even numbers using modulo 2", "check": "code => /%\\s*2\\s*===\\s*0/.test(code)" },
+      { "id": "t4", "description": "Should check for divisibility using modulo", "check": "code => /%\\s*divisor\\s*===\\s*0/.test(code)" }
     ]
   },
   {
     "id": "10",
-    "slug": "performance-optimization",
-    "title": "Performance Optimization & Core Web Vitals",
-    "icon": "Gauge",
-    "overview": "Optimize user-perceived performance with Google's Core Web Vitals metrics and Next.js built-in optimization tools.",
-    "explanation": "## Why Performance Matters\n\nGoogle uses Core Web Vitals as a ranking factor. Slow sites lose users — 53% of mobile users abandon sites that take longer than 3 seconds to load. But performance isn't just about speed scores; it's about **perceived performance** — how fast your site FEELS to a real human being.\n\n## The Three Core Web Vitals\n\n### LCP (Largest Contentful Paint) — Loading\n**What it measures:** How long it takes for the largest content element (image, heading, block of text) to become visible.\n**Target:** < 2.5 seconds (Good), 2.5-4s (Needs Improvement), > 4s (Poor)\n**What affects it:** Server response time, render-blocking resources, slow image loading, no CDN, excessive client-side JavaScript.\n**How to fix in Next.js:**\n- Use `next/image` with `priority` on above-the-fold images\n- Use Server Components to reduce client JS\n- Use SSG/ISR for faster TTFB\n- Optimize fonts with `next/font`\n- Preload critical resources\n\n### INP (Interaction to Next Paint) — Interactivity\n**What it measures:** How long the browser takes to respond to a user interaction (click, tap, keypress). Replaced FID as the official metric in March 2024.\n**Target:** < 200ms (Good), 200-500ms (Needs Improvement), > 500ms (Poor)\n**What affects it:** Heavy JavaScript execution on the main thread, long event handlers, unoptimized third-party scripts, large React re-renders.\n**How to fix in Next.js:**\n- Use `next/dynamic` with `ssr: false` for heavy client components\n- Split code with dynamic imports\n- Use `useTransition` for non-urgent state updates\n- Debounce expensive operations\n- Remove or defer third-party scripts\n\n### CLS (Cumulative Layout Shift) — Visual Stability\n**What it measures:** How much visible content shifts unexpectedly during loading. Ever been reading an article and the text jumped because an ad loaded above it? That's CLS.\n**Target:** < 0.1 (Good), 0.1-0.25 (Needs Improvement), > 0.25 (Poor)\n**What affects it:** Images without dimensions, dynamically injected content above existing content, web fonts causing text reflow, ads without reserved space.\n**How to fix in Next.js:**\n- `next/image` automatically sets width/height (prevents image CLS)\n- `next/font` automatically sets font-display: swap with size adjustment\n- Always specify dimensions for images, videos, iframes\n- Reserve space for dynamic content (skeletons, placeholders)\n- Use CSS `aspect-ratio` for responsive containers\n\n## Next.js Built-in Optimizations\n\n### next/image\n- Automatic WebP/AVIF conversion (smaller files)\n- Lazy loading for below-the-fold images\n- Blur placeholder (no layout shift)\n- Responsive srcset generation\n- Remote image optimization (configure domains in next.config.js)\n\n### next/font\n- Zero layout shift (automatically calculates font metrics)\n- Self-hosted fonts (no external requests — better privacy and speed)\n- Supports Google Fonts, local fonts, and any font file\n\n### next/dynamic\n- Code-splitting on demand\n- Load heavy components only when needed (modals, charts, editors)\n- `ssr: false` option for client-only libraries (Leaflet, Chart.js)\n- `loading` fallback for Suspense-like behavior\n\n### next/script\n- Strategy control: `beforeInteractive`, `afterInteractive`, `lazyOnload`\n- Defer non-critical scripts to avoid blocking the main thread\n\n### @next/bundle-analyzer\n- Visualizes what's in each JavaScript chunk\n- Find unexpectedly large bundles\n- Identify shared dependencies that could be deduplicated",
+    "slug": "functions-foundations",
+    "title": "Functions Foundations",
+    "icon": "Code2",
+    "overview": "Master baseline declarations, syntax setups, and passing functions as data via callbacks.",
+    "explanation": "## What is a Function?\n\nA function is a reusable block of code designed to perform a specific task. Functions are fundamental because they allow you to write DRY (Don't Repeat Yourself) code, encapsulate logic, and create scopes.\n\n## Declaration vs Expression\n\n1. **Function Declaration:** `function greet() {}`\n   - Fully hoisted. You can call it before it's defined in the file.\n   \n2. **Function Expression:** `const greet = function() {}`\n   - NOT hoisted (the variable is hoisted, but assigned `undefined` until the code executes that line).\n   - You can create anonymous functions or named function expressions.\n\n## Arrow Functions (ES6)\n\nSyntax: `const greet = () => {}` or `const add = (a, b) => a + b;`\n- Shorter syntax.\n- **Lexical `this` binding:** They do not have their own `this` context; they inherit `this` from the parent scope. (Crucial for objects/methods, though less relevant right now since we aren't doing DOM/OOP yet).\n- If the body is a single expression, the curly braces and `return` keyword are implicit.\n\n## Callbacks\n\nIn JavaScript, functions are \"first-class citizens.\" This means they can be assigned to variables, stored in arrays, and passed as arguments into other functions. \nA function passed into another function is called a **callback**.",
     "keyRules": [
-      "Use next/image for automatic WebP conversion, lazy loading, and blur placeholders",
-      "Use next/font for zero-layout-shift font loading",
-      "Use next/dynamic for code-splitting heavy components",
-      "Target LCP < 2.5s, INP < 200ms, CLS < 0.1",
-      "Use @next/bundle-analyzer to identify large bundles",
-      "Add priority prop to above-the-fold images for faster LCP",
-      "Use useTransition for non-urgent state updates to improve INP"
+      "Declarations are fully hoisted; expressions are not",
+      "Arrow functions have implicit returns for single expressions",
+      "Arrow functions do not have their own 'this' context",
+      "Functions can be passed as arguments (callbacks)",
+      "Always use parentheses () for arrow functions returning object literals: () => ({})"
     ],
-    "task": "Create a component that displays Core Web Vitals as a list. Show each metric (LCP, FID, CLS, INP) with its full name, target value, and a colored status indicator. Use different colors for 'good' and 'needs-work' statuses.",
-    "hint": "Define an array of vital objects with name, full, target, status, and color properties. Map over them to render rows with the metric info and a small colored circle for status.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const vitals = [\n    { name: \"LCP\", full: \"Largest Contentful Paint\", target: \"< 2.5s\", status: \"good\", color: \"#34d399\" },\n    { name: \"FID\", full: \"First Input Delay\", target: \"< 100ms\", status: \"good\", color: \"#34d399\" },\n    { name: \"CLS\", full: \"Cumulative Layout Shift\", target: \"< 0.1\", status: \"good\", color: \"#34d399\" },\n    { name: \"INP\", full: \"Interaction to Next Paint\", target: \"< 200ms\", status: \"needs-work\", color: \"#fbbf24\" },\n  ];\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Core Web Vitals</h1>\n      <p style={{ color: \"#94a3b8\", fontSize: 13, marginBottom: 16 }}>Google's user experience metrics</p>\n      <div style={{ display: \"flex\", flexDirection: \"column\", gap: 8 }}>\n        {vitals.map((v) => (\n          <div key={v.name} style={{ display: \"flex\", alignItems: \"center\", gap: 12, padding: \"10px 14px\", borderRadius: 8, background: \"rgba(255,255,255,0.03)\", border: \"1px solid rgba(255,255,255,0.07)\" }}>\n            <div style={{ width: 10, height: 10, borderRadius: \"50%\", background: v.color, flexShrink: 0 }}></div>\n            <div style={{ flex: 1 }}>\n              <div style={{ color: \"#e2e8f0\", fontSize: 13, fontWeight: 600 }}>{v.name} <span style={{ color: \"#64748b\", fontWeight: 400 }}>- {v.full}</span></div>\n            </div>\n            <div style={{ padding: \"3px 10px\", borderRadius: 12, fontSize: 11, fontWeight: 600, background: v.color + \"18\", color: v.color }}>{v.target}</div>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}",
-    "exampleCode": "// ⚡ Performance Optimization in Next.js\n\n// 1️⃣ next/image — Optimized Images\nimport Image from 'next/image';\n\nexport default function HeroSection() {\n  return (\n    <div>\n      {/* Above the fold — use priority for faster LCP */}\n      <Image\n        src=\"/hero.jpg\"\n        alt=\"Hero image\"\n        width={1200}\n        height={600}\n        priority  // Preloads this image — critical for LCP\n        // Automatic: WebP/AVIF, lazy loading, blur placeholder, responsive srcset\n      />\n\n      {/* Below the fold — lazy loaded automatically */}\n      <Image\n        src=\"/gallery-1.jpg\"\n        alt=\"Gallery\"\n        width={800}\n        height={600}\n        // No priority = lazy loaded when entering viewport\n        placeholder=\"blur\"  // Shows blurred low-res version while loading\n        blurDataURL=\"data:image/jpeg;base64,...\" // Or auto-generated\n      />\n\n      {/* Remote image (configure domain in next.config.js) */}\n      <Image\n        src=\"https://example.com/photo.jpg\"\n        alt=\"Remote\"\n        width={400}\n        height={300}\n      />\n    </div>\n  );\n}\n\n// next.config.js — Remote image domains\nmodule.exports = {\n  images: {\n    remotePatterns: [\n      { protocol: 'https', hostname: 'example.com' },\n      { protocol: 'https', hostname: '**.cdn.com' },\n    ],\n  },\n};\n\n// 2️⃣ next/font — Zero-CLS Fonts\nimport { Inter, Roboto_Mono } from 'next/font/google';\nimport localFont from 'next/font/local';\n\nconst inter = Inter({\n  subsets: ['latin'],\n  display: 'swap',  // Shows fallback first, swaps when loaded\n  variable: '--font-inter', // CSS variable\n});\n\nconst mono = Roboto_Mono({\n  subsets: ['latin'],\n  variable: '--font-mono',\n});\n\nconst customFont = localFont({\n  src: './fonts/CalSans.woff2',\n  display: 'swap',\n  variable: '--font-cal',\n});\n\n// Apply via CSS variables (no layout shift!)\n// <body className={`${inter.variable} ${mono.variable}`}>\n\n// 3️⃣ next/dynamic — Code Splitting\nimport dynamic from 'next/dynamic';\n\n// Lazy load a heavy chart component\nconst Chart = dynamic(() => import('@/components/HeavyChart'), {\n  loading: () => <div>Loading chart...</div>,\n  ssr: false,  // Client-only (for libs that need window/document)\n});\n\n// Lazy load a modal\nconst EditModal = dynamic(() => import('@/components/EditModal'));\n\nexport default function Dashboard() {\n  const [showModal, setShowModal] = useState(false);\n  return (\n    <div>\n      <Chart data={data} /> {/* Loaded only when this page renders */}\n      {showModal && <EditModal onClose={() => setShowModal(false)} />}\n    </div>\n  );\n}\n\n// 4️⃣ next/script — Script Loading Strategy\nimport Script from 'next/script';\n\nexport default function Layout({ children }) {\n  return (\n    <html>\n      <body>\n        {children}\n        {/* Analytics — load after page is interactive */}\n        <Script src=\"https://www.googletagmanager.com/gtag/js?id=GA_ID\" strategy=\"afterInteractive\" />\n\n        {/* Chat widget — load when browser is idle */}\n        <Script src=\"https://widget.chat.com/embed.js\" strategy=\"lazyOnload\" />\n      </body>\n    </html>\n  );\n}\n\n// 5️⃣ Bundle Analysis\n// next.config.js\nconst withBundleAnalyzer = require('@next/bundle-analyzer')({\n  enabled: process.env.ANALYZE === 'true',\n});\n\nmodule.exports = withBundleAnalyzer({\n  // Your config...\n});\n// Run: ANALYZE=true next build\n// Opens visual treemap of your JS bundles",
+    "task": "Create a standard function declaration `add(a, b)`, a function expression `subtract(a, b)`, and an arrow function `multiply(a, b)`. Then create a higher-order function `calculate(a, b, operationFn)` that takes two numbers and a callback function to execute.",
+    "hint": "Define the three math functions. Define calculate to simply call `operationFn(a, b)` and return the result. Test it by passing `multiply` as the callback.",
     "learnings": [
-      { "title": "Core Web Vitals Deep Dive", "desc": "Understanding LCP, INP, and CLS — what they measure, why they matter, and how to debug them." },
-      { "title": "Image & Font Optimization", "desc": "Leveraging next/image and next/font for automatic format conversion and zero-shift loading." },
-      { "title": "Code Splitting & Lazy Loading", "desc": "Using next/dynamic to defer heavy components and reduce initial JavaScript payload." },
-      { "title": "Bundle Analysis & Monitoring", "desc": "Identifying bloat with @next/bundle-analyzer and setting up real-user monitoring." }
+      { "title": "First-Class Citizens", "desc": "Treating functions as values—assigning to vars, passing to funcs, returning from funcs." },
+      { "title": "IIFE (Immediately Invoked Function Expression)", "desc": "Creating and executing a function instantly: (function(){ })();" },
+      { "title": "Function Hoisting Quirks", "desc": "Why calling a function expression before its definition throws a TypeError." }
     ],
+    "starterCode": `// Task: Declarations, Expressions, Arrows, and Callbacks\n\n// 1. Function Declaration\n\n// 2. Function Expression\n\n// 3. Arrow Function\n\n// 4. Higher-Order Function that accepts a callback\n\n\n// Tests\nconsole.log(calculate(10, 5, add));      // Expect 15\nconsole.log(calculate(10, 5, subtract)); // Expect 5\nconsole.log(calculate(10, 5, multiply)); // Expect 50",
+    "solutionCode": "// Task: Declarations, Expressions, Arrows, and Callbacks\n\n// 1. Function Declaration\nfunction add(a, b) {\n  return a + b;\n}\n\n// 2. Function Expression\nconst subtract = function(a, b) {\n  return a - b;\n};\n\n// 3. Arrow Function\nconst multiply = (a, b) => a * b;\n\n// 4. Higher-Order Function that accepts a callback\nconst calculate = (a, b, operationFn) => {\n  return operationFn(a, b);\n};\n\n// Tests\nconsole.log(calculate(10, 5, add));      // Expect 15\nconsole.log(calculate(10, 5, subtract)); // Expect 5\nconsole.log(calculate(10, 5, multiply)); // Expect 50",
+    "exampleCode": "// 🧠 Function Nuances\n\n// --- Implicit vs Explicit Return ---\n// Implicit (no braces needed)\nconst double = x => x * 2;\n\n// Explicit (braces required if multiple lines)\nconst processUser = user => {\n  user.name = user.name.toUpperCase();\n  return user;\n};\n\n// Arrow returning an Object (PITFALL!)\n// WRONG: const getUser = () => { name: \"Ali\" }; // Returns undefined\n// RIGHT:\nconst getUser = () => ({ name: "Ali" });\n\n// --- Callbacks in the wild ---\nconst numbers = [1, 2, 3];\nnumbers.forEach(function(num) { // Anonymous function as callback\n  console.log(num * 2);\n});`,
     "tests": [
-      { "id": "t1", "description": "Should display LCP metric", "check": "code => code.includes(\"LCP\")" },
-      { "id": "t2", "description": "Should display INP metric", "check": "code => code.includes(\"INP\")" },
-      { "id": "t3", "description": "Should display CLS metric", "check": "code => code.includes(\"CLS\")" },
-      { "id": "t4", "description": "Should show target values", "check": "code => code.includes(\"<\") && code.includes(\"s\")" },
-      { "id": "t5", "description": "Should have colored status indicators", "check": "code => code.includes(\"#34d399\") || code.includes(\"#fbbf24\")" }
+      { "id": "t1", "description": "Should have a function declaration", "check": "code => /function\\s+add\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should have a function expression assigned to const", "check": "code => /const\\s+subtract\\s*=\\s*function/.test(code)" },
+      { "id": "t3", "description": "Should have an arrow function", "check": "code => /const\\s+multiply\\s*=\\s*\\(.*\\)\\s*=>/.test(code)" },
+      { "id": "t4", "description": "calculate function must accept a function as 3rd parameter", "check": "code => /calculate\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*,\\s*\\w+Fn\\s*\\)/.test(code) || /calculate\\s*\\(.*operation/.test(code)" },
+      { "id": "t5", "description": "Must invoke the callback function inside calculate", "check": "code => /operationFn\\s*\\(/.test(code) || /\\w+Fn\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)/.test(code)" }
     ]
   },
   {
     "id": "11",
-    "slug": "seo-meta-tags",
-    "title": "SEO, Meta Tags & Open Graph",
-    "icon": "Globe",
-    "overview": "Command search rankings with dynamic metadata, sitemaps, and programmatically generated social share images.",
-    "explanation": "## Why SEO in Next.js is Different\n\nIn traditional client-side React apps, search engine crawlers often see a blank HTML page with a `<div id=\"root\"></div>` and a script tag. Google's crawler can execute JavaScript, but it's slower, less reliable, and other search engines (Bing, DuckDuckGo, Naver) may not execute JS at all. This means your content might never get indexed.\n\nNext.js solves this fundamentally — Server Components and SSR deliver fully rendered HTML to crawlers. But having HTML content is only half the battle. You also need proper **metadata** — title tags, descriptions, Open Graph tags, canonical URLs, and structured data — to tell search engines and social platforms exactly what each page is about.\n\n## The Metadata API — Two Forms\n\nNext.js provides a declarative Metadata API that replaces the old `<Head>` component from `next/head`. It has two forms:\n\n### Static Metadata (export a const object)\n\nFor pages whose SEO data doesn't change — like a homepage, pricing page, or about page:\n\n```js\nexport const metadata = {\n  title: 'My App',\n  description: 'A fast web app',\n};\n```\n\nThis is the simplest form. The metadata object is evaluated at build time (for SSG) or request time (for SSR) and injected into the `<head>` automatically.\n\n### Dynamic Metadata (generateMetadata function)\n\nFor pages whose SEO data depends on data — like blog posts, product pages, or user profiles:\n\n```js\nexport async function generateMetadata({ params }) {\n  const post = await db.post.findUnique({ where: { slug: params.slug } });\n  return {\n    title: post.title,\n    description: post.excerpt,\n  };\n}\n```\n\nThis async function receives `params` (dynamic route segments) and `searchParams` (query string), so you can fetch data and generate metadata specific to each page. It runs on the server before the page renders.\n\n## Metadata Fields — What Each One Does\n\n**`title`** — The most important SEO signal. Appears as the blue link text in Google search results. Keep it under 60 characters. Supports templates: `title: { template: '%s | My Store', default: 'My Store' }`.\n\n**`description`** — The summary text below the title in search results. Keep it under 160 characters. Not a direct ranking factor, but affects click-through rate which IS a ranking factor.\n\n**`openGraph`** — Controls how your page looks when shared on Facebook, LinkedIn, Discord, Slack, iMessage, and any platform that supports the Open Graph protocol. Includes title, description, image, URL, type (website, article, product), and more.\n\n**`twitter`** — Controls how your page looks in Twitter/X cards. Supports `summary`, `summary_large_image`, and `player` card types. Twitter falls back to Open Graph tags if twitter-specific tags aren't set.\n\n**`robots`** — Tells search engine crawlers what to do: `index`/`noindex` (should this page appear in search?), `follow`/`nofollow` (should links on this page be followed?). Critical for paginated pages, admin pages, and duplicate content.\n\n**`alternates`** — Specifies alternate language versions (`hreflang`), canonical URLs, and media types. Essential for multilingual sites to avoid duplicate content penalties.\n\n**`keywords`** — Deprecated by most search engines. Google has officially stated they don't use the keywords meta tag for ranking. You can skip it.\n\n## Layout vs Page Metadata\n\nMetadata **merges** hierarchically. A root layout sets default metadata, child layouts override some fields, and pages can override further. But some fields (like `title`) are replaced, not merged:\n\n- Root layout: `title: { template: '%s | My Store' }`\n- Page: `title: 'Shoes'`\n- Result: `<title>Shoes | My Store</title>`\n\n## Sitemaps & Robots.txt\n\nNext.js has built-in file conventions for these:\n\n- `app/sitemap.ts` — Export a function that returns an array of URL objects. Next.js generates a valid `sitemap.xml` at `/sitemap.xml`.\n- `app/robots.ts` — Export a function that returns a robots.txt configuration. Available at `/robots.txt`.\n\nBoth can be dynamic — read from your database to include all published posts, products, etc.\n\n## Open Graph Image Generation\n\nStatic OG images are boring and don't scale. Next.js + Vercel provides `@vercel/og` (powered by Satori) to generate custom images at runtime using JSX/CSS:\n\n- Blog post title rendered as a beautiful card image\n- Product name + price + image\n- User profile card with avatar and stats\n- Dynamically generated for EVERY page, no manual design needed\n\n## Common SEO Mistakes in Next.js\n\n- **Missing metadata on dynamic routes** — Every `/blog/[slug]` page gets the same default title. Always use `generateMetadata()`.\n- **No canonical URLs** — If `/products?id=1` and `/products/1` show the same content, set a canonical to avoid duplicate content penalties.\n- **Blocking JS in robots.txt** — Some developers block crawlers from JS files. With SSR this isn't needed and can actually hurt.\n- **Client-side only rendering for important content** — If your product info loads via `useEffect`, crawlers may not see it. Use Server Components.\n- **Forgetting to noindex staging/dev sites** — Your staging.example.com should have `robots: { index: false }` to avoid indexing duplicate content.",
+    "slug": "advanced-functions-design",
+    "title": "Advanced Functions Design",
+    "icon": "Cpu",
+    "overview": "Transition into professional-grade declarative patterns, closures, and recursive problem solving.",
+    "explanation": "## Higher-Order Functions (HOFs)\n\nA function is considered a \"Higher-Order Function\" if it does one of two things (or both):\n1. Takes another function as an argument (e.g., `Array.prototype.map`).\n2. Returns a function from within its body.\n\nHOFs are the backbone of functional programming in JavaScript.\n\n## Closures & Lexical Scope\n\nA **closure** is formed when a function is created inside another function. The inner function \"closes over\" (remembers) the variables of its outer function, even AFTER the outer function has finished executing and its execution context is destroyed.\n\n*Why does this matter?* It allows for **data privacy**. You can create variables that cannot be accessed from the outside world, only through the specific inner functions you expose.\n\n## Pure Functions & IIFE\n\n- **Pure Function:** Given the same inputs, always returns the same output, and causes no side effects (doesn't modify external variables). They make code predictable and easy to test.\n- **IIFE (Immediately Invoked Function Expression):** `(function() { ... })()`. A function that runs exactly once the moment it is defined. Historically used to create scoped variables before `let`/`const` existed.\n\n## Recursion\n\nA function that calls itself until it hits a **base case** (a condition to stop). Used for tree traversal, deep cloning, or solving mathematical sequences like factorials.",
     "keyRules": [
-      "Export a metadata object from page.js or layout.js for static SEO",
-      "Use generateMetadata() for dynamic metadata based on params",
-      "Include openGraph and twitter objects for rich social previews",
-      "Generate sitemap.xml and robots.txt using the built-in file conventions",
-      "Use @vercel/og for dynamic Open Graph image generation",
-      "Use title templates in root layout for consistent branding",
-      "Always set noindex on staging and non-production environments"
+      "Closures allow inner functions to remember outer scope variables",
+      "Use closures to create private variables and encapsulation",
+      "Pure functions must not mutate external state or rely on external changing data",
+      "Recursive functions MUST have a base case to prevent infinite call stack errors",
+      "IIFEs run immediately and create their own scope"
     ],
-    "task": "Create a component that displays a metadata object preview. Define a metadata object with title, description, openGraph, and twitter properties. Render each top-level key as a section with its JSON content displayed using JSON.stringify.",
-    "hint": "Define a metadata object with nested openGraph and twitter objects. Use Object.entries(metadata).map() to iterate and render each key. Use JSON.stringify(val, null, 2) inside a pre element for formatting.",
-    "starterCode": "function App() {\n  \n  return (\n    <div>\n      \n    </div>\n  );\n}",
-    "solutionCode": "function App() {\n  const metadata = {\n    title: \"My Next.js App\",\n    description: \"A blazing fast web application built with Next.js\",\n    openGraph: { title: \"My Next.js App\", type: \"website\", url: \"https://example.com\", image: \"/og-image.png\" },\n    twitter: { card: \"summary_large_image\", title: \"My Next.js App\" },\n  };\n  return (\n    <div style={{ fontFamily: \"system-ui\", padding: 20 }}>\n      <h1 style={{ color: \"#e2e8f0\", marginBottom: 4 }}>Metadata API</h1>\n      <p style={{ color: \"#94a3b8\", fontSize: 13, marginBottom: 16 }}>generateMetadata() output preview</p>\n      {Object.entries(metadata).map(([key, val]) => (\n        <div key={key} style={{ marginBottom: 12, padding: 12, borderRadius: 8, background: \"rgba(96,165,250,0.06)\", border: \"1px solid rgba(96,165,250,0.12)\" }}>\n          <span style={{ color: \"#60a5fa\", fontSize: 11, fontWeight: 700, textTransform: \"uppercase\" }}>{key}</span>\n          <pre style={{ color: \"#cbd5e1\", fontSize: 11, margin: \"4px 0 0\", whiteSpace: \"pre-wrap\" }}>{JSON.stringify(val, null, 2)}</pre>\n        </div>\n      ))}\n    </div>\n  );\n}",
-    "exampleCode": "// 🌐 SEO, Meta Tags & Open Graph in Next.js\n\n// 1️⃣ Static Metadata — Root Layout (title template)\n// app/layout.jsx\nexport const metadata = {\n  title: {\n    template: '%s | My Store',  // Pages override %s part\n    default: 'My Store',         // Fallback if page has no title\n  },\n  description: 'Shop the latest products at the best prices',\n  metadataBase: new URL('https://mystore.com'),\n  openGraph: {\n    type: 'website',\n    locale: 'en_US',\n    url: 'https://mystore.com',\n    siteName: 'My Store',\n    images: [{ url: '/og-default.png', width: 1200, height: 630 }],\n  },\n  twitter: {\n    card: 'summary_large_image',\n    creator: '@mystore',\n  },\n  robots: {\n    index: true,\n    follow: true,\n    googleBot: {\n      index: true,\n      follow: true,\n      'max-video-preview': -1,\n      'max-image-preview': 'large',\n      'max-snippet': -1,\n    },\n  },\n  alternates: {\n    canonical: 'https://mystore.com',\n    languages: {\n      'en-US': 'https://mystore.com',\n      'es-ES': 'https://mystore.com/es',\n      'hi-IN': 'https://mystore.com/hi',\n    },\n  },\n};\n\nexport default function RootLayout({ children }) {\n  return (\n    <html lang=\"en\">\n      <body>{children}</body>\n    </html>\n  );\n}\n\n// 2️⃣ Dynamic Metadata — Blog Post Page\n// app/blog/[slug]/page.jsx\nimport { db } from '@/lib/db';\n\nexport async function generateMetadata({ params }) {\n  const post = await db.post.findUnique({\n    where: { slug: params.slug },\n    select: { title: true, excerpt: true, coverImage: true, author: true },\n  });\n\n  if (!post) return { title: 'Post Not Found' };\n\n  return {\n    title: post.title,                          // \"React Server Components Guide\"\n    description: post.excerpt,                    // \"Learn how RSC changes...\"\n    openGraph: {\n      title: post.title,\n      description: post.excerpt,\n      type: 'article',\n      publishedTime: post.publishedAt,\n      authors: [post.author.name],\n      url: `https://mystore.com/blog/${params.slug}`,\n      images: [{\n        url: post.coverImage,\n        width: 1200,\n        height: 630,\n        alt: post.title,\n      }],\n    },\n    twitter: {\n      card: 'summary_large_image',\n      title: post.title,\n      description: post.excerpt,\n      images: [post.coverImage],\n    },\n    alternates: {\n      canonical: `https://mystore.com/blog/${params.slug}`,\n    },\n  };\n}\n\nexport default async function BlogPost({ params }) {\n  const post = await db.post.findUnique({ where: { slug: params.slug } });\n  return <article>{/* render post */}</article>;\n}\n\n// 3️⃣ Dynamic Sitemap\n// app/sitemap.ts\nimport { db } from '@/lib/db';\nimport { MetadataRoute } from 'next';\n\nexport default async function sitemap(): Promise<MetadataRoute.Sitemap> {\n  const posts = await db.post.findMany({\n    where: { published: true },\n    select: { slug: true, updatedAt: true },\n  });\n\n  const postUrls = posts.map((post) => ({\n    url: `https://mystore.com/blog/${post.slug}`,\n    lastModified: post.updatedAt,\n    changeFrequency: 'weekly' as const,\n    priority: 0.8,\n  }));\n\n  return [\n    { url: 'https://mystore.com', lastModified: new Date(), changeFrequency: 'daily', priority: 1 },\n    { url: 'https://mystore.com/products', lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },\n    { url: 'https://mystore.com/about', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },\n    ...postUrls,\n  ];\n}\n// Available at: https://mystore.com/sitemap.xml\n\n// 4️⃣ Robots.txt\n// app/robots.ts\nimport { MetadataRoute } from 'next';\n\nexport default function robots(): MetadataRoute.Robots {\n  return {\n    rules: [\n      { userAgent: '*', allow: '/', disallow: ['/api/', '/admin/', '/dashboard/'] },\n      { userAgent: 'GPTBot', disallow: '/' },  // Block AI crawlers\n    ],\n    sitemap: 'https://mystore.com/sitemap.xml',\n  };\n}\n// Available at: https://mystore.com/robots.txt\n\n// 5️⃣ Dynamic OG Image Generation with @vercel/og\n// app/api/og/route.tsx\nimport { ImageResponse } from 'next/og';\nimport { db } from '@/lib/db';\n\nexport const runtime = 'edge'; // Fast edge execution\n\nexport async function GET(request: Request) {\n  const { searchParams } = new URL(request.url);\n  const slug = searchParams.get('slug');\n\n  const post = await db.post.findUnique({\n    where: { slug: slug || '' },\n    select: { title: true, author: { select: { name: true } } },\n  });\n\n  return new ImageResponse(\n    (\n      <div style={{\n        width: '100%', height: '100%',\n        display: 'flex', flexDirection: 'column',\n        justifyContent: 'center', alignItems: 'center',\n        backgroundColor: '#0f172a',\n        padding: '60px',\n      }}>\n        <div style={{\n          display: 'flex', fontSize: 64, fontWeight: 700,\n          color: '#e2e8f0', textAlign: 'center', lineHeight: 1.2,\n        }}>\n          {post?.title || 'My Store'}\n        </div>\n        <div style={{\n          fontSize: 28, color: '#94a3b8', marginTop: 20,\n        }}>\n          by {post?.author?.name || 'My Store Team'}\n        </div>\n        <div style={{\n          display: 'flex', fontSize: 20, color: '#8b5cf6', marginTop: 40,\n        }}>\n          mystore.com\n        </div>\n      </div>\n    ),\n    {\n      width: 1200,\n      height: 630,\n    }\n  );\n}\n// Usage in metadata:\n// images: [`/api/og?slug=${params.slug}`]\n\n// 6️⃣ JSON-LD Structured Data (for rich snippets)\n// app/blog/[slug]/page.jsx\nexport default async function BlogPost({ params }) {\n  const post = await db.post.findUnique({ where: { slug: params.slug } });\n\n  const jsonLd = {\n    '@context': 'https://schema.org',\n    '@type': 'BlogPosting',\n    headline: post.title,\n    description: post.excerpt,\n    image: post.coverImage,\n    datePublished: post.publishedAt,\n    dateModified: post.updatedAt,\n    author: {\n      '@type': 'Person',\n      name: post.author.name,\n    },\n  };\n\n  return (\n    <>\n      <script\n        type=\"application/ld+json\"\n        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}\n      />\n      <article>{/* render post */}</article>\n    </>\n  );\n}",
+    "task": "Create a function `createCounter(initialValue)` that returns an object with two methods: `increment()` and `getCount()`. Use a closure so the count variable is private and cannot be modified directly from the outside.",
+    "hint": "Inside createCounter, declare `let count = initialValue`. Return an object containing `increment: () => count++` and `getCount: () => count`. The inner functions form a closure over `count`.",
     "learnings": [
-      { "title": "Metadata API (Static & Dynamic)", "desc": "Exporting viewport, canonical tags, and generating values via generateMetadata." },
-      { "title": "Automated Sitemaps & Robots", "desc": "Generating runtime-driven sitemap.xml and robots.txt linked to database models." },
-      { "title": "Dynamic Open Graph Images", "desc": "Utilizing @vercel/og to generate custom social share graphics at runtime." }
+      { "title": "Factory Functions", "desc": "Using closures to create multiple independent instances of state." },
+      { "title": "Memoization", "desc": "Using closures to cache expensive function results." },
+      { "title": "Recursion vs Iteration", "desc": "When to use recursion (e.g., deep nested objects) vs standard loops (better performance)." }
     ],
+    "starterCode": "// Task: Create a closure-based private counter\n\nfunction createCounter(initialValue) {\n  // 1. Create a private variable\n  \n  // 2. Return an object with methods that access the private variable\n  \n}\n\nconst myCounter = createCounter(0);\nmyCounter.increment();\nmyCounter.increment();\nconsole.log(myCounter.getCount()); // Expect 2\n\n// Prove it's private:\nconsole.log(myCounter.count); // Expect undefined",
+    "solutionCode": "// Task: Create a closure-based private counter\n\nfunction createCounter(initialValue) {\n  // 1. Create a private variable\n  let count = initialValue;\n\n  // 2. Return an object with methods that access the private variable\n  return {\n    increment: () => ++count,\n    getCount: () => count\n  };\n}\n\nconst myCounter = createCounter(0);\nmyCounter.increment();\nmyCounter.increment();\nconsole.log(myCounter.getCount()); // Expect 2\n\n// Prove it's private:\nconsole.log(myCounter.count); // Expect undefined",
+    "exampleCode": "// 🧠 Advanced Patterns\n\n// --- IIFE ---\nconst result = (function() {\n  const secret = \"I am hidden\";\n  return secret.toUpperCase();\n})();\n// console.log(secret); // ReferenceError!\n\n// --- Pure Function ---\nfunction addPure(a, b) {\n  return a + b; // Always same output for same inputs, no side effects\n}\n\n// --- Recursive Factorial ---\nfunction factorial(n) {\n  if (n <= 1) return 1; // Base case!\n  return n * factorial(n - 1); // Recursive call\n}\nconsole.log(factorial(5)); // 120",
     "tests": [
-      { "id": "t1", "description": "Should have metadata object with title", "check": "code => /title:\\s*[\"']/.test(code)" },
-      { "id": "t2", "description": "Should include openGraph", "check": "code => code.includes(\"openGraph\")" },
-      { "id": "t3", "description": "Should include twitter card", "check": "code => code.includes(\"twitter\")" },
-      { "id": "t4", "description": "Should render metadata as JSON", "check": "code => code.includes(\"JSON.stringify\")" }
+      { "id": "t1", "description": "Should declare a variable using let or const inside the factory", "check": "code => /function createCounter[\\s\\S]*?let\\s+count|const\\s+count/.test(code)" },
+      { "id": "t2", "description": "Should return an object literal", "check": "code => /return\\s*\\{/.test(code)" },
+      { "id": "t3", "description": "Returned object should have an increment method", "check": "code => /increment\\s*:/.test(code)" },
+      { "id": "t4", "description": "increment method should mutate the outer variable", "check": "code => /\\+\\+count|count\\+\\+/.test(code)" },
+      { "id": "t5", "description": "Returned object should have a getCount method", "check": "code => /getCount\\s*:/.test(code)" }
     ]
   },
-    {
-    id: "12",
-    slug: "testing-suites",
-    title: "Comprehensive Testing Suites",
-    icon: "CheckCircle2",
-    difficulty: "Advanced",
-    overview: "Set up bulletproof assertions from individual component structures up to complete end-to-end user navigation tunnels.",
-    explanation: "## Why Testing Matters in Next.js\n\nNext.js apps have Server Components, Client Components, API routes, Server Actions, and middleware — each running in different environments. Without tests, a small change in a Server Component can silently break your data fetching, or a Server Action change can corrupt your database.\n\n## Unit Testing with Vitest\n\nUnit tests verify individual functions in isolation. In Next.js, this means testing:\n- Utility functions (formatters, validators, transformers)\n- Custom hooks (using @testing-library/react-hooks or renderHook)\n- Helper functions that don't touch the DOM\n\nVitest is preferred over Jest for Next.js because it's faster (uses Vite's transform), has native ESM support, and better TypeScript integration.\n\n## Component Testing with React Testing Library\n\nRTL tests render components in a lightweight DOM (jsdom) and verify behavior through user interactions:\n- **Queries**: `getByRole`, `getByText`, `getByLabelText` — find elements like a user does\n- **Actions**: `userEvent.click()`, `userEvent.type()` — simulate real interactions\n- **Assertions**: `expect(element).toBeVisible()`, `expect(fn).toHaveBeenCalledWith()`\n\nFor Next.js, you must mock `next/navigation` (useRouter, usePathname) and `next/image` (Image component).\n\n## E2E Testing with Playwright\n\nPlaywright launches real browsers (Chromium, Firefox, WebKit) and tests complete user flows:\n- Login → Dashboard → Logout\n- Fill form → Submit → Verify success\n- Navigate between pages → Check URL and content\n\nIt tests your app exactly as users experience it — no mocks, no shortcuts.\n\n## Testing Server Components\n\nServer Components can't be rendered with RTL directly. Instead:\n- Test the data fetching logic separately (unit test)\n- Use E2E to test the rendered output\n- Or use a library like @testing-library/react that supports RSC",
-    keyRules: [
-      "Use Vitest for unit tests — faster than Jest with native ESM support",
-      "Use React Testing Library for component tests — query by role, not by class",
-      "Mock next/navigation for useRouter and usePathname in component tests",
-      "Use Playwright for E2E tests — real browsers, no mocks",
-      "Test Server Components via E2E or test their data logic in isolation",
-      "Aim for: unit tests for logic, component tests for UI, E2E for critical flows"
+  {
+    "id": "12",
+    "slug": "execution-context-mechanics",
+    "title": "Execution Context Mechanics",
+    "icon": "Layers",
+    "overview": "Study how the JS engine reads code, allocates memory, and builds the scope chain using practical tracing.",
+    "explanation": "## What is an Execution Context?\n\nWhenever JavaScript runs a function or global script, it wraps it in an \"Execution Context\" (EC). You can think of it as an invisible box that holds the variables, the `this` binding, and a reference to its outer environment.\n\n## The Two Phases\n\nEvery EC is created in two phases:\n1. **Memory Creation Phase:** The engine scans the code for `var`, `let`, `const`, and `function` declarations. It allocates memory for them. `var` is initialized to `undefined`, while `let/const` remain uninitialized (TDZ). Function declarations are fully stored in memory.\n2. **Execution Phase:** The engine executes the code line-by-line, assigning actual values to variables and running function calls.\n\n## The Call Stack\n\nJavaScript is single-threaded and uses a Call Stack (Last-In, First-Out) to manage Execution Contexts.\n- When a script runs, a **Global EC** is pushed.\n- When a function is called, a new **Function EC** is pushed on top.\n- When the function finishes, its EC is popped off, and control returns to the EC below it.\n\n## The Scope Chain\n\nWhen code tries to access a variable, the engine looks:\n1. In the current local scope.\n2. In the outer (parent) scope.\n3. In the next outer scope... all the way up to the Global scope.\nIf it reaches Global scope and still can't find it, it throws a `ReferenceError`.",
+    "keyRules": [
+      "Var is hoisted and initialized to 'undefined'; let/const are hoisted but uninitialized (TDZ)",
+      "Function declarations are fully hoisted with their body",
+      "The Call Stack operates on a Last-In, First-Out (LIFO) basis",
+      "Variable lookup follows the Scope Chain from local to global",
+      "console.trace() visually prints the current Call Stack"
     ],
-    task: "Create a simple test runner component that takes an array of test objects (each with a name and a fn function that returns true/false), runs them, and displays pass/fail results with a summary.",
-    hint: "Define a tests array where each test has 'name' and 'fn'. Use useState for results. Map over tests, call each fn(), and store true/false in results array. Display green checkmarks for true, red X for false.",
-    learnings: [
-      { title: "Unit Testing with Vitest / Jest", desc: "Testing pure functional handlers, utility configurations, and headless hook configurations." },
-      { title: "Component Testing with RTL", desc: "Mocking next/navigation dependencies and checking Server/Client component interface outputs." },
-      { title: "E2E Testing with Playwright", desc: "Simulating authentic database-connected workflows on headless browsers to secure critical flows." },
+    "task": "Create three nested functions: `outer()`, `middle()`, and `inner()`. Declare a variable in `outer` and access it in `inner` to prove the Scope Chain. Inside `inner()`, call `console.trace()` to print the actual Call Stack to the terminal.",
+    "hint": "Define `outer()` which defines `var outerVar = 'I am outer'`. Define `middle()` inside it. Define `inner()` inside `middle()`. In `inner`, log `outerVar` and run `console.trace()`. Call `outer()` at the end.",
+    "learnings": [
+      { "title": "Variable Environment vs Lexical Environment", "desc": "How the engine separates var declarations from let/const internally." },
+      { "title": "Block Scope Contexts", "desc": "How let/const inside an if-statement create a new environment in the scope chain." },
+      { "title": "Stack Overflow", "desc": "What happens when infinite recursion pushes too many contexts onto the call stack." }
     ],
-    starterCode: `function App() {
-  
-  return (
-    <div>
-      
-    </div>
-  );
-}`,
-    solutionCode: `function App() {
-  const [results, setResults] = useState(null);
-  
-  const tests = [
-    { name: "1 === 1 should be true", fn: () => 1 === 1 },
-    { name: "Array includes item", fn: () => [1, 2, 3].includes(2) },
-    { name: "String length > 0", fn: () => "hello".length > 0 },
-    { name: "Object has key", fn: () => "name" in { name: "test" } },
-    { name: "10 > 5 is true", fn: () => 10 > 5 },
-  ];
-  
-  function runTests() {
-    const output = tests.map(t => ({
-      name: t.name,
-      passed: t.fn()
-    }));
-    setResults(output);
-  }
-  
-  const passed = results ? results.filter(r => r.passed).length : 0;
-  const total = results ? results.length : 0;
-
-  return (
-    <div style={{ fontFamily: "system-ui", padding: 20, maxWidth: 500 }}>
-      <h1 style={{ color: "#e2e8f0", marginBottom: 4 }}>Test Runner</h1>
-      <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 16 }}>A simplified test runner UI</p>
-      <button onClick={runTests} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#8b5cf6", color: "#fff", fontWeight: 600, cursor: "pointer", marginBottom: 16 }}>Run All Tests</button>
-      {results && (
-        <div style={{ padding: 12, borderRadius: 8, marginBottom: 12, background: passed === total ? "rgba(34,197,94,0.1)" : "rgba(239,68,68,0.1)", border: passed === total ? "1px solid rgba(34,197,94,0.2)" : "1px solid rgba(239,68,68,0.2)" }}>
-          <span style={{ color: passed === total ? "#4ade80" : "#f87171", fontWeight: 600, fontSize: 13 }}>{passed}/{total} Passed</span>
-        </div>
-      )}
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        {results && results.map((r, i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", borderRadius: 6, background: r.passed ? "rgba(34,197,94,0.05)" : "rgba(239,68,68,0.05)", border: r.passed ? "1px solid rgba(34,197,94,0.15)" : "1px solid rgba(239,68,68,0.15)" }}>
-            <span style={{ fontSize: 16 }}>{r.passed ? "✓" : "✕"}</span>
-            <span style={{ color: r.passed ? "#4ade80" : "#f87171", fontSize: 13 }}>{r.name}</span>
-          </div>
-        ))}
-      </div>
-      {!results && <p style={{ color: "#64748b", fontSize: 12, marginTop: 12 }}>Click "Run All Tests" to execute</p>}
-    </div>
-  );
-}`,
-    exampleCode: `// 🧪 Testing Patterns in Next.js
-
-// 1️⃣ Unit Test with Vitest
-// __tests__/utils.test.ts
-import { describe, it, expect } from 'vitest';
-import { formatDate, validateEmail } from '@/lib/utils';
-
-describe('formatDate', () => {
-  it('formats ISO date to readable string', () => {
-    expect(formatDate('2024-01-15')).toBe('Jan 15, 2024');
-  });
-});
-
-describe('validateEmail', () => {
-  it('returns true for valid emails', () => {
-    expect(validateEmail('user@example.com')).toBe(true);
-  });
-  it('returns false for invalid emails', () => {
-    expect(validateEmail('not-an-email')).toBe(false);
-  });
-});
-
-// 2️⃣ Component Test with RTL
-// __tests__/Button.test.tsx
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import Button from '@/components/Button';
-
-it('calls onClick when clicked', async () => {
-  const handleClick = vi.fn();
-  render(<Button onClick={handleClick}>Click me</Button>);
-  
-  await userEvent.click(screen.getByRole('button', { name: /click me/i }));
-  expect(handleClick).toHaveBeenCalledOnce();
-});
-
-// 3️⃣ Mocking next/navigation
-// __tests__/Navbar.test.tsx
-import { render, screen } from '@testing-library/react';
-import Navbar from '@/components/Navbar';
-
-vi.mock('next/navigation', () => ({
-  usePathname: () => '/dashboard',
-  useRouter: () => ({ push: vi.fn(), back: vi.fn() }),
-}));
-
-it('highlights active link', () => {
-  render(<Navbar />);
-  expect(screen.getByText('Dashboard')).toHaveStyle('color: #8b5cf6');
-});
-
-// 4️⃣ E2E Test with Playwright
-// e2e/checkout.spec.ts
-import { test, expect } from '@playwright/test';
-
-test('complete checkout flow', async ({ page }) => {
-  await page.goto('/products');
-  await page.click('text=Add to Cart');
-  await page.click('text=Checkout');
-  await page.fill('[name="email"]', 'test@example.com');
-  await page.fill('[name="card"]', '4242424242424242');
-  await page.click('text=Pay Now');
-  await expect(page.locator('text=Order Confirmed')).toBeVisible();
-});`,
-    tests: [
-      { id: "t1", description: "Should use useState for results", check: "code => /useState/.test(code)" },
-      { id: "t2", description: "Should have a tests array", check: "code => /const\\s+tests\\s*=/.test(code)" },
-      { id: "t3", description: "Each test should have a name and fn", check: "code => /name:/.test(code) && /fn:/.test(code)" },
-      { id: "t4", description: "Should have a runTests function", check: "code => /function\\s+runTests/.test(code) || /const\\s+runTests/.test(code)" },
-      { id: "t5", description: "Should display pass/fail with map", check: "code => /\\.map\\s*\\(/.test(code) && /passed/.test(code)" },
-      { id: "t6", description: "Should show passed/total count", check: "code => /passed/.test(code) && /total/.test(code)" },
-    ],
+    "starterCode": "// Task: Demonstrate Scope Chain and Call Stack\n\nfunction outer() {\n  // 1. Declare a variable here\n  \n  function middle() {\n    function inner() {\n      // 2. Access outer's variable here (proves scope chain)\n      \n      // 3. Print the Call Stack\n      \n    }\n    inner();\n  }\n  middle();\n}\n\n// 4. Execute outer\n",
+    "solutionCode": "// Task: Demonstrate Scope Chain and Call Stack\n\nfunction outer() {\n  // 1. Declare a variable here\n  const outerVar = \"I am outer\";\n  \n  function middle() {\n    function inner() {\n      // 2. Access outer's variable here (proves scope chain)\n      console.log(\"Accessing:\", outerVar);\n      \n      // 3. Print the Call Stack\n      console.trace(\"Call Stack Trace:\");\n    }\n    inner();\n  }\n  middle();\n}\n\n// 4. Execute outer\nouter();",
+    "exampleCode": "// 🧠 Execution Context in Action\n\n// --- Hoisting Demo ---\nconsole.log(myVar); // undefined (Memory phase set it)\n// console.log(myLet); // ReferenceError (TDZ)\nvar myVar = 10;\nlet myLet = 20;\n\nconsole.log(greet()); // \"Hello\" (Function fully hoisted)\nfunction greet() { return \"Hello\"; }\n\n// --- Scope Chain Lookup ---\nlet globalVar = \"Global\";\nfunction level1() {\n  let l1Var = \"Level 1\";\n  function level2() {\n    let l2Var = \"Level 2\";\n    console.log(globalVar, l1Var, l2Var); // All accessible!\n  }\n  level2();\n}\nlevel1();",
+    "tests": [
+      { "id": "t1", "description": "Should define three nested functions", "check": "code => /function\\s+outer/.test(code) && /function\\s+middle/.test(code) && /function\\s+inner/.test(code)" },
+      { "id": "t2", "description": "Should declare a variable in the outer function", "check": "code => /function\\s+outer[\\s\\S]*?(let|const|var)\\s+\\w+/.test(code)" },
+      { "id": "t3", "description": "Should log the outer variable inside the inner function", "check": "code => /function\\s+inner[\\s\\S]*?console\\.log.*outerVar/.test(code)" },
+      { "id": "t4", "description": "Should use console.trace()", "check": "code => /console\\.trace\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "Should invoke the outer function at the end", "check": "code => /outer\\s*\\(\\s*\\)/.test(code)" }
+    ]
   },
   {
-    id: "13",
-    slug: "monitoring-security",
-    title: "Monitoring, Diagnostics & Security Gates",
-    icon: "AlertTriangle",
-    difficulty: "Advanced",
-    overview: "Track telemetry logs, intercept edge-case exceptions, and safeguard applications against web-level exploit patterns.",
-    explanation: "## Why Monitoring Matters\n\nUsers don't report bugs — they just leave. Without monitoring, you're flying blind. A failing API route, a slow database query, or a JavaScript error in a Client Component can silently destroy your conversion rate.\n\n## Error Boundaries in Next.js\n\nNext.js provides built-in error handling at multiple levels:\n- **`error.jsx`** — Catches runtime errors in Server Components and Client Components. Must be a Client Component. Receives `error` and `reset` props.\n- **`global-error.jsx`** — Catches errors that `error.jsx` misses (root layout errors). Must include its own `<html>` and `<body>` tags.\n- **`not-found.jsx`** — Custom 404 page. Triggered by `notFound()` function or unmatched routes.\n\n## Error Logging with Sentry\n\nSentry captures errors with full context:\n- Source maps to see the exact line in your original code\n- User info, browser, OS, and device data\n- Breadcrumbs showing what happened before the error\n- Release tracking to see which deploy introduced the bug\n\nSetup in Next.js:\n```js\n// next.config.js\nconst { withSentryConfig } = require('@sentry/nextjs');\nmodule.exports = withSentryConfig(nextConfig);\n```\n\n## Security: XSS Prevention\n\nCross-Site Scripting (XSS) happens when user input is rendered as HTML without sanitization. React automatically escapes JSX, but dangers remain:\n- `dangerouslySetInnerHTML` — never use with unsanitized data\n- `href` attributes with `javascript:` protocol\n- User-uploaded files that execute as scripts\n\n## Security: CSRF Protection\n\nCross-Site Request Forgery tricks users into performing unwanted actions. Next.js Server Actions have built-in CSRF protection, but for API routes you need:\n- CSRF tokens in forms\n- SameSite cookie attribute\n- Origin header validation\n\n## Content Security Policy (CSP)\n\nCSP headers tell the browser which resources are allowed to load:\n```js\n// next.config.js\nconst cspHeader = \`default-src 'self'; script-src 'self' 'nonce-abc123'; style-src 'self' 'unsafe-inline'\`;\n```\n\nThis prevents inline script injection, unauthorized external resources, and data exfiltration.",
-    keyRules: [
-      "Use error.jsx for route-level error boundaries with reset functionality",
-      "Use global-error.jsx for root layout errors — must include html/body tags",
-      "Integrate Sentry for production error tracking with source maps",
-      "Never use dangerouslySetInnerHTML with unsanitized user data",
-      "Server Actions have built-in CSRF protection — API routes need manual tokens",
-      "Use Content Security Policy headers to prevent XSS and resource hijacking"
+    "id": "13",
+    "slug": "arrays-basics",
+    "title": "Arrays Basics",
+    "icon": "List",
+    "overview": "Create, index, and modify sequential memory collections efficiently using standard bracket notation.",
+    "explanation": "## What is an Array?\n\nAn array is an ordered list of values. Unlike many languages where arrays are strictly fixed-size blocks of identical memory types, JavaScript arrays are dynamic, can hold mixed data types, and are technically special objects under the hood.\n\n## Creating Arrays\n- **Array Literal:** `const arr = [1, 2, 3];` (Preferred, faster)\n- **Array Constructor:** `const arr = new Array(3);` (Avoid for creating values, as `new Array(3)` creates an empty array of length 3, but `new Array(3, 4)` creates `[3, 4]`—too confusing).\n\n## Accessing Elements\nArrays are **zero-indexed**. The first element is at `arr[0]`, the second at `arr[1]`, and the last at `arr[arr.length - 1]`.\nIf you try to access an index that doesn't exist, JavaScript does NOT throw an error; it returns `undefined`.\n\n## Modifying Elements\nBecause arrays are mutable, you can change a value by directly assigning to an index: `arr[0] = 99;`.\nYou can even add an element to the end by assigning to an index equal to the length: `arr[arr.length] = 'new';` (though `push()` is better).",
+    "keyRules": [
+      "Always use literal notation [] to create arrays",
+      "Arrays are zero-indexed; the last element is at arr.length - 1",
+      "Accessing an out-of-bounds index returns undefined, no error",
+      "Arrays can hold mixed types (e.g., [1, 'string', null, { id: 1 }])",
+      "Modifying by index mutates the original array"
     ],
-    task: "Create an error boundary simulator component that wraps a 'risky' child component. The child should throw an error when a button is clicked. The parent should catch it with try/catch in a useEffect and display a fallback error UI with a 'Retry' button that resets the state.",
-    hint: "Use a boolean state 'hasError'. When the child throws, catch it in the parent using a callback or state flag. Show error UI when hasError is true, show normal UI when false. 'Retry' sets hasError back to false.",
-    learnings: [
-      { title: "Error Boundaries & Fallbacks", desc: "Designing elegant recovery flows with local error.js files and global exception catching triggers." },
-      { title: "Full-Stack Error Logging (Sentry)", desc: "Capturing edge runtime breakdowns and tracking source map code locations immediately." },
-      { title: "Security Protocols (XSS / CSRF)", desc: "Injecting Content Security Policies, sanitizing HTML strings, and configuring rigid CORS parameters." },
+    "task": "Create an array of 3 student objects, each with `name` and `grade`. Log the first student. Then, change the grade of the second student to 'A+'. Finally, add a new student to the end of the array using index assignment.",
+    "hint": "Access via `students[0]`. Modify via `students[1].grade = 'A+'`. Add via `students[students.length] = { name: 'New Student', grade: 'B' }`.",
+    "learnings": [
+      { "title": "Array-like Objects", "desc": "Objects with length and indexes (like strings or function arguments) that aren't true arrays." },
+      { "title": "Sparse Arrays", "desc": "Arrays with empty slots (e.g., `[1, , 3]`) and how they behave differently with map/filter." },
+      { "title": "Memory Structure", "desc": "How arrays store references for objects, meaning mutating an object in an array mutates the original object." }
     ],
-    starterCode: `function App() {
-  
-  return (
-    <div>
-      
-    </div>
-  );
-}`,
-    solutionCode: `function App() {
-  const [hasError, setHasError] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
-  
-  function triggerError() {
-    try {
-      throw new Error("Simulated: Database connection failed!");
-    } catch (err) {
-      setHasError(true);
-      setErrorMsg(err.message);
-    }
-  }
-  
-  function retry() {
-    setHasError(false);
-    setErrorMsg("");
-  }
-  
-  if (hasError) {
-    return (
-      <div style={{ fontFamily: "system-ui", padding: 20, maxWidth: 450 }}>
-        <div style={{ padding: 16, borderRadius: 8, background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", marginBottom: 16 }}>
-          <h2 style={{ color: "#f87171", fontSize: 16, marginTop: 0 }}>⚠️ Error Caught</h2>
-          <p style={{ color: "#fca5a5", fontSize: 13, fontFamily: "monospace", margin: "8px 0" }}>{errorMsg}</p>
-        </div>
-        <button onClick={retry} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "#8b5cf6", color: "#fff", fontWeight: 600, cursor: "pointer" }}>Retry</button>
-      </div>
-    );
-  }
-  
-  return (
-    <div style={{ fontFamily: "system-ui", padding: 20, maxWidth: 450 }}>
-      <h1 style={{ color: "#e2e8f0", marginBottom: 4 }}>Error Boundary Demo</h1>
-      <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 16 }}>Click to simulate an error in child component</p>
-      <div style={{ padding: 16, borderRadius: 8, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)", marginBottom: 16 }}>
-        <p style={{ color: "#94a3b8", fontSize: 12, margin: "0 0 8px" }}>Child Component</p>
-        <p style={{ color: "#e2e8f0", fontSize: 13, margin: 0 }}>This component is healthy ✓</p>
-      </div>
-      <button onClick={triggerError} style={{ padding: "8px 20px", borderRadius: 6, border: "none", background: "rgba(239,68,68,0.2)", color: "#f87171", fontWeight: 600, cursor: "pointer" }}>Trigger Error</button>
-    </div>
-  );
-}`,
-    exampleCode: `// 🛡️ Error Handling & Security in Next.js
-
-// 1️⃣ Route Error Boundary
-// app/dashboard/error.jsx
-'use client';
-export default function DashboardError({ error, reset }) {
-  return (
-    <div>
-      <h2>Something went wrong!</h2>
-      <p>{error.message}</p>
-      <button onClick={reset}>Try again</button>
-    </div>
-  );
-}
-
-// 2️⃣ Global Error Boundary
-// app/global-error.jsx
-'use client';
-export default function GlobalError({ error, reset }) {
-  return (
-    <html>
-      <body>
-        <h2>App crashed!</h2>
-        <button onClick={reset}>Reload</button>
-      </body>
-    </html>
-  );
-}
-
-// 3️⃣ Sentry Integration
-// sentry.client.config.js
-import * as Sentry from '@sentry/nextjs';
-Sentry.init({
-  dsn: 'https://xxx@sentry.io/xxx',
-  tracesSampleRate: 1.0,
-});
-
-// 4️⃣ CSP Header in next.config.js
-const securityHeaders = [
-  {
-    key: 'Content-Security-Policy',
-    value: "default-src 'self'; script-src 'self' 'nonce-abc'; style-src 'self' 'unsafe-inline'",
+    "starterCode": "// Task: Create, Access, and Modify Arrays\n\n// 1. Create an array of 3 student objects\n\n\n// 2. Log the first student\n\n\n// 3. Change the second student's grade to 'A+'\n\n\n// 4. Add a new student to the end using index assignment\n\n\n// 5. Log the final array\n",
+    "solutionCode": "// Task: Create, Access, and Modify Arrays\n\n// 1. Create an array of 3 student objects\nconst students = [\n  { name: \"Ali\", grade: \"B\" },\n  { name: \"Bob\", grade: \"C\" },\n  { name: \"Charlie\", grade: \"A\" }\n];\n\n// 2. Log the first student\nconsole.log(\"First Student:\", students[0]);\n\n// 3. Change the second student's grade to 'A+'\nstudents[1].grade = \"A+\";\n\n// 4. Add a new student to the end using index assignment\nstudents[students.length] = { name: \"Diana\", grade: \"B+\" };\n\n// 5. Log the final array\nconsole.log(\"Final Array:\", students);",
+    "exampleCode": "// 🧠 Array Quirks\n\n// --- Mixed Types ---\nconst weird = [1, \"two\", null, { id: 4 }, [5, 6]];\n\n// --- Out of bounds ---\nconst arr = [10, 20];\nconsole.log(arr[5]); // undefined (No error!)\n\n// --- Sparse Arrays (Avoid!) ---\nconst sparse = [1, , 3];\nconsole.log(sparse.length); // 3\nconsole.log(sparse[1]);    // undefined\n\n// --- Reference Mutation ---\nconst objArr = [{ a: 1 }];\nconst copy = objArr; // NOT a real copy, just a reference!\ncopy[0].a = 99;\nconsole.log(objArr[0].a); // 99 (Original affected)",
+    "tests": [
+      { "id": "t1", "description": "Should create an array using literal notation", "check": "code => /=\\s*\\[/.test(code)" },
+      { "id": "t2", "description": "Should access index 0", "check": "code => /\\[\\s*0\\s*\\]/.test(code)" },
+      { "id": "t3", "description": "Should modify index 1", "check": "code => /\\[\\s*1\\s*\\]/.test(code)" },
+      { "id": "t4", "description": "Should use .length to add new item", "check": "code => /\\.length\\s*\\]/.test(code)" },
+      { "id": "t5", "description": "Should have objects with name and grade properties", "check": "code => /name\\s*:/.test(code) && /grade\\s*:/.test(code)" }
+    ]
   },
   {
-    key: 'X-Frame-Options',
-    value: 'DENY',
+    "id": "14",
+    "slug": "array-mutators-slicing",
+    "title": "Array Mutators & Slicing API",
+    "icon": "Scissors",
+    "overview": "Master standard boundary expansions, contractions, and segment splitting, understanding mutability.",
+    "explanation": "## Mutator Methods\n\nThese methods change the **original** array in place.\n- **`push(...items)`**: Adds to the end. Returns new length.\n- **`pop()`**: Removes from the end. Returns removed item.\n- **`unshift(...items)`**: Adds to the beginning. Returns new length. (Slow on huge arrays because it re-indexes everything).\n- **`shift()`**: Removes from the beginning. Returns removed item.\n\n## The Crucial Difference: `slice` vs `splice`\n\nThis is the most common interview mix-up.\n- **`slice(start, end)`**: IMMUTABLE. Returns a NEW array containing elements from `start` up to (but NOT including) `end`. Original array is untouched. If no `end` is given, it goes to the end.\n- **`splice(start, deleteCount, item1, ...)`**: MUTABLE. Modifies the original array by removing items (based on `deleteCount`) and optionally inserting new items. Returns an array of the REMOVED items.\n\n## Concatenation\n- **`concat(arr2)`**: IMMUTABLE. Merges two or more arrays into a new array without changing the originals.",
+    "keyRules": [
+      "push/pop are fast (operate at end), shift/unshift are slow (re-index whole array)",
+      "slice is IMMUTABLE (returns new array)",
+      "splice is MUTABLE (alters original array, returns removed items)",
+      "concat is IMMUTABLE (returns new merged array)",
+      "Prefer slice/map/filter over splice for functional programming patterns"
+    ],
+    "task": "Write a function `processQueue()` that starts with an array `['A', 'B', 'C']`. Use `pop()` to remove the last item. Use `unshift()` to add 'Z' to the front. Then, make a safe copy of the first two elements using `slice()` WITHOUT mutating the array.",
+    "hint": "Call `arr.pop()`. Call `arr.unshift('Z')`. To get the first two without mutating, use `arr.slice(0, 2)` and store it in a new variable.",
+    "learnings": [
+      { "title": "Array Destructuring with Mutators", "desc": "Using const [first, ...rest] = arr; as a modern alternative to shift()." },
+      { "title": "Splice for Replacing", "desc": "Using splice(1, 1, 'new') to replace an element in place." },
+      { "title": "Performance Implications", "desc": "Why pushing to the end of an array is O(1) but unshifting is O(n)." }
+    ],
+    "starterCode": "// Task: Demonstrate Mutators vs Immutable slice\n\nfunction processQueue() {\n  const queue = ['A', 'B', 'C'];\n  \n  // 1. Remove the last item using pop()\n  \n  // 2. Add 'Z' to the front using unshift()\n  \n  // 3. Create a copy of the first two elements safely (do NOT mutate queue)\n  const firstTwo = undefined; \n  \n  console.log(\"Original Queue:\", queue);\n  console.log(\"Safe Copy:\", firstTwo);\n}\n\nprocessQueue();",
+    "solutionCode": "// Task: Demonstrate Mutators vs Immutable slice\n\nfunction processQueue() {\n  const queue = ['A', 'B', 'C'];\n  \n  // 1. Remove the last item using pop()\n  queue.pop();\n  \n  // 2. Add 'Z' to the front using unshift()\n  queue.unshift('Z');\n  \n  // 3. Create a copy of the first two elements safely (do NOT mutate queue)\n  const firstTwo = queue.slice(0, 2);\n  \n  console.log(\"Original Queue:\", queue);   // ['Z', 'A', 'B']\n  console.log(\"Safe Copy:\", firstTwo);     // ['Z', 'A']\n}\n\nprocessQueue();",
+    "exampleCode": "// 🧠 Slice vs Splice Visualized\n\nconst original = [10, 20, 30, 40, 50];\n\n// --- SLICE (Immutable) ---\nconst copy = original.slice(1, 3);\nconsole.log(copy);     // [20, 30]\nconsole.log(original); // [10, 20, 30, 40, 50] (Unchanged!)\n\n// --- SPLICE (Mutable) ---\nconst removed = original.splice(1, 2, 99);\nconsole.log(removed);  // [20, 30] (The items removed)\nconsole.log(original); // [10, 99, 40, 50] (Changed!)\n\n// --- CONCAT (Immutable) ---\nconst merged = original.concat([60, 70]);\nconsole.log(original); // Still [10, 99, 40, 50]\nconsole.log(merged);   // [10, 99, 40, 50, 60, 70]",
+    "tests": [
+      { "id": "t1", "description": "Should use .pop() method", "check": "code => /\\.pop\\s*\\(\\s*\\)/.test(code)" },
+      { "id": "t2", "description": "Should use .unshift() method", "check": "code => /\\.unshift\\s*\\(\\s*['\"]Z['\"]\\s*\\)/.test(code)" },
+      { "id": "t3", "description": "Should use .slice() to extract items", "check": "code => /\\.slice\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should NOT use .splice()", "check": "code => !/\\.splice\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "slice should pass 0 as first argument", "check": "code => /\\.slice\\s*\\(\\s*0/.test(code)" }
+    ]
   },
   {
-    key: 'X-Content-Type-Options',
-    value: 'nosniff',
-  },
-];
-
-module.exports = {
-  async headers() {
-    return [{ source: '/(.*)', headers: securityHeaders }];
-  },
-};
-
-// 5️⃣ API Route CSRF Protection
-// app/api/users/route.js
-export async function POST(request) {
-  const origin = request.headers.get('origin');
-  if (origin !== 'https://yourdomain.com') {
-    return new Response('Forbidden', { status: 403 });
-  }
-  // Process request...
-}`,
-    tests: [
-      { id: "t1", description: "Should use useState for error state", check: "code => /useState/.test(code)" },
-      { id: "t2", description: "Should have hasError state", check: "code => /hasError/.test(code)" },
-      { id: "t3", description: "Should have try/catch block", check: "code => /try\\s*\\{/.test(code) && /catch/.test(code)" },
-      { id: "t4", description: "Should have a retry/reset function", check: "code => /retry|reset/.test(code)" },
-      { id: "t5", description: "Should conditionally render error UI", check: "code => /hasError\\s*\\?/.test(code) || /if\\s*\\(\\s*hasError/.test(code)" },
-      { id: "t6", description: "Should display error message", check: "code => /errorMsg|error\\.message/.test(code)" },
+    "id": "15",
+    "slug": "advanced-array-processors",
+    "title": "Advanced Array Processors",
+    "icon": "Filter",
+    "overview": "Orchestrate high-performance functional queries, transformations, and aggregations.",
+    "explanation": "## The Holy Trinity: `map`, `filter`, `reduce`\n\nThese three methods form the core of functional programming in JavaScript. They do NOT mutate the original array; they return new arrays (or a final value in reduce's case).\n\n- **`map(callback)`**: Transforms data. It loops over every element, applies a function to it, and returns a **new array** of the exact same length with the transformed values.\n- **`filter(callback)`**: Selects data. It loops over every element, keeps only the ones where the callback returns `true`, and returns a **new array** (usually shorter).\n- **`reduce(callback, initialValue)`**: Aggregates data. It loops over every element, accumulating a single result (like a sum, a single object, or a string). The callback receives `(accumulator, currentValue)`.\n\n## Search Methods\n- **`find(callback)`**: Returns the **first element** that matches. Returns `undefined` if not found.\n- **`findIndex(callback)`**: Returns the **index** of the first match. Returns `-1` if not found.\n- **`some(callback)`**: Returns `true` if **AT LEAST ONE** element passes the test.\n- **`every(callback)`**: Returns `true` if **ALL** elements pass the test.\n\n## Utility Methods\n- **`sort(compareFn)`**: MUTATES the original array! Sorts alphabetically by default (so `10` comes before `2`). Always provide a compare function for numbers: `(a, b) => a - b`.\n- **`flat(depth)`**: Flattens nested arrays. `[[1, 2], [3, 4]].flat()` becomes `[1, 2, 3, 4]`.",
+    "keyRules": [
+      "map, filter, and reduce do NOT mutate the original array",
+      "reduce requires an initialValue to prevent bugs on empty arrays",
+      "find returns the element, findIndex returns the index",
+      "sort() MUTATES the array; use .toSorted() for immutable sorting (ES2023)",
+      "Always pass (a, b) => a - b to sort numbers numerically"
     ],
+    "task": "Given an array of products `{ name, price, inStock }`, use `filter` to remove out-of-stock items. Then use `map` to extract just the prices. Finally, use `reduce` to calculate the total cost of all in-stock products.",
+    "hint": "Chain the methods: `products.filter(...).map(...).reduce(...)`. In reduce, the accumulator starts at 0, and you add the current price to it.",
+    "learnings": [
+      { "title": "Method Chaining", "desc": "Why map/filter/reduce chain beautifully (they all return arrays)." },
+      { "title": "reduce for Grouping", "desc": "Using reduce to transform an array of objects into a dictionary/object." },
+      { "title": "Short-circuiting with some/every", "desc": "How some() and every() stop iterating as soon as the result is known." }
+    ],
+    "starterCode": "// Task: Calculate total price of in-stock items\n\nconst products = [\n  { name: \"Laptop\", price: 999, inStock: true },\n  { name: \"Phone\", price: 599, inStock: false },\n  { name: \"Tablet\", price: 300, inStock: true },\n  { name: \"Monitor\", price: 200, inStock: true }\n];\n\n// 1. Filter out items where inStock is false\n\n// 2. Map the filtered array to just their prices\n\n// 3. Reduce the prices to a single total sum\n\nconsole.log(\"Total Cost:\", totalCost); // Expect 1499",
+    "solutionCode": "// Task: Calculate total price of in-stock items\n\nconst products = [\n  { name: \"Laptop\", price: 999, inStock: true },\n  { name: \"Phone\", price: 599, inStock: false },\n  { name: \"Tablet\", price: 300, inStock: true },\n  { name: \"Monitor\", price: 200, inStock: true }\n];\n\nconst totalCost = products\n  // 1. Filter out items where inStock is false\n  .filter(product => product.inStock)\n  // 2. Map the filtered array to just their prices\n  .map(product => product.price)\n  // 3. Reduce the prices to a single total sum\n  .reduce((total, currentPrice) => total + currentPrice, 0);\n\nconsole.log(\"Total Cost:\", totalCost); // Expect 1499",
+    "exampleCode": "// 🧠 Advanced Processor Patterns\n\nconst users = [\n  { name: \"Ali\", age: 25, active: true },\n  { name: \"Bob\", age: 17, active: true },\n  { name: \"Charlie\", age: 30, active: false }\n];\n\n// --- some & every ---\nconst hasMinors = users.some(u => u.age < 18); // true\nconst allActive = users.every(u => u.active);   // false\n\n// --- find & findIndex ---\nconst bob = users.find(u => u.name === \"Bob\");\nconst bobIndex = users.findIndex(u => u.name === \"Bob\");\n\n// --- reduce to Group By ---\nconst grouped = users.reduce((acc, user) => {\n  const key = user.active ? \"active\" : \"inactive\";\n  if (!acc[key]) acc[key] = [];\n  acc[key].push(user.name);\n  return acc;\n}, {});\n// Result: { active: ['Ali', 'Bob'], inactive: ['Charlie'] }\n\n// --- Safe Number Sort ---\nconst nums = [10, 2, 30, 1];\nnums.sort((a, b) => a - b); // [1, 2, 10, 30]",
+    "tests": [
+      { "id": "t1", "description": "Should use .filter() method", "check": "code => /\\.filter\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should use .map() method", "check": "code => /\\.map\\s*\\(/.test(code)" },
+      { "id": "t3", "description": "Should use .reduce() method", "check": "code => /\\.reduce\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "filter should check inStock property", "check": "code => /inStock/.test(code)" },
+      { "id": "t5", "description": "reduce should have an initial value of 0", "check": "code => /reduce\\s*\\(\\s*\\([^,]+\\s*,\\s*[^,]+\\s*\\)\\s*,\\s*0\\s*\\)/.test(code)" }
+    ]
   },
   {
-    id: "14",
-    slug: "cicd-deployment",
-    title: "CI/CD, Deployment & Infrastructure Ops",
-    icon: "Rocket",
-    difficulty: "Advanced",
-    overview: "Deploy projects globally with automated pipeline configurations, scalable container designs, or standard cloud native clusters.",
-    explanation: "## Why Deployment Strategy Matters\n\nA great app is useless if users can't access it reliably. Your deployment strategy affects uptime, deploy speed, rollback capability, and cost.\n\n## Vercel Deployment\n\nVercel is the default and easiest platform for Next.js:\n- **Git Integration**: Push to main → automatic build & deploy\n- **Preview Deployments**: Every PR gets its own URL for testing\n- **Instant Rollbacks**: One click to revert to any previous deployment\n- **Edge Network**: Content served from 100+ edge locations globally\n- **Zero-config**: Detects Next.js automatically, handles build settings\n\n## Environment Variables\n\nNever commit secrets to Git. Use `.env.local` for local dev and Vercel dashboard (or `vercel env`) for production.\n- `.env.local` — Local only, gitignored\n- `.env.production` — Production builds\n- `.env.development` — Development builds\n\n## Docker Deployment\n\nFor self-hosting or custom infrastructure:\n```dockerfile\nFROM node:18-alpine AS base\nFROM base AS deps\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nFROM base AS builder\nWORKDIR /app\nCOPY --from=deps /app/node_modules ./node_modules\nCOPY . .\nRUN npm run build\nFROM base AS runner\nWORKDIR /app\nENV NODE_ENV=production\nCOPY --from=builder /app/public ./public\nCOPY --from=builder /app/.next/standalone ./\nCOPY --from=builder /app/.next/static ./.next/static\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n```\n\nRequires `output: 'standalone'` in `next.config.js`.\n\n## Static Export\n\nFor pure static hosting (CDN, S3, GitHub Pages):\n- Add `output: 'export'` in `next.config.js`\n- Run `next build` → generates `out/` directory\n- Upload `out/` to any static host\n- Limitation: No Server Components, no API routes, no revalidation\n\n## CI/CD with GitHub Actions\n\nAutomate testing and deployment:\n```yaml\nname: Deploy\non: push to main\njobs:\n  build-and-deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n      - run: npm ci\n      - run: npm test\n      - run: npm run build\n      - uses: amondnet/vercel-action@v25\n```\n\n## Self-Hosting on VPS\n\nFor full control:\n- Use PM2 for process management\n- Use Nginx as reverse proxy\n- Use Certbot for SSL certificates\n- Use Cron for health checks",
-    keyRules: [
-      "Vercel provides zero-config deployment with preview URLs and instant rollbacks",
-      "Use .env.local for secrets — never commit to git",
-      "Docker needs output: 'standalone' in next.config.js for minimal image size",
-      "Static export (output: 'export') disables Server Components and API routes",
-      "GitHub Actions can automate test → build → deploy pipeline",
-      "Self-hosting needs PM2 + Nginx + SSL for production readiness"
+    "id": "16",
+    "slug": "iterators-generators",
+    "title": "Iterators & Generators",
+    "icon": "Workflow",
+    "overview": "Design custom data traversals and manage lazy-evaluated streams without loading everything into memory.",
+    "explanation": "## The Iteration Protocol\n\nUnder the hood, when you use `for...of` on an array or a string, JavaScript uses the **Iterator Protocol**. Any object is \"iterable\" if it has a special method at `Symbol.iterator`. This method returns an object with a `next()` function.\n\nEvery time `next()` is called, it returns an object: `{ value: <currentItem>, done: <boolean> }`. When `done` is `true`, the loop stops.\n\n## What are Generators?\n\nWriting custom iterators manually requires a lot of boilerplate. **Generators** are a special class of functions that automatically implement the iterator protocol for you.\n\n- Declared with `function*` (note the asterisk).\n- They can pause execution using the `yield` keyword.\n- When called, they don't run immediately. They return a **Generator Object**.\n- You manually step through them using `gen.next()`.\n\n## Why Generators? (Lazy Evaluation)\n\nIf you need to process a massive sequence (e.g., numbers from 1 to 1 billion), a standard array would crash your memory. A generator yields one number at a time, keeping memory usage flat at O(1). It only computes the next value when you ask for it.",
+    "keyRules": [
+      "Generators are declared with function* syntax",
+      "Use 'yield' to pause execution and return a value",
+      "Calling a generator doesn't run it; it returns an iterator object",
+      "Use gen.next() to step through, which returns { value, done }",
+      "Generators enable lazy evaluation for infinite or massive datasets"
     ],
-    task: "Create a CI/CD pipeline visualization component. It should show 4 stages (Install, Test, Build, Deploy) as a vertical timeline. Each stage has a status: 'pending', 'running', or 'done'. Add a 'Start Pipeline' button that simulates running each stage one by one with a delay.",
-    hint: "Use useState for stages array where each stage has name, status, and icon. Create a runPipeline function that uses setTimeout to update each stage from 'pending' → 'running' → 'done' sequentially.",
-    learnings: [
-      { title: "Vercel Platform Deployment", desc: "Managing Preview Deployments, instant build rollbacks, edge configurations, and skew protections." },
-      { title: "Dockerizing Next.js Application", desc: "Configuring multi-stage Dockerfiles utilizing standalone build outputs to compress image footprints." },
-      { title: "Self-Hosting and Static Exports", desc: "Hosting production-ready Next.js nodes on AWS/VPS or executing next export for pure static CDNs." },
+    "task": "Create a generator function `range(start, end)` that yields numbers from start to end. Then, write a standard function `printRange(gen)` that uses a `while` loop and `.next()` to manually iterate through the generator and log the values until `done` is true.",
+    "hint": "Inside `function* range`, use a `for` loop and `yield i`. In `printRange`, create a variable `res = gen.next()`, do `while(!res.done)`, log `res.value`, and call `res = gen.next()` again.",
+    "learnings": [
+      { "title": "Yielding Delegation (yield*)", "desc": "Using yield* to delegate to another generator or iterable inside a generator." },
+      { "title": "Sending Values Back In", "desc": "Passing arguments into gen.next(val) to send data back into the generator scope." },
+      { "title": "Async Generators", "desc": "Using async function* and for await...of to handle asynchronous streams." }
     ],
-    starterCode: `function App() {
-  
-  return (
-    <div>
-      
-    </div>
-  );
-}`,
-    solutionCode: `function App() {
-  const [stages, setStages] = useState([
-    { name: "Install Dependencies", status: "pending", icon: "📦" },
-    { name: "Run Tests", status: "pending", icon: "🧪" },
-    { name: "Build Project", status: "pending", icon: "🔨" },
-    { name: "Deploy to Production", status: "pending", icon: "🚀" },
-  ]);
-  const [running, setRunning] = useState(false);
-  
-  function runPipeline() {
-    setRunning(true);
-    setStages(s => s.map(st => ({ ...st, status: "pending" })));
-    
-    stages.forEach((_, i) => {
-      setTimeout(() => {
-        setStages(prev => prev.map((st, j) => j === i ? { ...st, status: "running" } : st));
-      }, i * 1500);
-      
-      setTimeout(() => {
-        setStages(prev => prev.map((st, j) => j === i ? { ...st, status: "done" } : st));
-        if (i === stages.length - 1) setRunning(false);
-      }, i * 1500 + 1000);
-    });
-  }
-  
-  const statusColor = { pending: "#64748b", running: "#fbbf24", done: "#4ade80" };
-  const statusBg = { pending: "rgba(100,116,139,0.05)", running: "rgba(251,191,36,0.05)", done: "rgba(34,197,94,0.05)" };
-  const statusBorder = { pending: "rgba(100,116,139,0.15)", running: "rgba(251,191,36,0.15)", done: "rgba(34,197,94,0.15)" };
-
-  return (
-    <div style={{ fontFamily: "system-ui", padding: 20, maxWidth: 450 }}>
-      <h1 style={{ color: "#e2e8f0", marginBottom: 4 }}>CI/CD Pipeline</h1>
-      <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 20 }}>Automated deployment flow</p>
-      <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
-        {stages.map((stage, i) => (
-          <div key={i}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 8, background: statusBg[stage.status], border: "1px solid " + statusBorder[stage.status] }}>
-              <span style={{ fontSize: 20 }}>{stage.icon}</span>
-              <div style={{ flex: 1 }}>
-                <p style={{ color: "#e2e8f0", fontSize: 13, margin: 0, fontWeight: 500 }}>{stage.name}</p>
-                <p style={{ color: statusColor[stage.status], fontSize: 11, margin: "2px 0 0", textTransform: "uppercase", fontWeight: 600 }}>{stage.status}</p>
-              </div>
-              {stage.status === "done" && <span style={{ color: "#4ade80", fontSize: 18 }}>✓</span>}
-              {stage.status === "running" && <span style={{ color: "#fbbf24", fontSize: 14, animation: "spin 1s linear infinite" }}>⟳</span>}
-            </div>
-            {i < stages.length - 1 && <div style={{ width: 2, height: 12, background: "rgba(255,255,255,0.06)", marginLeft: 28 }} />}
-          </div>
-        ))}
-      </div>
-      <button onClick={runPipeline} disabled={running} style={{ marginTop: 20, padding: "10px 24px", borderRadius: 8, border: "none", background: running ? "#334155" : "#8b5cf6", color: running ? "#64748b" : "#fff", fontWeight: 600, fontSize: 14, cursor: running ? "not-allowed" : "pointer", width: "100%" }}>
-        {running ? "Pipeline Running..." : "Start Pipeline"}
-      </button>
-    </div>
-  );
-}`,
-    exampleCode: `// 🚀 Deployment Patterns for Next.js
-
-// 1️⃣ Vercel Configuration
-// next.config.js
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: 'standalone', // For Docker
-  // output: 'export',   // For static hosting
-  images: {
-    domains: ['cdn.example.com'],
+    "starterCode": "// Task: Create a custom range generator\n\n// 1. Define the generator function\nfunction range(start, end) {\n  \n}\n\n// 2. Define the manual iterator function\nfunction printRange(gen) {\n  \n}\n\n// 3. Execute and print numbers 3 to 7\nconst gen = range(3, 7);\nprintRange(gen);",
+    "solutionCode": "// Task: Create a custom range generator\n\n// 1. Define the generator function\nfunction* range(start, end) {\n  for (let i = start; i <= end; i++) {\n    yield i;\n  }\n}\n\n// 2. Define the manual iterator function\nfunction printRange(gen) {\n  let res = gen.next();\n  while (!res.done) {\n    console.log(res.value);\n    res = gen.next();\n  }\n}\n\n// 3. Execute and print numbers 3 to 7\nconst gen = range(3, 7);\nprintRange(gen);",
+    "exampleCode": "// 🧠 Generator Internals & Lazy Evaluation\n\n// --- Infinite Generator (Safe because it's lazy) ---\nfunction* infiniteIds() {\n  let id = 1;\n  while (true) {\n    yield id++;\n  }\n}\n\nconst idGen = infiniteIds();\nconsole.log(idGen.next().value); // 1\nconsole.log(idGen.next().value); // 2\n// Never crashes, because it only calculates one at a time!\n\n// --- Using for...of (Auto-handles next/done) ---\nfunction* colors() {\n  yield 'Red';\n  yield 'Green';\n  yield 'Blue';\n}\n\nfor (const color of colors()) {\n  console.log(color); // Automatically stops when done is true\n}",
+    "tests": [
+      { "id": "t1", "description": "Should declare a generator function", "check": "code => /function\\s*\\*\\s*range/.test(code)" },
+      { "id": "t2", "description": "Should use the 'yield' keyword", "check": "code => /yield\\s+/.test(code)" },
+      { "id": "t3", "description": "Should use .next() method", "check": "code => /\\.next\\s*\\(\\s*\\)/.test(code)" },
+      { "id": "t4", "description": "Should check the 'done' property", "check": "code => /res\\.done|result\\.done/.test(code)" },
+      { "id": "t5", "description": "Should access the 'value' property", "check": "code => /res\\.value|result\\.value/.test(code)" }
+    ]
   },
-};
-module.exports = nextConfig;
-
-// 2️⃣ Multi-stage Dockerfile
-FROM node:18-alpine AS deps
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-
-FROM node:18-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-RUN npm run build
-
-FROM node:18-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-EXPOSE 3000
-CMD ["node", "server.js"]
-
-// 3️⃣ GitHub Actions CI/CD
-// .github/workflows/deploy.yml
-name: CI/CD
-on:
-  push:
-    branches: [main]
-jobs:
-  test-and-deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 18 }
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run test
-      - run: npm run build
-      - uses amondnet/vercel-action@v25
-        with:
-          vercel-token: \${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: \${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: \${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: '--prod'
-
-// 4️⃣ PM2 Ecosystem Config (Self-hosting)
-// ecosystem.config.js
-module.exports = {
-  apps: [{
-    name: 'nextjs-app',
-    script: 'node_modules/.bin/next',
-    args: 'start',
-    cwd: './',
-    instances: 2,
-    exec_mode: 'cluster',
-    env: {
-      NODE_ENV: 'production',
-      PORT: 3000,
-        },
-      }],
-    };
-
-    // 5️⃣ Nginx Reverse Proxy (Self-hosting)
-    // /etc/nginx/sites-available/nextjs
-    server {
-        listen 80;
-        server_name yourdomain.com;
-
-        location / {
-            proxy_pass http://127.0.0.1:3000;
-            proxy_http_version 1.1;
-            proxy_set_header Upgrade $http_upgrade;
-            proxy_set_header Connection 'upgrade';
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-            proxy_cache_bypass $http_upgrade;
-        }
-    }`,
-    tests: [
-      { id: "t1", description: "Should use useState for stages", check: "code => /useState/.test(code)" },
-      { id: "t2", description: "Should have pending, running, done statuses", check: "code => /pending/.test(code) && /running/.test(code) && /done/.test(code)" },
-      { id: "t3", description: "Should have a runPipeline function", check: "code => /runPipeline/.test(code)" },
-      { id: "t4", description: "Should use setTimeout for sequential execution", check: "code => /setTimeout/.test(code)" },
-      { id: "t5", description: "Should render stages list with map", check: "code => /\\.map\\s*\\(/.test(code)" },
+  {
+    "id": "17",
+    "slug": "objects-basics",
+    "title": "Objects Basics",
+    "icon": "Box",
+    "overview": "Construct, modify, and query data records structured as Key-Value schemas using dot and bracket notations.",
+    "explanation": "## What is an Object?\n\nAn object is an unordered collection of key-value pairs. It is the foundational data structure in JavaScript. Arrays are objects, functions are objects, even classes are just syntactic sugar over objects.\n\n## Creating Objects\n- **Object Literal:** `const obj = { key: 'value' };` (Preferred)\n- **Object Constructor:** `const obj = new Object();` (Avoid, slower and less readable)\n\n## Accessing Properties\n1. **Dot Notation (`obj.name`)**: Cleaner, but the key must be a valid identifier (no spaces, can't start with a number).\n2. **Bracket Notation (`obj[\"name\"]` or `obj[myVar]`)**: Required for dynamic keys (variables), keys with spaces, or keys that are numbers/strings starting with numbers.\n\n## Modifying Objects\nObjects are mutable by default. You can add new properties, update existing ones, or delete them using the `delete` operator at any time.",
+    "keyRules": [
+      "Use object literals {} to create objects",
+      "Use dot notation for static, known keys",
+      "Use bracket notation [] for dynamic keys or keys with special characters",
+      "Objects are mutable; you can add/update/delete properties anytime",
+      "Keys are always converted to strings (or Symbols) under the hood"
     ],
+    "task": "Create a `user` object with name 'Ali'. Add a dynamic property where the key is stored in a variable called `keyName` (set to 'role') and the value is 'Admin'. Then, delete the `name` property. Finally, log the object to prove the changes.",
+    "hint": "Use `user[keyName] = 'Admin'` for dynamic addition. Use `delete user.name` to remove. Log `user` at the end.",
+    "learnings": [
+      { "title": "Computed Property Names", "desc": "Defining dynamic keys directly inside the literal: { [variable]: value }." },
+      { "title": "Property Value Shorthand", "desc": "Writing { name } instead of { name: name } when key and variable match." },
+      { "title": "Symbol as Keys", "desc": "Using Symbols to create hidden properties not exposed in Object.keys()." }
+    ],
+    "starterCode": "// Task: Dynamic Keys and Mutations\n\n// 1. Create the initial object\nconst user = {\n  \n};\n\n// 2. Define a dynamic key and add it using bracket notation\nconst keyName = \"role\";\n\n\n// 3. Delete a property\n\n\n// 4. Log the final object\n",
+    "solutionCode": "// Task: Dynamic Keys and Mutations\n\n// 1. Create the initial object\nconst user = {\n  name: \"Ali\"\n};\n\n// 2. Define a dynamic key and add it using bracket notation\nconst keyName = \"role\";\nuser[keyName] = \"Admin\";\n\n// 3. Delete a property\ndelete user.name;\n\n// 4. Log the final object\nconsole.log(user); // { role: 'Admin' }",
+    "exampleCode": "// 🧠 Object Nuances\n\n// --- Computed Property Names (ES6) ---\nconst dynamicKey = \"status\";\nconst config = {\n  [dynamicKey]: \"active\", // Evaluates to \"status\": \"active\"\n  id: 101\n};\n\n// --- Keys are Strings ---\nconst obj = {};\nobj[1] = \"Number one\";\nobj[\"1\"] = \"String one\";\nconsole.log(obj); // { '1': 'String one' } (1 became '1')\n\n// --- Dot vs Bracket limits ---\nconst data = { \"first name\": \"Ali\" };\n// data.first name // SYNTAX ERROR!\nconsole.log(data[\"first name\"]); // Works perfectly",
+    "tests": [
+      { "id": "t1", "description": "Should create an object using literal syntax", "check": "code => /const\\s+user\\s*=\\s*\\{/.test(code)" },
+      { "id": "t2", "description": "Should add a property using bracket notation", "check": "code => /user\\[keyName\\]\\s*=/.test(code)" },
+      { "id": "t3", "description": "Should use the delete operator", "check": "code => /delete\\s+user/.test(code)" },
+      { "id": "t4", "description": "Should have a variable named keyName", "check": "code => /const\\s+keyName\\s*=/.test(code)" },
+      { "id": "t5", "description": "Should log the final object", "check": "code => /console\\.log\\s*\\(\\s*user\\s*\\)/.test(code)" }
+    ]
+  },
+  {
+    "id": "18",
+    "slug": "object-transformation-security",
+    "title": "Object Transformation & Security",
+    "icon": "Lock",
+    "overview": "Extract data structures, clone configurations, and freeze object mutability settings to prevent accidental changes.",
+    "explanation": "## Object Static Methods\n\nJavaScript provides built-in methods on the `Object` constructor to transform and extract data:\n- **`Object.keys(obj)`**: Returns an array of string keys.\n- **`Object.values(obj)`**: Returns an array of values.\n- **`Object.entries(obj)`**: Returns an array of `[key, value]` tuples. Perfect for looping with `for...of`.\n- **`Object.assign(target, source)`**: Copies enumerable own properties from source to target. **Shallow copy only.**\n\n## Object Immutability (Security)\n\nBy default, anyone can modify your objects. To prevent this:\n- **`Object.freeze(obj)`**: Makes the object completely immutable. You cannot add, delete, or modify properties. Any attempt silently fails (or throws in strict mode).\n- **`Object.seal(obj)`**: You can modify existing properties, but you cannot add new properties or delete existing ones.\n- **Important:** Both of these are **shallow**. If your object contains a nested array or object, that nested reference can still be mutated unless you deep freeze it.",
+    "keyRules": [
+      "Object.entries() is best for iterating key-value pairs",
+      "Object.assign() or spread {...} only create SHALLOW copies",
+      "Object.freeze() prevents add, delete, AND update operations",
+      "Object.seal() prevents add and delete, but allows updates",
+      "Freeze and Seal are shallow; nested objects are still mutable"
+    ],
+    "task": "Create a `config` object with `theme: 'dark'` and `fontSize: 14`. Use `Object.freeze()` on it. Attempt to change `theme` to 'light'. Use `Object.entries()` to log the key-value pairs to prove the mutation failed.",
+    "hint": "Call `Object.freeze(config)`. Then do `config.theme = 'light'`. Finally, loop over `Object.entries(config)` and `console.log` each pair.",
+    "learnings": [
+      { "title": "Deep Cloning", "desc": "Using structuredClone() (modern) or JSON.parse(JSON.stringify()) for true deep copies." },
+      { "title": "Object.is()", "desc": "A stricter equality check than === that handles NaN and -0 correctly." },
+      { "title": "Shallow Freeze Danger", "desc": "Why Object.freeze({ nested: { arr: [] } }) still allows arr.push()." }
+    ],
+    "starterCode": "// Task: Freeze an object and prove it's immutable\n\n// 1. Create the config object\n\n\n// 2. Freeze it\n\n\n// 3. Attempt to mutate it\n\n\n// 4. Use Object.entries() to log and prove it failed\n",
+    "solutionCode": "// Task: Freeze an object and prove it's immutable\n\n// 1. Create the config object\nconst config = {\n  theme: \"dark\",\n  fontSize: 14\n};\n\n// 2. Freeze it\nObject.freeze(config);\n\n// 3. Attempt to mutate it\nconfig.theme = \"light\";\nconfig.newProp = \"oops\";\n\n// 4. Use Object.entries() to log and prove it failed\nconsole.log(\"Mutation failed. Config is still:\");\nfor (const [key, value] of Object.entries(config)) {\n  console.log(\`\${key}: \${value}\`);\n}",
+    "exampleCode": "// 🧠 Object Methods & Security\n\n// --- Transformation ---\nconst user = { name: \"Ali\", age: 25, role: \"Admin\" };\n\nconst keys = Object.keys(user);     // ['name', 'age', 'role']\nconst vals = Object.values(user);   // ['Ali', 25, 'Admin']\nconst entries = Object.entries(user); // [['name','Ali'], ...]\n\n// --- Shallow Copy Pitfall ---\nconst original = { data: [1, 2, 3] };\nconst clone = Object.assign({}, original);\nclone.data.push(4);\nconsole.log(original.data); // [1, 2, 3, 4] (Mutated!)\n\n// --- Seal vs Freeze ---\nconst sealed = { a: 1 };\nObject.seal(sealed);\nsealed.a = 2; // Allowed\n// sealed.b = 3; // Fails silently\n\ndelete sealed.a; // Fails silently",
+    "tests": [
+      { "id": "t1", "description": "Should use Object.freeze()", "check": "code => /Object\\.freeze\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should attempt to reassign a property", "check": "code => /config\\.theme\\s*=/.test(code)" },
+      { "id": "t3", "description": "Should use Object.entries()", "check": "code => /Object\\.entries\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should destructure key and value from entries", "check": "code => /\\[\\s*key\\s*,\\s*value\\s*\\]/.test(code)" },
+      { "id": "t5", "description": "Should use a for...of loop", "check": "code => /for\\s*\\(.*of\\s+Object/.test(code)" }
+    ]
+  },
+  {
+    "id": "19",
+    "slug": "destructuring-syntaxes",
+    "title": "Destructuring Syntaxes",
+    "icon": "GitMerge",
+    "overview": "Unpack variables smoothly from complex structural collections using elegant, concise syntax.",
+    "explanation": "## What is Destructuring?\n\nDestructuring is a syntactic sugar introduced in ES6 that allows you to unpack values from arrays or properties from objects into distinct variables. It makes code much cleaner, especially when dealing with function parameters or complex data structures.\n\n## Array Destructuring\nBased on **position** (order matters).\n```javascript\nconst colors = ['Red', 'Green', 'Blue'];\nconst [first, second] = colors;\n```\nYou can skip elements using empty commas: `const [first, , third] = colors;`.\n\n## Object Destructuring\nBased on **property names** (order does NOT matter). The variable name must exactly match the object key.\n```javascript\nconst user = { name: 'Ali', age: 25 };\nconst { name, age } = user;\n```\n\n## Renaming & Defaults\n- **Renaming:** `const { name: userName } = user;` (Extracts `name` but puts it in `userName` variable).\n- **Defaults:** `const { role = 'User' } = user;` (If `role` is missing or undefined, it falls back to 'User').\n\n## Nested Destructuring\nYou can drill down into nested objects directly: `const { address: { city } } = user;`",
+    "keyRules": [
+      "Array destructuring relies on order/position",
+      "Object destructuring relies on matching property names",
+      "Use colon : to rename variables during object destructuring",
+      "Use equals = to set default fallback values",
+      "Destructuring in function parameters makes APIs much cleaner"
+    ],
+    "task": "Write a function `displayUser` that takes an object as a parameter. Destructure `name`, rename `age` to `userAge`, and give `country` a default value of 'Pakistan'. Log these variables. Then, swap two variables `x` and `y` using array destructuring.",
+    "hint": "Function signature: `function displayUser({ name, age: userAge, country = 'Pakistan' })`. Swap: `[x, y] = [y, x]`.",
+    "learnings": [
+      { "title": "Nested Destructuring", "desc": "Extracting deeply nested data like `const { a: { b: { c } } } = obj;`." },
+      { "title": "Mixed Destructuring", "desc": "Destructuring an array where one element is an object." },
+      { "title": "Loop Destructuring", "desc": "Using `for (const [key, value] of Object.entries(obj))` cleanly." }
+    ],
+    "starterCode": "// Task: Object Destructuring with Renaming/Defaults & Array Swap\n\n// 1. Write the destructuring function\nfunction displayUser(user) {\n  \n}\n\nconst profile = { name: \"Hamza\", age: 22 };\ndisplayUser(profile);\n\n// 2. Swap two variables using array destructuring\nlet x = 10;\nlet y = 20;\n\nconsole.log(`x: ${x}, y: ${y}`); // Expect x: 20, y: 10",
+    "solutionCode": "// Task: Object Destructuring with Renaming/Defaults & Array Swap\n\n// 1. Write the destructuring function\nfunction displayUser({ name, age: userAge, country = \"Pakistan\" }) {\n  console.log(\`Name: \${name}, Age: \${userAge}, Country: \${country}\`);\n}\n\nconst profile = { name: \"Hamza\", age: 22 };\ndisplayUser(profile);\n\n// 2. Swap two variables using array destructuring\nlet x = 10;\nlet y = 20;\n[x, y] = [y, x];\n\nconsole.log(`x: \${x}, y: \${y}`); // Expect x: 20, y: 10",
+    "exampleCode": "// 🧠 Advanced Destructuring\n\n// --- Nested Object Destructuring ---\nconst response = {\n  data: { user: { id: 1, name: \"Ali\" } }\n};\n\nconst { data: { user: { name } } } = response;\nconsole.log(name); // \"Ali\"\n\n// --- Array Destructuring with Defaults ---\nconst numbers = [1];\nconst [a, b = 99] = numbers;\nconsole.log(b); // 99 (fallback used)\n\n// --- Mixed Destructuring ---\nconst mixed = [1, { status: \"ok\" }];\nconst [id, { status }] = mixed;\nconsole.log(status); // \"ok\"",
+    "tests": [
+      { "id": "t1", "description": "Should destructure in function parameters", "check": "code => /function\\s+displayUser\\s*\\(\\s*\\{/.test(code)" },
+      { "id": "t2", "description": "Should rename 'age' to 'userAge'", "check": "code => /age\\s*:\\s*userAge/.test(code)" },
+      { "id": "t3", "description": "Should provide a default value for 'country'", "check": "code => /country\\s*=\\s*[\"']Pakistan[\"']/.test(code)" },
+      { "id": "t4", "description": "Should use array destructuring to swap x and y", "check": "code => /\\[\\s*x\\s*,\\s*y\\s*\\]\\s*=\\s*\\[\\s*y\\s*,\\s*x\\s*\\]/.test(code)" },
+      { "id": "t5", "description": "Should use template literals for logging", "check": "code => /`.*\\$\\{/.test(code)" }
+    ]
+  },
+  {
+    "id": "20",
+    "slug": "spread-rest-operators",
+    "title": "Spread & Rest Operators",
+    "icon": "MoreHorizontal",
+    "overview": "Unpack elements and capture multi-argument parameters cleanly using the exact same ... syntax.",
+    "explanation": "## The `...` Syntax Duality\n\nThe `...` syntax does two completely opposite things depending on WHERE you use it:\n\n### 1. The Spread Operator\n**Where:** In an array literal `[...]` or object literal `{...}`, or in function arguments `func(...arr)`.\n**What it does:** Unpacks/Expands an iterable into individual elements.\n- **Copying:** `const copy = [...arr];` or `const clone = {...obj};`\n- **Merging:** `const merged = [...arr1, ...arr2];`\n- **Applying Functions:** `Math.max(...nums)` (unpacks array so Math.max gets numbers, not an array).\n\n### 2. The Rest Parameter\n**Where:** In a function definition's parameter list `function func(...args) {}`.\n**What it does:** Condenses all remaining arguments into a single array.\n- Replaces the old, clunky `arguments` object (which isn't a real array).\n- Must be the LAST parameter: `function func(a, b, ...rest) {}`\n\n## Key Difference\n- Spread takes an array/object and turns it into comma-separated values.\n- Rest takes comma-separated values and packs them into an array.",
+    "keyRules": [
+      "Spread expands an array/object into individual elements",
+      "Rest parameters pack individual function arguments into a single array",
+      "Spread creates SHALLOW copies of arrays and objects",
+      "Rest parameter MUST be the last parameter in a function definition",
+      "Math.max() and Math.min() require spread to accept arrays"
+    ],
+    "task": "Create an object `defaults` with `theme: 'light'` and `lang: 'en'`. Create another object `userPrefs` with `theme: 'dark'`. Use spread to merge them into `settings`, ensuring `userPrefs` overrides `defaults`. Then, write a function `sum(...nums)` that sums all passed arguments using rest parameters.",
+    "hint": "Merge: `const settings = { ...defaults, ...userPrefs }`. Rest function: `function sum(...nums) { return nums.reduce(...) }`. Call `sum(1,2,3,4)`.",
+    "learnings": [
+      { "title": "Overriding Keys", "desc": "Why order matters in spread: { ...a, ...b } means b's keys overwrite a's keys." },
+      { "title": "Arguments vs Rest", "desc": "Why 'arguments' is array-like but 'rest' is a true array (has .map, .filter)." },
+      { "title": "Spreading Strings", "desc": "Using [...'hello'] to quickly turn a string into an array of characters." }
+    ],
+    "starterCode": "// Task: Spread for Merging & Rest for Parameters\n\n// 1. Define defaults and userPrefs\n\n\n// 2. Merge them using spread (userPrefs should win)\nconst settings = undefined;\n\nconsole.log(settings); // Expect { theme: 'dark', lang: 'en' }\n\n// 3. Write a sum function using rest parameters\nfunction sum() {\n  \n}\n\nconsole.log(sum(10, 20, 30)); // Expect 60",
+    "solutionCode": "// Task: Spread for Merging & Rest for Parameters\n\n// 1. Define defaults and userPrefs\nconst defaults = { theme: \"light\", lang: \"en\" };\nconst userPrefs = { theme: \"dark\" };\n\n// 2. Merge them using spread (userPrefs should win)\nconst settings = { ...defaults, ...userPrefs };\n\nconsole.log(settings); // Expect { theme: 'dark', lang: 'en' }\n\n// 3. Write a sum function using rest parameters\nfunction sum(...nums) {\n  return nums.reduce((total, n) => total + n, 0);\n}\n\nconsole.log(sum(10, 20, 30)); // Expect 60",
+    "exampleCode": "// 🧠 Spread & Rest Magic\n\n// --- Spreading into Functions ---\nconst scores = [85, 92, 78];\nconst max = Math.max(...scores); // 92\n\n// --- Rest vs Arguments ---\nfunction oldWay() {\n  // console.log(arguments.map(x => x * 2)); // ERROR! arguments is not a real array\n  console.log(Array.from(arguments).map(x => x * 2)); // Clunky workaround\n}\n\nfunction newWay(...args) {\n  console.log(args.map(x => x * 2)); // Works perfectly!\n}\n\n// --- Immutable Array Updates ---\nconst original = [1, 2, 3];\n// Instead of original.push(4) (mutation)\nconst updated = [...original, 4]; // New array [1,2,3,4]\n\n// Instead of original.splice(1, 1) (mutation)\nconst filtered = original.filter(n => n !== 2);",
+    "tests": [
+      { "id": "t1", "description": "Should use spread operator to merge objects", "check": "code => /\\{\\s*\\.\\.\\.defaults\\s*,\\s*\\.\\.\\.userPrefs\\s*\\}/.test(code)" },
+      { "id": "t2", "description": "Should use rest parameters in function definition", "check": "code => /function\\s+sum\\s*\\(\\s*\\.\\.\\.\\w+\\s*\\)/.test(code)" },
+      { "id": "t3", "description": "Should use reduce to sum the rest array", "check": "code => /reduce\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should pass multiple arguments to sum()", "check": "code => /sum\\s*\\(\\s*10\\s*,\\s*20\\s*,\\s*30\\s*\\)/.test(code)" },
+      { "id": "t5", "description": "Should define defaults and userPrefs objects", "check": "code => /const\\s+defaults/.test(code) && /const\\s+userPrefs/.test(code)" }
+    ]
+  },
+  {
+    "id": "21",
+    "slug": "json-operations",
+    "title": "JSON Operations",
+    "icon": "FileJson",
+    "overview": "Serialize internal objects to strings and parse external string data for storage or transmission.",
+    "explanation": "## What is JSON?\n\nJSON (JavaScript Object Notation) is a lightweight, text-based format for storing and transporting data. It is language-independent but uses syntax heavily borrowed from JavaScript objects.\n\n**Key difference from JS Objects:** JSON requires double quotes `\"` around all keys and string values. It does NOT support comments, functions, `undefined`, or `Symbol`.\n\n## The Two Core Methods\n\n- **`JSON.stringify(value, replacer, space)`**: Converts a JS object/array into a JSON string.\n  - *Replacer*: A function or array to filter which properties get stringified.\n  - *Space*: A number or string used for white-space indentation to make the output readable.\n  - *Pitfall*: It ignores functions, `undefined`, and `Symbol` properties. It throws an error on circular references.\n\n- **`JSON.parse(text, reviver)`**: Converts a valid JSON string back into a live JavaScript object.\n  - *Reviver*: A transformation function that runs on every key-value pair as it's parsed. Great for automatically converting date strings back into Date objects.\n\n## Deep Cloning\n\n`JSON.parse(JSON.stringify(obj))` is a famous, quick-and-dirty way to deep clone simple data objects. However, it fails if your object contains functions, `Date` objects (they become strings), `RegExp`, `Map`/`Set`, or `undefined`.",
+    "keyRules": [
+      "JSON.stringify converts JS objects to strings; JSON.parse converts strings back",
+      "JSON requires double quotes for keys and string values",
+      "JSON cannot handle functions, undefined, or circular references",
+      "Use the 'space' parameter in stringify for pretty-printing",
+      "JSON parse/stringify is a quick but flawed way to deep clone data"
+    ],
+    "task": "Create a `config` object with `port: 3000`, `debug: true`, and a nested `db: { host: 'localhost' }`. Use `JSON.stringify` with a 2-space indentation to log it. Then, parse it back and prove it's a deep clone by modifying the parsed object's db.host and logging the original.",
+    "hint": "Stringify: `JSON.stringify(config, null, 2)`. Parse: `const clone = JSON.parse(jsonStr)`. Modify `clone.db.host = 'remote'`. Log `config.db.host` to show it's still 'localhost'.",
+    "learnings": [
+      { "title": "The Reviver Function", "desc": "Using the second argument of JSON.parse to transform values during parsing (e.g., converting date strings to Date objects)." },
+      { "title": "Handling Circular References", "desc": "Why JSON.stringify({ a: 1 }) { this.a = this } throws a TypeError." },
+      { "title": "Custom toJSON()", "desc": "Adding a toJSON() method to your class to control exactly how it gets serialized." }
+    ],
+    "starterCode": "// Task: Stringify, Parse, and Prove Deep Clone\n\n// 1. Create the config object\n\n// 2. Stringify it with 2-space indentation and log\n\n// 3. Parse it back into a new variable\n\n// 4. Mutate the parsed object's nested property\n\n// 5. Log the original object to prove it's unaffected",
+    "solutionCode": "// Task: Stringify, Parse, and Prove Deep Clone\n\n// 1. Create the config object\nconst config = {\n  port: 3000,\n  debug: true,\n  db: { host: 'localhost' }\n};\n\n// 2. Stringify it with 2-space indentation and log\nconst jsonStr = JSON.stringify(config, null, 2);\nconsole.log(\"JSON String:\\n\", jsonStr);\n\n// 3. Parse it back into a new variable\nconst clone = JSON.parse(jsonStr);\n\n// 4. Mutate the parsed object's nested property\nclone.db.host = 'remote';\n\n// 5. Log the original object to prove it's unaffected\nconsole.log(\"\\nOriginal db.host:\", config.db.host); // 'localhost'\nconsole.log(\"Cloned db.host:\", clone.db.host);   // 'remote'",
+    "exampleCode": "// 🧠 Advanced JSON Tricks\n\n// --- The Replacer Function ---\nconst user = { name: \"Ali\", password: \"1234\", age: 25 };\nconst safeString = JSON.stringify(user, (key, value) => {\n  if (key === 'password') return undefined; // Hide password\n  return value;\n});\n// Result: '{\"name\":\"Ali\",\"age\":25}'\n\n// --- Parsing with a Reviver ---\nconst json = '{\"date\": \"2023-10-25T10:00:00Z\"}';\nconst obj = JSON.parse(json, (key, value) => {\n  if (key === 'date') return new Date(value);\n  return value;\n});\n// obj.date is now a real Date object!",
+    "tests": [
+      { "id": "t1", "description": "Should use JSON.stringify", "check": "code => /JSON\\.stringify\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should pass 2 as the space parameter", "check": "code => /JSON\\.stringify\\s*\\([^,]+,\\s*null\\s*,\\s*2\\s*\\)/.test(code)" },
+      { "id": "t3", "description": "Should use JSON.parse", "check": "code => /JSON\\.parse\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should have a nested object property", "check": "code => /db\\s*:\\s*\\{/.test(code)" },
+      { "id": "t5", "description": "Should mutate the cloned nested property", "check": "code => /clone\\.db\\.host\\s*=/.test(code)" }
+    ]
+  },
+  {
+    "id": "22",
+    "slug": "dom-tree-architecture",
+    "title": "DOM Tree Architecture",
+    "icon": "Network",
+    "overview": "Explore how the browser interprets document nodes and interfaces.",
+    "showInApp": false,
+    "explanation": "## What is the DOM?\n\nThe Document Object Model (DOM) is a programming interface provided by the browser that represents the structure of an HTML or XML document as a tree of objects. Each element, attribute, and piece of text becomes a **node** in this tree.\n\n**Key Point:** The DOM is NOT the HTML source code. The browser parses HTML, creates the DOM tree, and may fix/normalize invalid HTML in the process.\n\n## DOM Tree Structure\n\n- **Document Node**: The root of the tree, represented by `document`.\n- **Element Nodes**: HTML tags like `<div>`, `<p>`, `<h1>`.\n- **Text Nodes**: The actual text content inside elements.\n- **Attribute Nodes**: Attributes like `class`, `id`, `src`.\n- **Comment Nodes**: HTML comments `<!-- -->`.\n\n## Relational Hierarchies\n\n- **Parent**: The direct node one level above. `element.parentNode`\n- **Children**: All direct nodes one level below. `element.childNodes` (includes text nodes) vs `element.children` (only element nodes).\n- **Siblings**: Nodes at the same level. `element.nextSibling`, `element.previousSibling`, `element.nextElementSibling`, `element.previousElementSibling`.\n\n## Window vs Document\n\n- **`window`**: The global object representing the browser tab itself. It holds `setTimeout`, `alert`, `localStorage`, `location`, `history`, etc.\n- **`document`**: A property of `window` that specifically represents the loaded page's DOM tree. It holds methods like `querySelector`, `createElement`, `getElementById`.\n\n`window.document === document` evaluates to `true`.",
+    "keyRules": [
+      "DOM is a tree of objects, not the raw HTML source",
+      "childNodes includes text/comment nodes; children only includes element nodes",
+      "document is a property of window — window is the global browser scope",
+      "Every DOM node inherits from the EventTarget prototype",
+      "The DOM is live — changes you make are immediately reflected in the browser"
+    ],
+    "task": "Given a `ul#list` with 3 `li` items, write a script that logs the nodeName of the `ul`'s parent, counts only element children (not text nodes) of the `ul`, and logs whether `document === window.document`.",
+    "hint": "Use `document.querySelector('#list').parentNode.nodeName`, `.children.length`, and a strict equality check.",
+    "learnings": [
+      { "title": "What is DOM", "desc": "Analyzing the Document Object Model programming interface structure." },
+      { "title": "DOM Tree Model", "desc": "Tracking relational hierarchies across Parent, Child, and Sibling structures." },
+      { "title": "Window vs Document", "desc": "Differentiating the global browser tab canvas from active page content frames." }
+    ],
+    "starterCode": "// Task: Explore DOM Tree Relationships\n\n// 1. Get the ul#list element\n\n// 2. Log the nodeName of its parent\n\n// 3. Count ONLY element children (not text nodes)\n\n// 4. Check if document === window.document",
+    "solutionCode": "// Task: Explore DOM Tree Relationships\n\n// 1. Get the ul#list element\nconst list = document.querySelector('#list');\n\n// 2. Log the nodeName of its parent\nconsole.log('Parent nodeName:', list.parentNode.nodeName); // 'BODY' or 'DIV'\n\n// 3. Count ONLY element children (not text nodes)\nconsole.log('Element children count:', list.children.length); // 3\n\n// 4. Check if document === window.document\nconsole.log('document === window.document:', document === window.document); // true",
+    "exampleCode": "// 🧠 DOM Tree Traversal Deep Dive\n\nconst ul = document.querySelector('#list');\n\n// childNodes vs children\nconsole.log(ul.childNodes.length); // 7 (includes whitespace text nodes!)\nconsole.log(ul.children.length);   // 3 (only <li> elements)\n\n// First and last element child\nconst first = ul.firstElementChild;\nconst last = ul.lastElementChild;\nconsole.log(first.textContent, last.textContent);\n\n// Walking up to the root\nlet node = ul;\nwhile (node.parentNode) {\n  console.log(node.nodeName);\n  node = node.parentNode;\n}\n// Outputs: UL -> BODY -> HTML -> DOCUMENT",
+    "tests": [
+      { "id": "t1", "description": "Should select #list", "check": "code => /querySelector\\s*\\(\\s*['\"]#list['\"]\\s*\\)/.test(code)" },
+      { "id": "t2", "description": "Should access parentNode", "check": "code => /\\.parentNode/.test(code)" },
+      { "id": "t3", "description": "Should use .children not .childNodes", "check": "code => /\\.children\\.length/.test(code)" },
+      { "id": "t4", "description": "Should compare document and window.document", "check": "code => /document\\s*===\\s*window\\.document/.test(code)" }
+    ]
+  },
+  {
+    "id": "23",
+    "slug": "dom-query-manipulation",
+    "title": "DOM Query & Manipulation",
+    "icon": "MousePointerClick",
+    "overview": "Locate elements and update document structures at runtime.",
+    "showInApp": false,
+    "explanation": "## Selecting Nodes\n\nModern JavaScript provides two primary methods for querying the DOM:\n\n- **`querySelector(selector)`**: Returns the **first** element matching a CSS selector.\n- **`querySelectorAll(selector)`**: Returns a **static NodeList** of ALL matching elements.\n\n**Legacy methods** (avoid in new code): `getElementById`, `getElementsByClassName`, `getElementsByTagName`. These return **live** collections that update if the DOM changes.\n\n**NodeList vs HTMLCollection:** `querySelectorAll` returns a static NodeList (you can `forEach` it). Legacy methods return live HTMLCollections (no `forEach` natively, but they auto-update).\n\n## Modifying Content\n\n- **`textContent`**: Gets/sets the raw text of an element AND all descendants. Safest option — no XSS risk.\n- **`innerText`**: Similar to `textContent` but respects CSS styling (hidden elements return empty string). Triggers reflow — slower.\n- **`innerHTML`**: Gets/sets the HTML markup inside an element. **XSS risk** if inserting user input.\n\n## Attributes & Style Updates\n\n- **`element.setAttribute(name, value)`** / **`element.getAttribute(name)`**: Standard attribute API.\n- **`element.dataset`**: Access `data-*` attributes (`data-user-id` → `element.dataset.userId`).\n- **`element.classList`**: `.add()`, `.remove()`, `.toggle()`, `.contains()`, `.replace()`.\n- **`element.style`**: Direct inline styles. Properties are camelCase: `element.style.backgroundColor = 'red'`.\n\n## Creating & Inserting Elements\n\n- **`document.createElement(tag)`**: Creates a new element node.\n- **`parent.appendChild(child)`**: Appends as last child.\n- **`parent.insertBefore(newNode, referenceNode)`**: Inserts before a reference.\n- **`element.remove()`**: Removes the element from the DOM.",
+    "keyRules": [
+      "Always prefer querySelector/querySelectorAll over legacy methods",
+      "Use textContent over innerHTML when setting plain text to prevent XSS",
+      "classList.toggle is the cleanest way to add/remove a class",
+      "querySelectorAll returns a static NodeList, not a live collection",
+      "element.style sets inline styles — for multiple styles use classList instead"
+    ],
+    "task": "Select the `div.card` element. Change its text to 'Modified Card', add a class 'highlight' using classList, set a `data-status` attribute to 'active', and change its background color to yellow using the style object. Then append a new `<p>New Paragraph</p>` inside it.",
+    "hint": "Chain `classList.add('highlight')`, `setAttribute('data-status', 'active')`, `style.backgroundColor = 'yellow'`, and `appendChild(document.createElement('p'))`.",
+    "learnings": [
+      { "title": "Selecting Nodes", "desc": "Querying targets using modern querySelector and querySelectorAll API methods." },
+      { "title": "Modifying Content", "desc": "Updating UI views using textContent, innerText, and innerHTML properties." },
+      { "title": "Attributes & Style updates", "desc": "Mutating element classes via classList and applying direct inline CSS adjustments." }
+    ],
+    "starterCode": "// Task: Query and Manipulate a DOM Element\n\n// 1. Select the div.card element\n\n// 2. Change its text to 'Modified Card'\n\n// 3. Add class 'highlight'\n\n// 4. Set data-status to 'active'\n\n// 5. Set background color to yellow via style\n\n// 6. Append a new <p>New Paragraph</p> inside it",
+    "solutionCode": "// Task: Query and Manipulate a DOM Element\n\n// 1. Select the div.card element\nconst card = document.querySelector('div.card');\n\n// 2. Change its text to 'Modified Card'\ncard.textContent = 'Modified Card';\n\n// 3. Add class 'highlight'\ncard.classList.add('highlight');\n\n// 4. Set data-status to 'active'\ncard.setAttribute('data-status', 'active');\n\n// 5. Set background color to yellow via style\ncard.style.backgroundColor = 'yellow';\n\n// 6. Append a new <p>New Paragraph</p> inside it\nconst p = document.createElement('p');\np.textContent = 'New Paragraph';\ncard.appendChild(p);",
+    "exampleCode": "// 🧠 Advanced Manipulation Patterns\n\n// querySelectorAll with forEach\ndocument.querySelectorAll('.item').forEach((item, i) => {\n  item.dataset.index = i;\n});\n\n// classList operations\ncard.classList.toggle('active');   // add if missing, remove if present\ncard.classList.replace('old', 'new'); // swap classes\nconsole.log(card.classList.contains('highlight')); // true/false\n\n// Safe HTML insertion (no XSS)\nfunction setSafeHTML(el, html) {\n  const temp = document.createElement('div');\n  temp.textContent = html; // escapes HTML\n  el.innerHTML = temp.innerHTML;\n}\n\n// Removing elements\ndocument.querySelector('.old-card')?.remove();",
+    "tests": [
+      { "id": "t1", "description": "Should select div.card", "check": "code => /querySelector\\s*\\(\\s*['\"]div\\.card['\"]\\s*\\)/.test(code)" },
+      { "id": "t2", "description": "Should use textContent", "check": "code => /\\.textContent\\s*=/.test(code)" },
+      { "id": "t3", "description": "Should use classList.add", "check": "code => /classList\\.add\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should set a data attribute", "check": "code => /setAttribute\\s*\\(\\s*['\"]data-/.test(code)" },
+      { "id": "t5", "description": "Should use style object", "check": "code => /\\.style\\./.test(code)" },
+      { "id": "t6", "description": "Should create and append element", "check": "code => /createElement\\s*\\(/.test(code) && /appendChild\\s*\\(/.test(code)" }
+    ]
+  },
+  {
+    "id": "24",
+    "slug": "browser-event-mechanics",
+    "title": "Browser Event Mechanics",
+    "icon": "Zap",
+    "overview": "Bind interactors to capture precise desktop and mouse events.",
+    "showInApp": false,
+    "explanation": "## Event Listeners\n\n**`addEventListener(event, handler, options)`** is the modern way to bind events. It replaces inline `onclick` attributes which mix HTML and JS.\n\n```js\nbtn.addEventListener('click', handleClick, { once: true, capture: false });\n```\n\n**Options object:**\n- `once: true` — auto-removes listener after first trigger.\n- `capture: true` — listen during capture phase (default is false = bubble phase).\n- `passive: true` — promises not to call `preventDefault()` (enables scroll performance).\n\n**Removing listeners:** You must pass the exact same function reference to `removeEventListener`. Anonymous functions cannot be removed.\n\n## Bubbling vs Capturing\n\nWhen an event occurs, it travels in **three phases**:\n\n1. **Capture Phase** (top → down): Event travels from `window` down to the target element.\n2. **Target Phase**: Event reaches the actual element that was clicked.\n3. **Bubble Phase** (bottom → up): Event bubbles back up from target to `window`.\n\n**Default is bubbling.** Most handlers listen during the bubble phase. Use `capture: true` to intercept during the downward pass.\n\n**Not all events bubble:** `focus`, `blur`, `mouseenter`, `mouseleave` do NOT bubble. Use `focusin`/`focusout` for bubbling versions.\n\n## The Event Object\n\nEvery handler receives an `Event` object with useful properties:\n\n- **`event.target`**: The actual element that triggered the event (may be a child).\n- **`event.currentTarget`**: The element the listener is attached to.\n- **`event.type`**: The event name (`'click'`, `'keydown'`, etc.).\n- **`event.timeStamp`**: Milliseconds since page load.\n- **Mouse events**: `clientX/Y` (viewport), `pageX/Y` (document), `button`.\n- **Keyboard events**: `key`, `code`, `ctrlKey`, `shiftKey`, `altKey`.",
+    "keyRules": [
+      "Always use addEventListener — never inline onclick handlers",
+      "To remove a listener, you must store the function reference first",
+      "Events travel down (capture) then up (bubble) — default listeners use bubble",
+      "event.target is what was clicked; event.currentTarget is where the listener lives",
+      "focus/blur don't bubble — use focusin/focusout instead"
+    ],
+    "task": "Attach a click listener to a `div.outer` that logs `event.target.tagName` and `event.currentTarget.id`. Then attach a click listener to a `div.inner` (inside outer) with `capture: true` that logs 'Capture phase hit'. Verify the capture log fires before the outer's bubble log.",
+    "hint": "Add the outer listener normally (bubble phase). Add the inner listener with `{ capture: true }`. Click the inner div and observe the log order.",
+    "learnings": [
+      { "title": "Event Listeners", "desc": "Attaching structural action observers via modern addEventListener hooks." },
+      { "title": "Bubbling vs Capturing", "desc": "Tracking propagation routes down capture nodes vs up to global frames." },
+      { "title": "Event Object", "desc": "Extracting real-time telemetry like mouse coordinates and key triggers." }
+    ],
+    "starterCode": "// Task: Demonstrate Capture vs Bubble & Event Object\n\n// 1. Attach a bubble-phase click listener to div.outer\n//    Log target.tagName and currentTarget.id\n\n// 2. Attach a capture-phase click listener to div.inner\n//    Log 'Capture phase hit'\n\n// 3. (Test by clicking div.inner in the browser)",
+    "solutionCode": "// Task: Demonstrate Capture vs Bubble & Event Object\n\n// 1. Attach a bubble-phase click listener to div.outer\nconst outer = document.querySelector('div.outer');\nouter.addEventListener('click', (e) => {\n  console.log('Bubble:', e.target.tagName, e.currentTarget.id);\n});\n\n// 2. Attach a capture-phase click listener to div.inner\nconst inner = document.querySelector('div.inner');\ninner.addEventListener('click', () => {\n  console.log('Capture phase hit');\n}, { capture: true });\n\n// When clicking div.inner:\n// 1st log: 'Capture phase hit' (capture phase, top-down)\n// 2nd log: 'Bubble: DIV inner' (target phase + bubble phase)",
+    "exampleCode": "// 🧠 Advanced Event Patterns\n\n// Named function for removable listeners\nfunction handleClick(e) {\n  console.log('Clicked!', e.target);\n  btn.removeEventListener('click', handleClick);\n}\nconst btn = document.querySelector('#myBtn');\nbtn.addEventListener('click', handleClick);\n\n// once option — auto-removes after first fire\nbtn.addEventListener('click', () => {\n  console.log('This runs only once');\n}, { once: true });\n\n// Keyboard event details\ndocument.addEventListener('keydown', (e) => {\n  console.log(e.key);      // 'a', 'Enter', 'Shift'\n  console.log(e.code);     // 'KeyA', 'Enter', 'ShiftLeft'\n  console.log(e.ctrlKey);  // true if Ctrl is held\n});\n\n// Mouse position relative to element\nbox.addEventListener('mousemove', (e) => {\n  const rect = box.getBoundingClientRect();\n  const x = e.clientX - rect.left;\n  const y = e.clientY - rect.top;\n});",
+    "tests": [
+      { "id": "t1", "description": "Should select div.outer", "check": "code => /querySelector\\s*\\(\\s*['\"]div\\.outer['\"]\\s*\\)/.test(code)" },
+      { "id": "t2", "description": "Should use event.target", "check": "code => /e\\.target/.test(code) || /event\\.target/.test(code)" },
+      { "id": "t3", "description": "Should use event.currentTarget", "check": "code => /e\\.currentTarget/.test(code) || /event\\.currentTarget/.test(code)" },
+      { "id": "t4", "description": "Should use capture: true", "check": "code => /capture\\s*:\\s*true/.test(code)" },
+      { "id": "t5", "description": "Should use addEventListener", "check": "code => /addEventListener\\s*\\(/.test(code)" }
+    ]
+  },
+  {
+    "id": "25",
+    "slug": "advanced-event-delegation",
+    "title": "Advanced Event Delegation",
+    "icon": "ShieldAlert",
+    "overview": "Optimize application memory footprints by decoupling interaction handlers.",
+    "showInApp": false,
+    "explanation": "## Event Delegation\n\nInstead of attaching an event listener to every child element, you attach **one listener to a common parent** and use `event.target` to determine which child was interacted with.\n\n**Why delegate?**\n- Memory efficiency: 1 listener instead of 1000.\n- Dynamic elements: Works on elements added to the DOM after the listener was set.\n- Simpler teardown: Remove one listener, not hundreds.\n\n**Pattern:**\n```js\nparent.addEventListener('click', (e) => {\n  const btn = e.target.closest('.action-btn');\n  if (!btn) return; // clicked outside any button\n  console.log('Clicked:', btn.dataset.id);\n});\n```\n\n**`closest(selector)`** is critical here — it walks UP from `event.target` to find the nearest ancestor matching the selector. This handles cases where the user clicks a `<span>` inside a `<button>`.\n\n## preventDefault()\n\nStops the browser's default action for the event:\n- `<form>` submit → prevents page reload.\n- `<a href>` click → prevents navigation.\n- `contextmenu` → prevents right-click menu.\n- `keydown` for certain keys → prevents typing.\n\n**It does NOT stop propagation.** The event still bubbles.\n\n## stopPropagation()\n\nStops the event from propagating to parent elements (both capture and bubble). The event won't reach any other listeners on ancestor elements.\n\n**`stopImmediatePropagation()`** goes further — it also prevents other listeners on the SAME element from firing.\n\n**Caution:** Overusing `stopPropagation()` creates brittle, tightly-coupled code. Prefer `event.target` checks over stopping propagation.",
+    "keyRules": [
+      "Use event delegation for lists, tables, and dynamically added elements",
+      "Always use closest() with delegation — event.target may be a child element",
+      "preventDefault stops browser default action but does NOT stop propagation",
+      "stopPropagation stops the event from reaching parent listeners",
+      "stopImmediatePropagation also blocks other listeners on the same element"
+    ],
+    "task": "Given a `ul#items` with several `li[data-id]` elements, attach a SINGLE click listener to the `ul`. Use `closest('li')` to find the clicked item and log its `data-id`. Also, prevent a nested `<a>` tag inside any `li` from navigating using `preventDefault`.",
+    "hint": "On the ul listener, check `e.target.closest('li')` and log `.dataset.id`. If `e.target.closest('a')` exists, call `e.preventDefault()`.",
+    "learnings": [
+      { "title": "Event Delegation", "desc": "Attaching a single parent handler to govern hundreds of dynamic children inputs." },
+      { "title": "preventDefault", "desc": "Canceling native browser defaults like form posts and link navs." },
+      { "title": "stopPropagation", "desc": "Halting active event propagation runs across parent bubble nodes." }
+    ],
+    "starterCode": "// Task: Event Delegation with preventDefault\n\n// 1. Select ul#items\n\n// 2. Attach a single click listener to it\n\n// 3. Use closest('li') to find the clicked item\n\n// 4. Log the data-id of the clicked li\n\n// 5. If an <a> was clicked inside, prevent default navigation",
+    "solutionCode": "// Task: Event Delegation with preventDefault\n\n// 1. Select ul#items\nconst list = document.querySelector('ul#items');\n\n// 2. Attach a single click listener to it\nlist.addEventListener('click', (e) => {\n  // 5. If an <a> was clicked inside, prevent default navigation\n  const link = e.target.closest('a');\n  if (link) {\n    e.preventDefault();\n  }\n\n  // 3. Use closest('li') to find the clicked item\n  const li = e.target.closest('li');\n  if (!li) return;\n\n  // 4. Log the data-id of the clicked li\n  console.log('Clicked item ID:', li.dataset.id);\n});",
+    "exampleCode": "// 🧠 Delegation with Dynamic Elements\n\nconst list = document.querySelector('#items');\n\n// This single listener handles ALL items, even future ones!\nlist.addEventListener('click', (e) => {\n  const item = e.target.closest('[data-action]');\n  if (!item) return;\n\n  const action = item.dataset.action;\n  \n  if (action === 'delete') {\n    item.closest('li').remove();\n  } else if (action === 'edit') {\n    console.log('Editing:', item.closest('li').dataset.id);\n  }\n});\n\n// Adding a new item AFTER the listener was set — still works!\nconst newLi = document.createElement('li');\nnewLi.dataset.id = '99';\nnewLi.innerHTML = '<button data-action=\"delete\">X</button> New Item';\nlist.appendChild(newLi);\n\n// stopPropagation vs stopImmediatePropagation\nparent.addEventListener('click', (e) => {\n  e.stopImmediatePropagation(); // blocks BOTH parent + sibling listeners\n  console.log('Listener 1');\n});\nparent.addEventListener('click', () => {\n  console.log('This will NOT fire');\n});",
+    "tests": [
+      { "id": "t1", "description": "Should select ul#items", "check": "code => /querySelector\\s*\\(\\s*['\"]ul#items['\"]\\s*\\)/.test(code)" },
+      { "id": "t2", "description": "Should use closest('li')", "check": "code => /closest\\s*\\(\\s*['\"]li['\"]\\s*\\)/.test(code)" },
+      { "id": "t3", "description": "Should access dataset.id", "check": "code => /dataset\\.id/.test(code)" },
+      { "id": "t4", "description": "Should use preventDefault", "check": "code => /preventDefault\\s*\\(\\s*\\)/.test(code)" },
+      { "id": "t5", "description": "Should only have ONE addEventListener on the parent", "check": "code => (code.match(/addEventListener\\s*\\(/g) || []).length <= 2" }
+    ]
+  },
+  {
+    "id": "26",
+    "slug": "web-storage-mechanisms",
+    "title": "Web Storage Mechanisms",
+    "icon": "HardDrive",
+    "showInApp": false,
+    "overview": "Persist operational state variables locally within client environments.",
+    "explanation": "## Web Storage API\n\nThe Web Storage API provides two mechanisms for storing key-value pairs in the browser:\n\n## LocalStorage\n\n- **Persists**: Data survives browser restarts, tab closes, and system reboots.\n- **Scope**: Shared across all tabs of the **same origin** (protocol + domain + port).\n- **Capacity**: ~5-10 MB per origin.\n- **Use cases**: User preferences, theme selection, saved form data, authentication tokens (with caution).\n\n## SessionStorage\n\n- **Persists**: Data is cleared when the **tab is closed**.\n- **Scope**: Isolated to the **specific tab**. Even same-origin tabs don't share it.\n- **Capacity**: ~5-10 MB per origin.\n- **Use cases**: Form step data, one-time session flags, temporary UI state.\n\n## API Methods (identical for both)\n\n```js\nlocalStorage.setItem('key', 'value');    // Store (value must be string)\nlocalStorage.getItem('key');               // Retrieve (returns null if missing)\nlocalStorage.removeItem('key');            // Delete one key\nlocalStorage.clear();                     // Delete ALL keys\nlocalStorage.length;                      // Number of stored items\nlocalStorage.key(0);                      // Get key name by index\n```\n\n## Critical: Only Strings!\n\nWeb Storage only stores **strings**. To store objects/arrays, you must `JSON.stringify` on save and `JSON.parse` on load.\n\n## Security Notes\n\n- Storage is accessible via JavaScript → vulnerable to XSS attacks.\n- Never store sensitive data (passwords, tokens) in localStorage without proper XSS protection.\n- Storage data is sent in headers for some requests but is NOT sent to the server automatically like cookies.",
+    "keyRules": [
+      "LocalStorage survives tab close; SessionStorage does not",
+      "SessionStorage is isolated per tab, even for same origin",
+      "Web Storage only stores strings — use JSON.stringify/parse for objects",
+      "Never store sensitive data in localStorage (XSS accessible)",
+      "Always check for null from getItem before parsing"
+    ],
+    "task": "Create a `user` object with `name` and `score`. Save it to localStorage as 'userData'. Then retrieve it, parse it back, increment the score by 10, and save it back. Log the updated score. Also save 'tempStep' to sessionStorage and verify it exists.",
+    "hint": "Use `JSON.stringify` when setting and `JSON.parse` when getting. Retrieve, modify, then re-stringify and set again.",
+    "learnings": [
+      { "title": "LocalStorage API", "desc": "Storing persistent string records containing zero expiration configurations." },
+      { "title": "SessionStorage API", "desc": "Managing distinct operational states tied strictly to isolated tab lifetimes." }
+    ],
+    "starterCode": "// Task: Store, Retrieve, and Update Data\n\n// 1. Create a user object { name: 'Player', score: 50 }\n\n// 2. Save it to localStorage as 'userData'\n\n// 3. Retrieve, parse, increment score by 10\n\n// 4. Save the updated object back to localStorage\n\n// 5. Log the updated score\n\n// 6. Save 'tempStep' = 'step2' to sessionStorage and verify it",
+    "solutionCode": "// Task: Store, Retrieve, and Update Data\n\n// 1. Create a user object\nconst user = { name: 'Player', score: 50 };\n\n// 2. Save it to localStorage as 'userData'\nlocalStorage.setItem('userData', JSON.stringify(user));\n\n// 3. Retrieve, parse, increment score by 10\nconst retrieved = JSON.parse(localStorage.getItem('userData'));\nretrieved.score += 10;\n\n// 4. Save the updated object back to localStorage\nlocalStorage.setItem('userData', JSON.stringify(retrieved));\n\n// 5. Log the updated score\nconsole.log('Updated score:', retrieved.score); // 60\n\n// 6. Save 'tempStep' to sessionStorage and verify it\nsessionStorage.setItem('tempStep', 'step2');\nconsole.log('Session step:', sessionStorage.getItem('tempStep')); // 'step2'",
+    "exampleCode": "// 🧠 Robust Storage Helper Pattern\n\nclass Storage {\n  constructor(storage) {\n    this.storage = storage;\n  }\n\n  get(key, fallback = null) {\n    try {\n      const item = this.storage.getItem(key);\n      return item ? JSON.parse(item) : fallback;\n    } catch {\n      return fallback;\n    }\n  }\n\n  set(key, value) {\n    this.storage.setItem(key, JSON.stringify(value));\n  }\n\n  remove(key) {\n    this.storage.removeItem(key);\n  }\n}\n\nconst local = new Storage(localStorage);\nconst session = new Storage(sessionStorage);\n\nlocal.set('theme', { dark: true, fontSize: 16 });\nconsole.log(local.get('theme')); // { dark: true, fontSize: 16 }\nconsole.log(local.get('missing', 'default')); // 'default'\n\n// Checking storage availability\nfunction isStorageAvailable(type) {\n  try {\n    const storage = window[type];\n    storage.setItem('__test__', '1');\n    storage.removeItem('__test__');\n    return true;\n  } catch {\n    return false;\n  }\n}",
+    "tests": [
+      { "id": "t1", "description": "Should create user object", "check": "code => /name\\s*:/ .test(code) && /score\\s*:/ .test(code)" },
+      { "id": "t2", "description": "Should use localStorage.setItem", "check": "code => /localStorage\\.setItem\\s*\\(/.test(code)" },
+      { "id": "t3", "description": "Should use JSON.stringify for saving", "check": "code => /JSON\\.stringify\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should use JSON.parse for reading", "check": "code => /JSON\\.parse\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "Should increment score", "check": "code => /score\\s*\\+\\s*10|score\\s*\\+=/.test(code)" },
+      { "id": "t6", "description": "Should use sessionStorage", "check": "code => /sessionStorage\\.setItem\\s*\\(/.test(code)" }
+    ]
+  },
+  {
+    "id": "27",
+    "slug": "cookies-client-storage-security",
+    "title": "Cookies & Client Storage Security",
+    "icon": "Cookie",
+    "showInApp": false,
+    "overview": "Manage persistent server cookies and protect application endpoints.",
+    "explanation": "## What are Cookies?\n\nCookies are small pieces of data (max ~4KB each, ~50 per domain) that the server sends to the browser via the `Set-Cookie` header. The browser automatically includes them in subsequent requests to the same origin.\n\n**Unlike localStorage, cookies are sent to the server with every HTTP request.** This makes them ideal for authentication sessions but wasteful for large data.\n\n## Reading/Writing Cookies in JS\n\n```js\n// Read all cookies as a single string\nconsole.log(document.cookie); // \"name=ali; theme=dark\"\n\n// Write a cookie\ndocument.cookie = \"name=ali; max-age=3600; path=/\";\n```\n\n**Pain point:** `document.cookie` returns ALL cookies as one semicolon-separated string. You must parse it manually. There's no built-in `getCookie()` method.\n\n## Cookie Attributes\n\n- **`max-age=N`**: Expires in N seconds. **`max-age=0` deletes the cookie.**\n- **`expires=DATE`**: Absolute expiration date (GMT string).\n- **`path=/`**: Cookie is sent for all paths under this path.\n- **`domain=.example.com`**: Share cookie across subdomains.\n- **`Secure`**: Cookie only sent over HTTPS.\n- **`HttpOnly`**: Cookie is NOT accessible via `document.cookie` — only sent in HTTP headers.\n- **`SameSite=Strict|Lax|None`**: Controls cross-site request behavior.\n\n## Security: HttpOnly & Secure\n\n**The #1 defense against XSS cookie theft:** Set `HttpOnly` flag. JavaScript cannot read or modify HttpOnly cookies. Even if an attacker injects a script, they can't steal session cookies.\n\n```http\nSet-Cookie: sessionId=abc123; HttpOnly; Secure; SameSite=Strict; Path=/\n\n**`Secure` flag** ensures the cookie is only transmitted over encrypted HTTPS connections.\n\n**`SameSite=Lax`** (default in modern browsers): Cookies are sent on top-level navigations (like clicking a link) but not on cross-site POST requests or iframe loads.\n\n## Cookies vs LocalStorage\n\n| Feature | Cookies | LocalStorage |\n|---|---|---|\n| Sent to server | Yes (every request) | No |\n| Max size | ~4KB | ~5-10MB |\n| Expiration | Configurable | Never (manual) |\n| JS access | No (if HttpOnly) | Always |",
+    "keyRules": [
+      "document.cookie returns all cookies as one string — you must parse it manually",
+      "Cookies are automatically sent with every HTTP request to the server",
+      "HttpOnly prevents JavaScript access — the #1 defense against cookie XSS theft",
+      "Secure flag ensures cookies only travel over HTTPS",
+      "Use max-age=0 or expires in the past to delete a cookie"
+    ],
+    "task": "Write a helper function `getCookie(name)` that parses `document.cookie` and returns the value for a given cookie name (or null if not found). Then write `setCookie(name, value, days)` that sets a cookie with the given name, value, and expiration in days. Test by setting 'theme=dark' for 7 days and reading it back.",
+    "hint": "Split document.cookie by ';', trim each piece, split by '=' to get key-value pairs. For setCookie, calculate a new Date with `days * 86400000` and set `expires`.",
+    "learnings": [
+      { "title": "Cookie Management", "desc": "Parsing document.cookie values and passing small state markers." },
+      { "title": "HttpOnly & Secure Flags", "desc": "Securing keys from scripts access to neutralize cross-site scripting risks." }
+    ],
+    "starterCode": "// Task: Build Cookie Helper Functions\n\n// 1. Create getCookie(name) function\n//    Parse document.cookie and return the value\n\n// 2. Create setCookie(name, value, days) function\n//    Set cookie with expiration in days\n\n// 3. Test: set 'theme' to 'dark' for 7 days\n\n// 4. Test: read 'theme' back and log it",
+    "solutionCode": "// Task: Build Cookie Helper Functions\n\n// 1. Create getCookie(name) function\nfunction getCookie(name) {\n  const cookies = document.cookie.split(';');\n  for (let c of cookies) {\n    c = c.trim();\n    if (c.startsWith(name + '=')) {\n      return c.substring(name.length + 1);\n    }\n  }\n  return null;\n}\n\n// 2. Create setCookie(name, value, days) function\nfunction setCookie(name, value, days) {\n  const d = new Date();\n  d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);\n  const expires = `expires=${d.toUTCString()}`;\n  document.cookie = `${name}=${value}; ${expires}; path=/`;\n}\n\n// 3. Test: set 'theme' to 'dark' for 7 days\nsetCookie('theme', 'dark', 7);\n\n// 4. Test: read 'theme' back and log it\nconsole.log('Theme:', getCookie('theme')); // 'dark'",
+    "exampleCode": "// 🧠 Advanced Cookie Patterns\n\n// Delete a cookie\nfunction deleteCookie(name) {\n  document.cookie = `${name}=; max-age=0; path=/`;\n}\n\n// Batch parse all cookies into an object\nfunction parseAllCookies() {\n  return document.cookie\n    .split(';')\n    .reduce((obj, c) => {\n      const [key, ...val] = c.trim().split('=');\n      if (key) obj[key] = val.join('=');\n      return obj;\n    }, {});\n}\n\nconsole.log(parseAllCookies());\n// { theme: 'dark', lang: 'en' }\n\n// Security check: is this cookie HttpOnly?\n// You CANNOT check HttpOnly from JS — that's the point!\n// If document.cookie doesn't show it, it's likely HttpOnly.\n\n// Cookie consent helper\nfunction hasConsented() {\n  return getCookie('cookie_consent') === 'true';\n}\n\nfunction grantConsent() {\n  setCookie('cookie_consent', 'true', 365);\n}",
+    "tests": [
+      { "id": "t1", "description": "Should define getCookie function", "check": "code => /function\\s+getCookie\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should define setCookie function", "check": "code => /function\\s+setCookie\\s*\\(/.test(code)" },
+      { "id": "t3", "description": "Should split document.cookie by semicolon", "check": "code => /document\\.cookie\\.split\\s*\\(\\s*['\";].*['\";]\\s*\\)/.test(code)" },
+      { "id": "t4", "description": "Should use toUTCString for expires", "check": "code => /toUTCString\\s*\\(\\s*\\)/.test(code)" },
+      { "id": "t5", "description": "Should set path=/", "check": "code => /path=\\//.test(code)" },
+      { "id": "t6", "description": "Should test setting and reading a cookie", "check": "code => /setCookie\\s*\\(\\s*['\"]theme['\"]/.test(code) && /getCookie\\s*\\(\\s*['\"]theme['\"]/.test(code)" }
+    ]
+  },
+  {
+    "id": "28",
+    "slug": "timers-execution-schedulers",
+    "title": "Timers & Execution Schedulers",
+    "icon": "Clock",
+    "overview": "Manage asynchronous delay timelines and task schedules inside loops.",
+    "explanation": "## setTimeout\n\nSchedules a function to run **once** after a specified delay in milliseconds.\n\n```js\nconst id = setTimeout(() => {\n  console.log('Fired after 1 second');\n}, 1000);\n```\n\n**Important:** The delay is a **minimum** guarantee, not exact. If the call stack is busy, the callback waits. A `setTimeout(fn, 0)` doesn't fire immediately — it goes to the task queue and waits for the stack to clear.\n\n## setInterval\n\nSchedules a function to run **repeatedly** at fixed intervals.\n\n```js\nconst id = setInterval(() => {\n  console.log('Every 500ms');\n}, 500);\n```\n\n**Pitfall:** If the callback takes longer than the interval, callbacks queue up and may fire back-to-back with no gap. `setInterval` does NOT guarantee exact timing.\n\n## Clearing Timers\n\nBoth `setTimeout` and `setInterval` return a numeric ID. Use this ID to cancel them:\n\n```js\nclearTimeout(id);  // Cancel a pending setTimeout\nclearInterval(id);  // Stop a running setInterval\n```\n\n**Best practice:** Always clear intervals when components unmount or when a condition is met. Uncleared intervals cause memory leaks and ghost executions.\n\n## Nested setTimeout Pattern\n\nFor reliable repeated execution, prefer recursive `setTimeout` over `setInterval`:\n\n```js\nfunction run() {\n  doWork();\n  setTimeout(run, 1000); // Next call only after current finishes\n}\n```\nThis guarantees at least 1 second between the END of one call and the START of the next, preventing queue buildup.\n\n## Timer Scope Issues\n\n```js\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 100); // 3, 3, 3!\n}\n```\nUsing `var` creates one shared `i`. Fix with `let` (block-scoped) or IIFE closures.",
+    "keyRules": [
+      "setTimeout delay is a minimum, not a guarantee — the callback waits for the call stack",
+      "setTimeout(fn, 0) does NOT run immediately — it goes to the task queue",
+      "Always store and clear interval IDs to prevent memory leaks",
+      "setInterval can stack up if callbacks take longer than the interval",
+      "Prefer recursive setTimeout over setInterval for reliable repeated execution"
+    ],
+    "task": "Create a countdown timer that logs numbers from 5 to 1, one number per second. After reaching 1, log 'Go!' and stop. Use `setTimeout` recursively (NOT setInterval). Store each timeout ID and clear it if needed.",
+    "hint": "Create a function `countdown(n)` that logs `n`, then calls `setTimeout(() => countdown(n-1), 1000)` if n > 1, else logs 'Go!'.",
+    "learnings": [
+      { "title": "setTimeout", "desc": "Scheduling non-blocking code executions once specified intervals elapse." },
+      { "title": "setInterval", "desc": "Running infinite tracking operations repeatedly on locked time periods." },
+      { "title": "Clearing Timers", "desc": "Canceling active intervals and timers using clearTimeout and clearInterval tools." }
+    ],
+    "starterCode": "// Task: Recursive setTimeout Countdown\n\n// 1. Create a countdown function that takes a number\n\n// 2. Log the current number\n\n// 3. If number > 1, schedule next call with 1 second delay\n\n// 4. If number === 1, log 'Go!' and stop\n\n// 5. Start the countdown from 5",
+    "solutionCode": "// Task: Recursive setTimeout Countdown\n\n// 1-4. Create the countdown function\nlet timeoutId;\nfunction countdown(n) {\n  console.log(n);\n\n  if (n > 1) {\n    timeoutId = setTimeout(() => countdown(n - 1), 1000);\n  } else {\n    console.log('Go!');\n    clearTimeout(timeoutId); // Clean up\n  }\n}\n\n// 5. Start the countdown from 5\ncountdown(5);\n// Output: 5 (wait 1s) 4 (wait 1s) 3 (wait 1s) 2 (wait 1s) 1 Go!",
+    "exampleCode": "// 🧠 Timer Patterns & Pitfalls\n\n// --- The var vs let trap ---\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log('var:', i), 100);\n}\n// Output: var: 3, var: 3, var: 3\n\nfor (let j = 0; j < 3; j++) {\n  setTimeout(() => console.log('let:', j), 100);\n}\n// Output: let: 0, let: 1, let: 2\n\n// --- Reliable repeated execution ---\nlet count = 0;\nfunction reliableTick() {\n  count++;\n  console.log('Tick:', count);\n  if (count < 5) {\n    setTimeout(reliableTick, 1000);\n  }\n}\nreliableTick();\n\n// --- Debounce with clearTimeout ---\nfunction debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nconst search = debounce((query) => {\n  console.log('Searching:', query);\n}, 300);\n\ninput.addEventListener('input', (e) => search(e.target.value));",
+    "tests": [
+      { "id": "t1", "description": "Should define a countdown function", "check": "code => /function\\s+countdown|const\\s+countdown/.test(code)" },
+      { "id": "t2", "description": "Should use setTimeout", "check": "code => /setTimeout\\s*\\(/.test(code)" },
+      { "id": "t3", "description": "Should NOT use setInterval", "check": "code => !/setInterval\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should log 'Go!'", "check": "code => /Go!/.test(code)" },
+      { "id": "t5", "description": "Should start from 5", "check": "code => /countdown\\s*\\(\\s*5\\s*\\)/.test(code)" }
+    ]
+  },
+  {
+    "id": "29",
+    "slug": "async-concepts-event-loop",
+    "title": "Async Concepts & The Event Loop",
+    "icon": "InfinityIcon",
+    "overview": "Deconstruct how single-threaded runtimes execute asynchronous tasks.",
+    "explanation": "## JavaScript is Single-Threaded\n\nJavaScript has **one call stack**. It can only do one thing at a time. So how does it handle async operations without freezing?\n\n**Answer:** The browser/Node.js provides Web APIs (separate threads) for heavy work, and the **Event Loop** coordinates when their results get back onto the main thread.\n\n## Synchronous vs Asynchronous\n\n**Synchronous:** Code executes line by line. Each line blocks until complete.\n```js\nconsole.log('A'); // blocks until logged\nconsole.log('B'); // waits for A to finish\n```\n\n**Asynchronous:** Code initiates a task and moves on. The result is handled later via callback.\n```js\nsetTimeout(() => console.log('B'), 0); // registered, doesn't block\nconsole.log('A'); // runs immediately\n// Output: A, B (even with 0ms delay!)\n```\n\n## The Callback Queue (Task Queue)\n\nWhen a Web API operation completes (timer fires, HTTP response arrives), its callback is placed in the **Callback Queue** (also called the Task Queue or Macrotask Queue).\n\nThe Event Loop checks: **\"Is the call stack empty?\"** If yes, it takes the first callback from the queue and pushes it onto the stack.\n\n## Microtask Queue\n\nPromises (`.then`, `.catch`, `.finally`) use a **separate, higher-priority queue** called the Microtask Queue.\n\n**Critical rule:** The Event Loop drains the **entire** microtask queue before processing ANY callback from the macrotask queue. Microtasks always win.\n\n## Execution Order\n\n1. Synchronous code (call stack)\n2. All microtasks (Promise callbacks, queueMicrotask)\n3. One macrotask (setTimeout, setInterval, I/O)\n4. All microtasks again\n5. Next macrotask...\n\n## Classic Interview Question\n\n```js\nconsole.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');\n// Output: 1, 4, 3, 2",
+    "keyRules": [
+      "JavaScript is single-threaded — one call stack only",
+      "setTimeout callbacks go to the macrotask queue, Promises go to the microtask queue",
+      "Microtasks always execute before the next macrotask",
+      "The event loop only pushes from queues when the call stack is empty",
+      "setTimeout(fn, 0) does NOT mean 'run immediately' — it means 'next macrotask'"
+    ],
+    "task": "Predict and log (as comments) the output order of this code without running it, then verify by running:\n```\nconsole.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => console.log('promise1'));\nPromise.resolve().then(() => console.log('promise2'));\nconsole.log('end');\n```",
+    "hint": "Synchronous code first (start, end), then ALL microtasks (promise1, promise2), then macrotask (timeout).",
+    "learnings": [
+      { "title": "Synchronous vs Asynchronous", "desc": "Contrasting line-by-line blocked flows with unblocked background processing." },
+      { "title": "Callback Queue", "desc": "Tracking execution entries for standard asynchronous macro-tasks." },
+      { "title": "Event Loop Runtime", "desc": "Monitoring call stack states and fetching task references continuously." }
+    ],
+    "starterCode": "// Task: Predict the Execution Order\n\n// Write your predicted order as a comment first:\n// Predicted: ???\n\n// Then run this code and verify:\nconsole.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => console.log('promise1'));\nPromise.resolve().then(() => console.log('promise2'));\nconsole.log('end');\n\n// Actual output: ???",
+    "solutionCode": "// Task: Predict the Execution Order\n\n// Predicted: start, end, promise1, promise2, timeout\n\n// Then run this code and verify:\nconsole.log('start');\nsetTimeout(() => console.log('timeout'), 0);\nPromise.resolve().then(() => console.log('promise1'));\nPromise.resolve().then(() => console.log('promise2'));\nconsole.log('end');\n\n// Actual output:\n// start\n// end\n// promise1\n// promise2\n// timeout\n\n// Explanation:\n// 1. 'start' — synchronous, immediate\n// 2. setTimeout registered — callback goes to MACROTASK queue\n// 3. Promise.resolve().then — callback goes to MICROTASK queue\n// 4. Another .then — callback goes to MICROTASK queue\n// 5. 'end' — synchronous, immediate\n// 6. Call stack empty → drain ALL microtasks: 'promise1', 'promise2'\n// 7. Microtask queue empty → process one macrotask: 'timeout'",
+    "exampleCode": "// 🧠 Deeper Event Loop Scenarios\n\n// Nested microtasks spawn more microtasks\nPromise.resolve().then(() => {\n  console.log('micro 1');\n  return Promise.resolve().then(() => {\n    console.log('micro 1.1'); // runs before micro 2!\n  });\n}).then(() => {\n  console.log('micro 1.2');\n});\nPromise.resolve().then(() => console.log('micro 2'));\n\n// Output: micro 1, micro 1.1, micro 2, micro 1.2\n\n// queueMicrotask — manual microtask scheduling\nconsole.log('sync');\nqueueMicrotask(() => console.log('micro'));\nsetTimeout(() => console.log('macro'), 0);\n// Output: sync, micro, macro\n\n// The 'infinite' microtask trap\nfunction infiniteMicrotasks() {\n  queueMicrotask(infiniteMicrotasks);\n}\n// ⚠️ This will freeze the page! Macrotasks never get a chance.\n// infiniteMicrotasks();",
+    "tests": [
+      { "id": "t1", "description": "Should include the prediction as a comment", "check": "code => /Predicted|predict|order/i.test(code)" },
+      { "id": "t2", "description": "Should have console.log('start')", "check": "code => /console\\.log\\s*\\(\\s*['\"]start['\"]\\s*\\)/.test(code)" },
+      { "id": "t3", "description": "Should have setTimeout with 0", "check": "code => /setTimeout\\s*\\([^)]*,\\s*0\\s*\\)/.test(code)" },
+      { "id": "t4", "description": "Should have at least 2 Promise.resolve().then", "check": "code => (code.match(/Promise\\.resolve\\(\\)\\.then/g) || []).length >= 2" },
+      { "id": "t5", "description": "Should explain the output", "check": "code => /microtask|macrotask|queue|stack|Explanation/i.test(code)" }
+    ]
+  },
+  {
+    "id": "30",
+    "slug": "promises-ecosystem",
+    "title": "Promises Ecosystem",
+    "icon": "CheckSquare",
+    "overview": "Govern clean async operations using object state resolutions.",
+    "explanation": "## What is a Promise?\n\nA Promise is an object representing the eventual completion (or failure) of an asynchronous operation. It has three states:\n\n- **Pending**: Initial state — neither fulfilled nor rejected.\n- **Fulfilled**: Operation completed successfully. Has a value.\n- **Rejected**: Operation failed. Has a reason (error).\n\n**A promise can only transition once** — from Pending to either Fulfilled or Rejected. It's immutable after settling.\n\n## Creating Promises\n\n```js\nconst p = new Promise((resolve, reject) => {\n  const success = true;\n  if (success) {\n    resolve('Data loaded!'); // fulfills with value\n  } else {\n    reject(new Error('Failed!')); // rejects with error\n  }\n});\n```\n\n**The executor function runs SYNCHRONOUSLY** when you create the Promise. Only the `resolve`/`reject` callbacks trigger async behavior.\n\n## .then() / .catch() / .finally()\n\n- **`.then(onFulfilled, onRejected)`**: Called when promise fulfills (or rejects if second arg provided). Returns a NEW promise — enabling chaining.\n- **`.catch(onRejected)`**: Sugar for `.then(null, onRejected)`. Catches any error in the chain.\n- **`.finally(onFinally)`**: Runs regardless of fulfillment or rejection. Receives no arguments. Useful for cleanup (hide loaders, close connections).\n\n## Chaining\n\n```js\nfetchUser()\n  .then(user => fetchPosts(user.id))\n  .then(posts => renderPosts(posts))\n  .catch(err => showError(err))\n  .finally(() => hideSpinner());\n```\n\nEach `.then` returns a new promise. If you return a value, it wraps it in a fulfilled promise. If you return a Promise, it unwraps it. If you throw, it rejects.\n\n## Promise Static Methods\n\n- **`Promise.resolve(value)`**: Creates an already-fulfilled promise.\n- **`Promise.reject(reason)`**: Creates an already-rejected promise.\n- **`Promise.all([p1, p2, p3])`**: Waits for ALL to fulfill. Rejects on FIRST failure.\n- **`Promise.allSettled([...])`**: Waits for ALL to settle. Returns array of `{status, value/reason}`.\n- **`Promise.race([...])`**: Resolves/rejects with the FIRST settled promise.\n- **`Promise.any([...])`**: Resolves with the FIRST fulfilled promise. Rejects only if ALL reject.",
+    "keyRules": [
+      "A Promise has 3 states: Pending → Fulfilled or Rejected (one-way transition)",
+      "The executor function runs synchronously — only resolve/reject trigger async flow",
+      ".then returns a NEW promise — this is what enables chaining",
+      ".catch catches errors from ANY previous step in the chain",
+      "Promise.all fails fast on first rejection; use allSettled to wait for all"
+    ],
+    "task": "Create a function `delay(ms)` that returns a Promise resolving after `ms` milliseconds. Chain it: wait 300ms, log 'First', wait 200ms, log 'Second', then use `.finally` to log 'Done'. Wrap the chain in a try/catch equivalent using `.catch` to log any errors.",
+    "hint": "`delay(ms)` returns `new Promise(resolve => setTimeout(resolve, ms))`. Chain: `delay(300).then(() => { console.log('First'); return delay(200); })...`",
+    "learnings": [
+      { "title": "Promise States", "desc": "Tracking active flows across Pending, Fulfilled, and Rejected conditions." },
+      { "title": ".then & .catch", "desc": "Chaining functional resolution data and catching structural errors." },
+      { "title": ".finally", "desc": "Executing absolute cleanup routines regardless of total execution paths." }
+    ],
+    "starterCode": "// Task: Build a Delay Function with Promise Chaining\n\n// 1. Create delay(ms) that returns a resolving Promise\n\n// 2. Chain: delay 300ms → log 'First'\n\n// 3. Chain: delay 200ms → log 'Second'\n\n// 4. Add .finally to log 'Done'\n\n// 5. Add .catch to log any errors",
+    "solutionCode": "// Task: Build a Delay Function with Promise Chaining\n\n// 1. Create delay(ms)\nfunction delay(ms) {\n  return new Promise(resolve => setTimeout(resolve, ms));\n}\n\n// 2-5. Chain the delays\ndelay(300)\n  .then(() => {\n    console.log('First');\n    return delay(200);\n  })\n  .then(() => {\n    console.log('Second');\n  })\n  .finally(() => {\n    console.log('Done');\n  })\n  .catch((err) => {\n    console.error('Error:', err.message);\n  });\n\n// Output (after ~500ms total):\n// First\n// Second\n// Done",
+    "exampleCode": "// 🧠 Promise Patterns\n\n// Promise.all — parallel execution\nconst urls = ['/api/users', '/api/posts', '/api/comments'];\nconst results = await Promise.all(urls.map(u => fetch(u).then(r => r.json())));\n\n// Promise.allSettled — safe parallel\nconst outcomes = await Promise.allSettled(urls.map(u => fetch(u)));\noutcomes.forEach(o => {\n  if (o.status === 'fulfilled') console.log('Success:', o.value.status);\n  else console.log('Failed:', o.reason.message);\n});\n\n// Promise.race — timeout pattern\nfunction fetchWithTimeout(url, ms) {\n  return Promise.race([\n    fetch(url),\n    new Promise((_, reject) => \n      setTimeout(() => reject(new Error('Timeout')), ms)\n    )\n  ]);\n}\n\n// Promise.any — first success wins\nconst fast = await Promise.any([\n  fetch(server1).catch(() => {}),\n  fetch(server2).catch(() => {}),\n  fetch(server3).catch(() => {}),\n]);\n\n// Returning vs throwing in .then\nfetch('/api/data')\n  .then(r => {\n    if (!r.ok) throw new Error(`HTTP ${r.status}`);\n    return r.json(); // returned value goes to next .then\n  })\n  .then(data => console.log(data))\n  .catch(err => console.error(err));",
+    "tests": [
+      { "id": "t1", "description": "Should define delay function", "check": "code => /function\\s+delay|const\\s+delay/.test(code)" },
+      { "id": "t2", "description": "Should return a new Promise", "check": "code => /return\\s+new\\s+Promise/.test(code)" },
+      { "id": "t3", "description": "Should use setTimeout inside Promise", "check": "code => /setTimeout\\s*\\(\\s*resolve/.test(code)" },
+      { "id": "t4", "description": "Should chain at least 2 .then calls", "check": "code => (code.match(/\\.then\\s*\\(/g) || []).length >= 2" },
+      { "id": "t5", "description": "Should use .finally", "check": "code => /\\.finally\\s*\\(/.test(code)" },
+      { "id": "t6", "description": "Should use .catch", "check": "code => /\\.catch\\s*\\(/.test(code)" }
+    ]
+  },
+  {
+    "id": "31",
+    "slug": "async-await-paradigms",
+    "title": "Async / Await Paradigms",
+    "icon": "Activity",
+    "overview": "Write asynchronous execution lines mimicking standard clean procedural formats.",
+    "explanation": "## Async Functions\n\nAn `async function` always returns a Promise. Even if you return a plain value, it's automatically wrapped in `Promise.resolve(value)`.\n\n```js\nasync function greet() {\n  return 'Hello'; // Equivalent to: return Promise.resolve('Hello')\n}\ngreet().then(msg => console.log(msg)); // 'Hello'\n```\n\n**Arrow syntax:** `const greet = async () => 'Hello';`\n\n## The Await Keyword\n\n`await` can only be used inside an `async function`. It pauses execution of that function until the Promise settles, then returns the resolved value (or throws if rejected).\n\n```js\nasync function getData() {\n  const response = await fetch('/api/data'); // pauses here\n  const data = await response.json();        // pauses here\n  return data; // data is the actual parsed object\n}\n```\n\n**Key insight:** `await` does NOT block the main thread. It only pauses the async function — the event loop continues processing other tasks.\n\n## Error Handling with try/catch\n\nSince `await` throws on rejection, use `try/catch` instead of `.catch()`:\n\n```js\nasync function safeFetch() {\n  try {\n    const res = await fetch(url);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } catch (err) {\n    console.error('Failed:', err.message);\n    return null; // fallback value\n  } finally {\n    console.log('Request complete');\n  }\n}\n```\n\n## Parallel Execution with await\n\n**Sequential (slow):**\n```js\nconst a = await fetchA(); // waits 1s\nconst b = await fetchB(); // waits 1s\n// Total: 2s\n```\n\n**Parallel (fast):**\n```js\nconst [a, b] = await Promise.all([fetchA(), fetchB()]);\n// Total: 1s\n```\n\n## Top-Level Await\n\nIn ES Modules (`type=\"module\"`), you can use `await` at the top level without wrapping in an async function.\n\n## Common Pitfalls\n\n- Forgetting `await` — you get a Promise object instead of the value.\n- Using `await` in loops — causes sequential execution. Use `Promise.all` with `.map` for parallel.\n- `try/catch` inside a loop catches one failure but stops the rest. Use `Promise.allSettled` for resilience.",
+    "keyRules": [
+      "async functions always return a Promise, even if you return a plain value",
+      "await only pauses the async function — it does NOT block the main thread",
+      "Use try/catch/finally for error handling instead of .then/.catch",
+      "Use Promise.all for parallel awaits — sequential await in loops is slow",
+      "Forgetting await gives you a Promise object, not the resolved value"
+    ],
+    "task": "Create an async function `fetchUser(id)` that uses `await` to simulate fetching user data (use a `delay` promise that resolves with `{ id, name: 'User ' + id }` after 100ms). Create another async function `fetchPosts(userId)` that resolves with `['Post 1', 'Post 2']` after 100ms. Then write `loadDashboard(id)` that fetches both in PARALLEL using `Promise.all` with `await`, logs both results, and handles errors with try/catch.",
+    "hint": "Make `delay` resolve with a value: `new Promise(r => setTimeout(() => r(value), ms))`. In `loadDashboard`, use `const [user, posts] = await Promise.all([fetchUser(id), fetchPosts(id)])`.",
+    "learnings": [
+      { "title": "Async functions", "desc": "Declaring clean wrappers that consistently deliver Promise outputs." },
+      { "title": "Await keyword", "desc": "Pausing inline functional runs until target promises fully settle." },
+      { "title": "Error handling", "desc": "Wrapping asynchronous runs inside robust structural try/catch enclosures." }
+    ],
+    "starterCode": "// Task: Async/Await with Parallel Execution\n\n// 1. Create a delay helper that resolves with a value\n\n// 2. Create async fetchUser(id) → { id, name: 'User N' } after 100ms\n\n// 3. Create async fetchPosts(userId) → ['Post 1', 'Post 2'] after 100ms\n\n// 4. Create async loadDashboard(id) that:\n//    - Fetches user and posts in PARALLEL\n//    - Logs both results\n//    - Handles errors with try/catch\n\n// 5. Call loadDashboard(42)",
+    "solutionCode": "// Task: Async/Await with Parallel Execution\n\n// 1. Delay helper that resolves with a value\nfunction delay(ms, value) {\n  return new Promise(resolve => setTimeout(() => resolve(value), ms));\n}\n\n// 2. Async fetchUser\nasync function fetchUser(id) {\n  return await delay(100, { id, name: `User ${id}` });\n}\n\n// 3. Async fetchPosts\nasync function fetchPosts(userId) {\n  return await delay(100, ['Post 1', 'Post 2']);\n}\n\n// 4. Async loadDashboard with parallel execution\nasync function loadDashboard(id) {\n  try {\n    const [user, posts] = await Promise.all([\n      fetchUser(id),\n      fetchPosts(id)\n    ]);\n    console.log('User:', user);   // { id: 42, name: 'User 42' }\n    console.log('Posts:', posts);  // ['Post 1', 'Post 2']\n  } catch (err) {\n    console.error('Dashboard failed:', err.message);\n  }\n}\n\n// 5. Call it\nloadDashboard(42);",
+    "exampleCode": "// 🧠 Advanced Async/Await Patterns\n\n// Sequential loop pitfall vs parallel\nasync function processItems(items) {\n  // ❌ Sequential — each waits for the previous\n  // for (const item of items) {\n  //   await processItem(item);\n  // }\n\n  // ✅ Parallel — all start at once\n  const results = await Promise.all(\n    items.map(item => processItem(item))\n  );\n  return results;\n}\n\n// Async IIFE (when top-level await isn't available)\n(async () => {\n  const data = await fetch('/api/data').then(r => r.json());\n  console.log(data);\n})();\n\n// Retry pattern\nasync function fetchWithRetry(url, retries = 3) {\n  for (let i = 0; i < retries; i++) {\n    try {\n      const res = await fetch(url);\n      if (!res.ok) throw new Error(`HTTP ${res.status}`);\n      return await res.json();\n    } catch (err) {\n      if (i === retries - 1) throw err;\n      console.log(`Retry ${i + 1}...`);\n    }\n  }\n}\n\n// For...await — processing async iterables one by one\nasync function* streamData() {\n  yield await delay(100, 'chunk1');\n  yield await delay(100, 'chunk2');\n  yield await delay(100, 'chunk3');\n}\n\nfor await (const chunk of streamData()) {\n  console.log(chunk);\n}",
+    "tests": [
+      { "id": "t1", "description": "Should define async functions", "check": "code => /async\\s+function|async\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should use await", "check": "code => /await\\s+/.test(code)" },
+      { "id": "t3", "description": "Should use Promise.all for parallel execution", "check": "code => /Promise\\.all\\s*\\(\\s*\\[/.test(code)" },
+      { "id": "t4", "description": "Should use try/catch", "check": "code => /try\\s*\\{/.test(code) && /catch\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "Should call loadDashboard", "check": "code => /loadDashboard\\s*\\(/.test(code)" },
+      { "id": "t6", "description": "Should destructure results from Promise.all", "check": "code => /const\\s*\\[/.test(code) && /await\\s+Promise\\.all/.test(code)" }
+    ]
+  },
+  {
+    "id": "32",
+    "slug": "fetch-api-content-handlers",
+    "title": "Fetch API & Content Handlers",
+    "icon": "CloudDownload",
+    "overview": "Connect client runtimes out to external network endpoints seamlessly.",
+    "explanation": "## The Fetch API\n\n`fetch()` is the modern replacement for `XMLHttpRequest`. It returns a Promise that resolves with a `Response` object.\n\n```js\nconst response = await fetch(url);\n```\n\n**Critical:** `fetch` does NOT reject on HTTP error statuses (404, 500, etc.). It only rejects on network failures. You MUST check `response.ok` or `response.status` manually.\n\n## GET Requests\n\n```js\nconst res = await fetch('/api/users');\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nconst data = await res.json(); // Parse JSON body\n```\n\n**Response body methods** (each returns a Promise — can only call ONE):\n- `.json()` — parse as JSON\n- `.text()` — get as plain text\n- `.blob()` — get as binary Blob (files, images)\n- `.formData()` — parse as FormData\n- `.arrayBuffer()` — get as raw ArrayBuffer\n\n## POST Requests\n\n```js\nconst res = await fetch('/api/users', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Ali', age: 25 })\n});\n```\n\n**Important:** When sending JSON, you MUST set the `Content-Type: application/json` header AND `JSON.stringify` the body. `fetch` does NOT auto-serialize.\n\n## Headers\n\n```js\nconst headers = new Headers({\n  'Content-Type': 'application/json',\n  'Authorization': `Bearer ${token}`\n});\n\nfetch(url, { headers });\n```\n\nReading response headers: `res.headers.get('Content-Type')`\n\n## Other Options\n\n- **`method`**: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS\n- **`mode`**: `'cors'` (default), `'no-cors'`, `'same-origin'`\n- **`credentials`**: `'same-origin'` (default), `'include'` (send cookies cross-origin), `'omit'`\n- **`cache`**: `'default'`, `'no-cache'`, `'force-cache'`, `'no-store'`\n- **`signal`**: Pass an `AbortController` signal to cancel the request.\n\n## AbortController\n\n```js\nconst controller = new AbortController();\nsetTimeout(() => controller.abort(), 5000); // 5s timeout\n\nfetch(url, { signal: controller.signal })\n  .catch(err => {\n    if (err.name === 'AbortError') console.log('Request canceled');\n  });\n```",
+    "keyRules": [
+      "fetch does NOT reject on 404/500 — always check response.ok manually",
+      "Response body methods (.json, .text) can only be called ONCE per response",
+      "POST with JSON requires Content-Type header AND JSON.stringify on body",
+      "Use AbortController for request cancellation and timeouts",
+      "fetch only rejects on network failures, never on HTTP error statuses"
+    ],
+    "task": "Write an async function `postUser(name, email)` that sends a POST request to `https://jsonplaceholder.typicode.com/users` with a JSON body containing the name and email. Set the correct Content-Type header. Parse the JSON response and return it. Wrap in try/catch and throw a descriptive error if `response.ok` is false.",
+    "hint": "Use `fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name, email}) })`. Check `!res.ok` and throw. Return `res.json()`.",
+    "learnings": [
+      { "title": "GET requests", "desc": "Fetching external data blocks and resolving parsing states." },
+      { "title": "POST requests", "desc": "Submitting payload structures containing custom parameters or headers." },
+      { "title": "Headers & JSON Handling", "desc": "Injecting authorization variables and running inline .json() operations." }
+    ],
+    "starterCode": "// Task: POST Request with Fetch API\n\n// 1. Create async postUser(name, email) function\n\n// 2. Send POST to https://jsonplaceholder.typicode.com/users\n\n// 3. Set Content-Type: application/json header\n\n// 4. Stringify the body with name and email\n\n// 5. Check response.ok — throw if false\n\n// 6. Parse and return the JSON response\n\n// 7. Test it: postUser('Ali', 'ali@test.com').then(console.log)",
+    "solutionCode": "// Task: POST Request with Fetch API\n\nasync function postUser(name, email) {\n  try {\n    // 2-4. Send POST with JSON body and headers\n    const res = await fetch('https://jsonplaceholder.typicode.com/users', {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ name, email })\n    });\n\n    // 5. Check response.ok\n    if (!res.ok) {\n      throw new Error(`POST failed: HTTP ${res.status}`);\n    }\n\n    // 6. Parse and return JSON\n    return await res.json();\n  } catch (err) {\n    console.error('Request error:', err.message);\n    throw err;\n  }\n}\n\n// 7. Test it\npostUser('Ali', 'ali@test.com').then(data => {\n  console.log('Created user:', data);\n});",
+    "exampleCode": "// 🧠 Advanced Fetch Patterns\n\n// GET with error handling\nasync function safeGet(url) {\n  const res = await fetch(url);\n  if (!res.ok) {\n    throw new Error(`HTTP ${res.status}: ${res.statusText}`);\n  }\n  return res.json();\n}\n\n// PUT request (full update)\nawait fetch('/api/users/1', {\n  method: 'PUT',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Updated', email: 'new@test.com' })\n});\n\n// DELETE request\nawait fetch('/api/users/1', { method: 'DELETE' });\n\n// Fetch with timeout using AbortController\nasync function fetchWithTimeout(url, ms = 5000) {\n  const controller = new AbortController();\n  const id = setTimeout(() => controller.abort(), ms);\n  \n  try {\n    const res = await fetch(url, { signal: controller.signal });\n    clearTimeout(id);\n    return await res.json();\n  } catch (err) {\n    clearTimeout(id);\n    if (err.name === 'AbortError') throw new Error('Request timed out');\n    throw err;\n  }\n}\n\n// Bearer token auth\nconst res = await fetch('/api/protected', {\n  headers: {\n    'Authorization': `Bearer ${getToken()}`\n  }\n});",
+    "tests": [
+      { "id": "t1", "description": "Should define async postUser function", "check": "code => /async\\s+function\\s+postUser|const\\s+postUser\\s*=\\s*async/.test(code)" },
+      { "id": "t2", "description": "Should use method: 'POST'", "check": "code => /method\\s*:\\s*['\"]POST['\"]/.test(code)" },
+      { "id": "t3", "description": "Should set Content-Type header", "check": "code => /Content-Type\\s*:\\s*application\\/json/.test(code)" },
+      { "id": "t4", "description": "Should JSON.stringify the body", "check": "code => /JSON\\.stringify\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "Should check response.ok", "check": "code => /!\\s*res\\.ok|res\\.ok\\s*===\\s*false/.test(code)" },
+      { "id": "t6", "description": "Should use res.json()", "check": "code => /res\\.json\\s*\\(\\s*\\)|response\\.json\\s*\\(\\s*\\)/.test(code)" }
+    ]
+  },
+  {
+    "id": "33",
+    "slug": "apis-http-architecture",
+    "title": "APIs & HTTP Architecture",
+    "icon": "Server",
+    "showInApp": false,
+    "overview": "Understand standard global API contracts and web response definitions.",
+    "explanation": "## What is an API?\n\nAn API (Application Programming Interface) is a contract between a client and a server that defines how they communicate. In web development, this typically means a server exposing endpoints that return data (usually JSON) over HTTP.\n\n## REST APIs\n\nREST (Representational State Transfer) is an architectural style for APIs based on these principles:\n\n- **Stateless**: Each request contains all info needed. Server doesn't store session state.\n- **Resource-based**: URLs represent resources (`/users`, `/users/123`, `/users/123/posts`).\n- **Uniform Interface**: Use standard HTTP methods for CRUD operations.\n- **Cacheable**: Responses should indicate if they can be cached.\n\n**Resource naming conventions:**\n- ✅ `/users` (plural nouns)\n- ✅ `/users/42/posts` (nested resources)\n- ❌ `/getUsers` (verbs in URLs)\n- ❌ `/user` (singular)\n\n## HTTP Methods\n\n| Method | Purpose | Idempotent | Has Body |\n|---|---|---|---|\n| GET | Read a resource | ✅ Yes | ❌ No |\n| POST | Create a new resource | ❌ No | ✅ Yes |\n| PUT | Replace entire resource | ✅ Yes | ✅ Yes |\n| PATCH | Partial update | ❌ No | ✅ Yes |\n| DELETE | Remove a resource | ✅ Yes | ❌ No |\n\n**Idempotent:** Calling it once has the same effect as calling it multiple times. `PUT /users/42` with the same data always results in the same state. `POST /users` creates a new resource each time.\n\n## HTTP Status Codes\n\n**2xx Success:**\n- `200 OK` — Successful GET/PUT/PATCH\n- `201 Created` — Successful POST (new resource created)\n- `204 No Content` — Successful DELETE (no body returned)\n\n**3xx Redirection:**\n- `301 Moved Permanently` — Resource URL changed permanently\n- `302 Found` — Temporary redirect\n- `304 Not Modified` — Cached version is still valid\n\n**4xx Client Errors:**\n- `400 Bad Request` — Malformed request syntax\n- `401 Unauthorized` — Missing or invalid authentication\n- `403 Forbidden` — Authenticated but not authorized\n- `404 Not Found` — Resource doesn't exist\n- `409 Conflict` — Duplicate entry or version conflict\n- `422 Unprocessable Entity` — Valid syntax but semantic errors\n- `429 Too Many Requests` — Rate limited\n\n**5xx Server Errors:**\n- `500 Internal Server Error` — Unhandled server exception\n- `502 Bad Gateway` — Upstream server issue\n- `503 Service Unavailable` — Server overloaded or maintenance\n\n## Request/Response Structure\n\n**Request:** Method + URL + Headers + Body (optional)\n**Response:** Status Code + Status Text + Headers + Body (optional)",
+    "keyRules": [
+      "REST uses plural nouns for resources — never verbs in URLs",
+      "GET and DELETE should NOT have a request body",
+      "POST creates, PUT replaces, PATCH updates partially — know the difference",
+      "200 for success, 201 for creation, 204 for successful delete with no body",
+      "401 = not authenticated, 403 = authenticated but not authorized"
+    ],
+    "task": "Given a base URL `https://jsonplaceholder.typicode.com`, write four async functions: `getUsers()`, `getUser(id)`, `createUser(data)`, and `deleteUser(id)`. Each should use the correct HTTP method, log the status code, and handle errors. For `createUser`, pass `{ name: 'Ali', email: 'ali@test.com' }` as JSON.",
+    "hint": "GET: `fetch(url)`. POST: `fetch(url, { method: 'POST', ... })`. DELETE: `fetch(url, { method: 'DELETE' })`. Log `res.status` before parsing.",
+    "learnings": [
+      { "title": "REST APIs", "desc": "Consuming structural stateless endpoints designed around resource targets." },
+      { "title": "HTTP Methods", "desc": "Mapping explicit REST goals via standard GET, POST, PUT, and DELETE actions." },
+      { "title": "Status Codes", "desc": "Decoding status codes across success (2xx), redirects (3xx), client bugs (4xx), and server crashes (5xx)." }
+    ],
+    "starterCode": "// Task: Implement Full CRUD with Correct HTTP Methods\n\nconst BASE = 'https://jsonplaceholder.typicode.com/users';\n\n// 1. getUsers() — GET all users, log status, return data\n\n// 2. getUser(id) — GET single user, log status, return data\n\n// 3. createUser(data) — POST new user, log status, return data\n\n// 4. deleteUser(id) — DELETE user, log status\n\n// 5. Test all four functions",
+    "solutionCode": "// Task: Implement Full CRUD with Correct HTTP Methods\n\nconst BASE = 'https://jsonplaceholder.typicode.com/users';\n\n// 1. GET all users\nasync function getUsers() {\n  const res = await fetch(BASE);\n  console.log('GET /users:', res.status);\n  return res.json();\n}\n\n// 2. GET single user\nasync function getUser(id) {\n  const res = await fetch(`${BASE}/${id}`);\n  console.log(`GET /users/${id}:`, res.status);\n  return res.json();\n}\n\n// 3. POST new user\nasync function createUser(data) {\n  const res = await fetch(BASE, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(data)\n  });\n  console.log('POST /users:', res.status);\n  return res.json();\n}\n\n// 4. DELETE user\nasync function deleteUser(id) {\n  const res = await fetch(`${BASE}/${id}`, { method: 'DELETE' });\n  console.log(`DELETE /users/${id}:`, res.status);\n}\n\n// 5. Test all four\n(async () => {\n  await getUsers();\n  await getUser(1);\n  await createUser({ name: 'Ali', email: 'ali@test.com' });\n  await deleteUser(1);\n})();",
+    "exampleCode": "// 🧠 HTTP Architecture Deep Dive\n\n// PUT vs PATCH\n// PUT — replaces the ENTIRE resource\nawait fetch('/users/1', {\n  method: 'PUT',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Ali', email: 'ali@test.com' })\n  // Missing fields will be REMOVED/overwritten\n});\n\n// PATCH — updates ONLY provided fields\nawait fetch('/users/1', {\n  method: 'PATCH',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'Updated Name' })\n  // email remains unchanged\n});\n\n// Query parameters\nfunction buildURL(base, params) {\n  const query = new URLSearchParams(params).toString();\n  return query ? `${base}?${query}` : base;\n}\n\nconst url = buildURL('/api/users', {\n  page: 1,\n  limit: 10,\n  sort: 'name'\n});\n// '/api/users?page=1&limit=10&sort=name'\n\n// Handling different status codes\nasync function robustFetch(url, options = {}) {\n  const res = await fetch(url, options);\n  \n  switch (res.status) {\n    case 200: return res.json();\n    case 201: console.log('Created!'); return res.json();\n    case 204: return null;\n    case 401: throw new Error('Please log in');\n    case 403: throw new Error('No permission');\n    case 404: throw new Error('Not found');\n    case 429: throw new Error('Rate limited — slow down');\n    default: throw new Error(`HTTP ${res.status}`);\n  }\n}",
+    "tests": [
+      { "id": "t1", "description": "Should define getUsers with GET", "check": "code => /function\\s+getUsers|getUsers\\s*=/.test(code) && /fetch\\s*\\(\\s*BASE/.test(code)" },
+      { "id": "t2", "description": "Should define createUser with POST", "check": "code => /function\\s+createUser|createUser\\s*=/.test(code) && /method\\s*:\\s*['\"]POST['\"]/.test(code)" },
+      { "id": "t3", "description": "Should define deleteUser with DELETE", "check": "code => /function\\s+deleteUser|deleteUser\\s*=/.test(code) && /method\\s*:\\s*['\"]DELETE['\"]/.test(code)" },
+      { "id": "t4", "description": "Should log res.status in each function", "check": "code => (code.match(/res\\.status/g) || []).length >= 3" },
+      { "id": "t5", "description": "Should use JSON.stringify in POST", "check": "code => /JSON\\.stringify/.test(code)" }
+    ]
+  },
+  {
+    "id": "34",
+    "slug": "oop-in-javascript",
+    "title": "OOP in JavaScript",
+    "icon": "Blocks",
+    "overview": "Architect scalable code systems using classes and design methodologies.",
+    "explanation": "## Classes & Constructors\n\nES6 classes are **syntactic sugar** over JavaScript's existing prototype-based inheritance. They provide a cleaner, more familiar syntax for creating objects.\n\n```js\nclass Animal {\n  constructor(name) {\n    this.name = name; // instance property\n  }\n\n  speak() {\n    console.log(`${this.name} makes a sound`);\n  }\n}\n```\n\n- **`constructor`**: Special method called automatically with `new`. Initializes instance properties.\n- **`new` keyword**: Creates a new object, sets `this` to it, calls constructor, returns the object.\n- **Methods**: Defined directly in the class body — they go on the prototype, not on each instance.\n\n## The 'this' Keyword\n\n`this` depends on HOW a function is called:\n\n- **Method call**: `obj.method()` → `this` = `obj`\n- **Constructor call**: `new MyClass()` → `this` = new instance\n- **Standalone call**: `func()` → `this` = `undefined` (strict mode) or `window` (sloppy)\n- **Arrow function**: Inherits `this` from enclosing scope (lexical `this`)\n- **Event listener**: `this` = the element the listener is attached to\n- **`call/apply/bind`**: Explicitly set `this`\n\n**Common pitfall:** Passing a method as a callback loses its `this` binding.\n```js\nclass Timer {\n  constructor() { this.seconds = 0; }\n  tick() { this.seconds++; }\n  startBad()  { setInterval(this.tick, 1000); }   // ❌ this = undefined\n  startGood() { setInterval(() => this.tick(), 1000); } // ✅ arrow preserves this\n}\n```\n\n## Encapsulation\n\nES2022 introduced **private class fields** using `#`:\n\n```js\nclass BankAccount {\n  #balance = 0; // private field\n\n  deposit(amount) { this.#balance += amount; }\n  getBalance() { return this.#balance; }\n}\n```\nPrivate fields cannot be accessed outside the class — not even by subclasses.\n\n## Inheritance\n\n```js\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name); // MUST call super() before using this\n    this.breed = breed;\n  }\n\n  speak() {\n    super.speak(); // call parent method\n    console.log(`${this.name} barks!`);\n  }\n}\n```\n\n**Rules:** `super()` must be called before accessing `this` in a subclass constructor.\n\n## Polymorphism\n\nSubclasses override parent methods to provide specific behavior:\n\n```js\nclass Cat extends Animal {\n  speak() { console.log(`${this.name} meows`); }\n}\n\nconst animals = [new Dog('Rex'), new Cat('Whiskers')];\nanimals.forEach(a => a.speak()); // Each speaks differently!\n```",
+    "keyRules": [
+      "Class methods live on the prototype — shared across all instances",
+      "super() must be called before using 'this' in a subclass constructor",
+      "Arrow functions preserve lexical 'this' — use them for callbacks in classes",
+      "Private fields (#) are truly private — not accessible outside the class",
+      "Polymorphism means same method name, different behavior per subclass"
+    ],
+    "task": "Create a `Vehicle` class with `#speed` (private), constructor setting `make` and `#speed = 0`, and methods `accelerate(amount)` that adds to `#speed`, `getSpeed()` that returns `#speed`, and `info()` that returns a string. Then create `ElectricCar` extending `Vehicle` with a `#battery` property, override `info()` to include battery level, and add `charge(amount)` method.",
+    "hint": "Use `#speed = 0` in Vehicle constructor. In ElectricCar, call `super(make)` first, then set `#battery`. Override `info()` with `super.info()` + battery info.",
+    "learnings": [
+      { "title": "Classes & Constructors", "desc": "Creating standard reusable object factories containing initialized properties." },
+      { "title": "The 'this' Keyword", "desc": "Evaluating binding targets dynamically based on execution points." },
+      { "title": "Encapsulation & Inheritance", "desc": "Restricting internal states via private modifiers and extending class layers via super()." },
+      { "title": "Polymorphism", "desc": "Overriding inherited methods to process distinct custom computations." }
+    ],
+    "starterCode": "// Task: OOP with Inheritance, Encapsulation & Polymorphism\n\n// 1. Create Vehicle class with private #speed\n//    - constructor(make): set make and #speed = 0\n//    - accelerate(amount): add to #speed\n//    - getSpeed(): return #speed\n//    - info(): return \"Make: {make}, Speed: {#speed}km/h\"\n\n// 2. Create ElectricCar extending Vehicle\n//    - constructor(make, battery): super(make), set #battery\n//    - charge(amount): add to #battery (max 100)\n//    - override info(): include battery %\n\n// 3. Test: create a Tesla, accelerate, charge, and log info",
+    "solutionCode": "// Task: OOP with Inheritance, Encapsulation & Polymorphism\n\n// 1. Vehicle class\nclass Vehicle {\n  #speed = 0;\n\n  constructor(make) {\n    this.make = make;\n  }\n\n  accelerate(amount) {\n    this.#speed += amount;\n  }\n\n  getSpeed() {\n    return this.#speed;\n  }\n\n  info() {\n    return `${this.make}, Speed: ${this.#speed}km/h`;\n  }\n}\n\n// 2. ElectricCar class\nclass ElectricCar extends Vehicle {\n  #battery = 0;\n\n  constructor(make, battery) {\n    super(make);\n    this.#battery = battery;\n  }\n\n  charge(amount) {\n    this.#battery = Math.min(100, this.#battery + amount);\n  }\n\n  info() {\n    return `${super.info()}, Battery: ${this.#battery}%`;\n  }\n}\n\n// 3. Test\nconst tesla = new ElectricCar('Tesla Model 3', 50);\ntesla.accelerate(120);\ntesla.charge(30);\nconsole.log(tesla.info());\n// \"Tesla Model 3, Speed: 120km/h, Battery: 80%\"\n\nconsole.log(tesla.getSpeed()); // 120\n// tesla.#speed; // ❌ SyntaxError — private!\n// tesla.#battery; // ❌ SyntaxError — private!",
+    "exampleCode": "// 🧠 Advanced OOP Patterns\n\n// Static methods and properties\nclass MathUtils {\n  static PI = 3.14159;\n\n  static circleArea(radius) {\n    return this.PI * radius * radius;\n  }\n}\nconsole.log(MathUtils.circleArea(5));\n\n// Getter / Setter\nclass Temperature {\n  #celsius = 0;\n\n  get fahrenheit() {\n    return this.#celsius * 9/5 + 32;\n  }\n\n  set fahrenheit(f) {\n    this.#celsius = (f - 32) * 5/9;\n  }\n}\n\nconst temp = new Temperature();\ntemp.fahrenheit = 212;\nconsole.log(temp.fahrenheit); // 212\n\n// 'this' pitfall and fix\nclass Button {\n  constructor(label) {\n    this.label = label;\n  }\n\n  // ❌ Loses 'this' when passed as callback\n  // clickHandler() { console.log(this.label); }\n\n  // ✅ Arrow function preserves 'this'\n  clickHandler = () => {\n    console.log(this.label);\n  };\n}\n\nconst btn = new Button('Submit');\nsetTimeout(btn.clickHandler, 100); // 'Submit'\n\n// instanceof check\nconsole.log(tesla instanceof ElectricCar); // true\nconsole.log(tesla instanceof Vehicle);    // true\nconsole.log(tesla instanceof Object);      // true",
+    "tests": [
+      { "id": "t1", "description": "Should define Vehicle class with private #speed", "check": "code => /class\\s+Vehicle/.test(code) && /#speed/.test(code)" },
+      { "id": "t2", "description": "Should define ElectricCar extending Vehicle", "check": "code => /class\\s+ElectricCar\\s+extends\\s+Vehicle/.test(code)" },
+      { "id": "t3", "description": "Should call super() in ElectricCar constructor", "check": "code => /super\\s*\\(/.test(code)" },
+      { "id": "t4", "description": "Should have private #battery in ElectricCar", "check": "code => /#battery/.test(code)" },
+      { "id": "t5", "description": "Should override info() and call super.info()", "check": "code => /super\\.info\\s*\\(\\s*\\)/.test(code)" },
+      { "id": "t6", "description": "Should create an ElectricCar instance and call methods", "check": "code => /new\\s+ElectricCar/.test(code) && /\\.info\\s*\\(\\s*\\)/.test(code)" }
+    ]
+  },
+  {
+    "id": "35",
+    "slug": "prototype-system",
+    "title": "Prototype System",
+    "icon": "Link2",
+    "overview": "Deconstruct Javascript's native system of object link chains.",
+    "explanation": "## The Prototype Chain\n\nEvery JavaScript object has an internal `[[Prototype]]` link to another object. When you access a property, JS first looks on the object itself, then its prototype, then the prototype's prototype, and so on until it reaches `null`.\n\n```js\nconst arr = [1, 2, 3];\narr.push(4); // 'push' is NOT on arr — it's on Array.prototype\narr.toString(); // 'toString' is on Object.prototype\narr.fakeMethod; // undefined — reached null, not found\n```\n\n**Chain:** `arr → Array.prototype → Object.prototype → null`\n\n## __proto__ vs prototype\n\nThese are the two most confusing concepts in JavaScript:\n\n- **`Function.prototype`**: A property on constructor functions. It's the object that will be used as the prototype for instances created by `new`.\n- **`__proto__`**: A getter/setter on ALL objects. It exposes the `[[Prototype]]` link. `obj.__proto__ === ConstructorFunction.prototype`.\n\n```js\nfunction Person(name) { this.name = name; }\nPerson.prototype.greet = function() { return `Hi, I'm ${this.name}`; };\n\nconst ali = new Person('Ali');\nconsole.log(ali.__proto__ === Person.prototype); // true\nconsole.log(ali.greet()); // 'Hi, I'm Ali'\n```\n\n**Key distinction:**\n- `Person.prototype` exists on the **constructor function**.\n- `ali.__proto__` exists on the **instance**. They point to the same object.\n- Regular objects don't have `.prototype` — only functions do.\n\n## Prototypal Inheritance\n\nObjects can share methods through the prototype chain without duplicating them:\n\n```js\nconst animal = {\n  speak() { console.log(`${this.name} speaks`); }\n};\n\nconst dog = Object.create(animal);\ndog.name = 'Rex';\ndog.speak(); // 'Rex speaks' — found via prototype chain\n```\n\n**`Object.create(proto)`** creates a new object with `proto` as its `[[Prototype]]`.\n\n## hasOwnProperty\n\nSince prototype properties are accessible as if they're own properties, use `hasOwnProperty` to check:\n\n```js\nali.hasOwnProperty('name');  // true — own property\nali.hasOwnProperty('greet'); // false — from prototype\n```\n\nOr use `Object.hasOwn(ali, 'name')` (ES2022, safer for objects that override it).\n\n## Performance Tip\n\nPutting methods on the prototype (instead of inside the constructor) means one copy is shared across all instances — not one copy per instance.",
+    "keyRules": [
+      "Every object has a [[Prototype]] link forming a chain ending at null",
+      "prototype is a property on constructor functions; __proto__ is on instances",
+      "obj.__proto__ === ConstructorFunction.prototype is always true for instances",
+      "Methods on prototype are shared — one copy for all instances, not duplicated",
+      "Use hasOwnProperty to distinguish own vs inherited properties"
+    ],
+    "task": "Create a constructor function `Hero(name)` that sets `this.name = name`. Add a `levelUp()` method to `Hero.prototype` that increments `this.level` (initialized to 1 in constructor). Create two heroes, call `levelUp()` on both, then prove the `levelUp` method is shared (not duplicated) by checking `hero1.levelUp === hero2.levelUp`. Also prove `levelUp` is NOT an own property using `hasOwnProperty`.",
+    "hint": "Set `this.level = 1` in constructor. Add `Hero.prototype.levelUp = function() { this.level++; };`. Check method sharing with strict equality. Use `hero1.hasOwnProperty('levelUp')`.",
+    "learnings": [
+      { "title": "Prototype Chain", "desc": "Tracking properties up through chained structural fallbacks." },
+      { "title": "__proto__ vs prototype", "desc": "Differentiating functional blueprint definitions from individual active pointers." },
+      { "title": "Prototypal Inheritance", "desc": "Sharing shared parent methods across children arrays without duplicate storage allocations." }
+    ],
+    "starterCode": "// Task: Prototypes & Shared Methods\n\n// 1. Create Hero constructor function\n//    Set this.name and this.level = 1\n\n// 2. Add levelUp() to Hero.prototype\n//    It should increment this.level\n\n// 3. Create two Hero instances\n\n// 4. Call levelUp() on both heroes\n\n// 5. Prove levelUp is shared (same reference)\n\n// 6. Prove levelUp is NOT an own property",
+    "solutionCode": "// Task: Prototypes & Shared Methods\n\n// 1. Hero constructor\nfunction Hero(name) {\n  this.name = name;\n  this.level = 1;\n}\n\n// 2. Add levelUp to prototype\nHero.prototype.levelUp = function() {\n  this.level++;\n};\n\n// 3. Create two instances\nconst hero1 = new Hero('Warrior');\nconst hero2 = new Hero('Mage');\n\n// 4. Call levelUp on both\nhero1.levelUp();\nhero1.levelUp();\nhero2.levelUp();\n\nconsole.log(hero1.level); // 3\nconsole.log(hero2.level); // 2\n\n// 5. Prove levelUp is shared (same reference)\nconsole.log(hero1.levelUp === hero2.levelUp); // true\n\n// 6. Prove levelUp is NOT an own property\nconsole.log(hero1.hasOwnProperty('levelUp')); // false\nconsole.log(hero1.hasOwnProperty('name'));    // true\nconsole.log(hero1.hasOwnProperty('level'));   // true\n\n// Bonus: Verify the prototype chain\nconsole.log(hero1.__proto__ === Hero.prototype);        // true\nconsole.log(Hero.prototype.__proto__ === Object.prototype); // true\nconsole.log(Object.prototype.__proto__);                    // null",
+    "exampleCode": "// 🧠 Prototype Deep Dive\n\n// Object.create — clean prototypal inheritance\nconst vehicle = {\n  type: 'vehicle',\n  describe() { return `${this.name} is a ${this.type}`; }\n};\n\nconst car = Object.create(vehicle);\ncar.name = 'Toyota';\ncar.type = 'car';\nconsole.log(car.describe()); // 'Toyota is a car'\nconsole.log(car.__proto__ === vehicle); // true\n\n// Prototype chain lookup\nfunction A() {}\nfunction B() {}\nB.prototype = Object.create(A.prototype);\nB.prototype.constructor = B; // fix constructor reference\n\nconst b = new B();\nconsole.log(b instanceof B); // true\nconsole.log(b instanceof A); // true\n\n// Modifying built-in prototypes (⚠️ discouraged in production)\nArray.prototype.last = function() {\n  return this[this.length - 1];\n};\n[10, 20, 30].last(); // 30\n\n// Object.hasOwn (ES2022 — safer than hasOwnProperty)\nconst obj = Object.create({ inherited: true });\nobj.own = true;\nconsole.log(Object.hasOwn(obj, 'own'));       // true\nconsole.log(Object.hasOwn(obj, 'inherited')); // false\n\n// Getting all own properties\nconsole.log(Object.keys(obj));        // ['own']\nconsole.log(Object.getOwnPropertyNames(obj)); // ['own']",
+    "tests": [
+      { "id": "t1", "description": "Should create Hero constructor function", "check": "code => /function\\s+Hero\\s*\\(/.test(code)" },
+      { "id": "t2", "description": "Should set this.level = 1 in constructor", "check": "code => /this\\.level\\s*=\\s*1/.test(code)" },
+      { "id": "t3", "description": "Should add method to Hero.prototype", "check": "code => /Hero\\.prototype\\.levelUp\\s*=/.test(code)" },
+      { "id": "t4", "description": "Should create at least 2 instances", "check": "code => (code.match(/new\\s+Hero/g) || []).length >= 2" },
+      { "id": "t5", "description": "Should prove method is shared with === check", "check": "code => /levelUp\\s*===\\s*.*levelUp/.test(code)" },
+      { "id": "t6", "description": "Should use hasOwnProperty", "check": "code => /hasOwnProperty\\s*\\(\\s*['\"]levelUp['\"]/.test(code)" }
+    ]
+  },
+  {
+    "id": "36",
+    "slug": "modules-integration",
+    "title": "Modules Integration",
+    "icon": "Package",
+    "showInApp": false,
+    "overview": "Partition workspace scripts using professional import and export definitions.",
+    "explanation": "## ES Modules (ESM)\n\nES Modules are the official standard for JavaScript modules, supported in browsers (via `<script type=\"module\">`) and Node.js.\n\n**Named Exports:**\n```js\n// math.js\nexport const PI = 3.14;\nexport function add(a, b) { return a + b; }\nexport default class Calculator { ... }\n```\n\n**Named Imports:**\n```js\n// app.js\nimport { PI, add } from './math.js';\nimport Calculator from './math.js'; // default import\nimport Calculator, { PI, add } from './math.js'; // combined\n```\n\n**Renaming imports/exports:**\n```js\nimport { add as sum } from './math.js';\nexport { add as sum, PI };\n```\n\n**Namespace import:**\n```js\nimport * as math from './math.js';\nmath.add(2, 3);\nmath.PI;\n```\n\n**Key ESM characteristics:**\n- **Static:** Imports are resolved at parse time (not runtime). You can't conditionally import.\n- **Strict mode:** All ESM code runs in strict mode automatically.\n- **Live bindings:** If the exporting module changes a value, the importing module sees the updated value.\n- **Single copy:** A module is only executed once, no matter how many times it's imported.\n- **`this` is `undefined`** at the top level (not `window`).\n\n## CommonJS (CJS)\n\nCommonJS is Node.js's original module system, still widely used in Node.js ecosystems.\n\n```js\n// math.js\nconst PI = 3.14;\nfunction add(a, b) { return a + b; }\nmodule.exports = { PI, add };\n// OR: exports.PI = PI;\n// OR: module.exports = add; // single export\n```\n\n```js\n// app.js\nconst { PI, add } = require('./math');\nconst math = require('./math');\n```\n\n**Key CJS characteristics:**\n- **Dynamic:** `require()` is a function call — can be used conditionally.\n- **Copied values:** Exports are copied, not live bindings.\n- **`this` is `module.exports`** (or `{}`) at the top level.\n- **Synchronous:** `require()` blocks until the module loads.\n\n## ESM vs CJS Comparison\n\n| Feature | ESM | CJS |\n|---|---|---|\n| Syntax | `import/export` | `require/module.exports` |\n| Resolution | Static (parse time) | Dynamic (runtime) |\n| Strict mode | Always | Optional |\n| Live bindings | Yes | No (copies) |\n| Top-level await | Yes | No |\n| Tree shaking | Possible | Not possible |\n| Conditional import | No (use dynamic import()) | Yes (`if (x) require()`) |\n\n## Dynamic Import\n\nESM supports runtime conditional imports via `import()`:\n```js\nif (user.isAdmin) {\n  const admin = await import('./admin.js');\n  admin.renderDashboard();\n}\n```\nReturns a Promise — works in both ESM and CJS contexts.",
+    "keyRules": [
+      "ESM imports are static and resolved at parse time — no conditional imports",
+      "CommonJS require() is dynamic and synchronous — can be used conditionally",
+      "ESM has live bindings; CJS copies values at export time",
+      "Use default export for the main thing, named exports for everything else",
+      "Use dynamic import() for code splitting and lazy loading"
+    ],
+    "task": "You're given two files conceptually. Write `utils.js` exports: a named export `clamp(value, min, max)` that constrains a number, a named export `MAX_SIZE = 100`, and a default export function `identity(x)` that returns x. Then write `app.js` that imports all three — the default without braces, the named ones with braces — and logs `clamp(150, 0, MAX_SIZE)` and `identity('hello')`.",
+    "hint": "In utils: `export const MAX_SIZE = 100;`, `export function clamp(...) {...}`, `export default function identity(x) {...}`. In app: `import identity, { clamp, MAX_SIZE } from './utils.js'`.",
+    "learnings": [
+      { "title": "ES Modules (ESM)", "desc": "Utilizing modern static import and export commands across applications." },
+      { "title": "CommonJS (CJS)", "desc": "Managing classic runtime module actions through require() and module.exports." }
+    ],
+    "starterCode": "// === utils.js ===\n// 1. Named export: MAX_SIZE = 100\n\n// 2. Named export: clamp(value, min, max) function\n\n// 3. Default export: identity(x) function\n\n\n// === app.js ===\n// 4. Import default and named exports\n\n// 5. Log clamp(150, 0, MAX_SIZE)\n\n// 6. Log identity('hello')",
+    "solutionCode": "// === utils.js ===\n\n// 1. Named export: MAX_SIZE\nexport const MAX_SIZE = 100;\n\n// 2. Named export: clamp function\nexport function clamp(value, min, max) {\n  return Math.min(Math.max(value, min), max);\n}\n\n// 3. Default export: identity function\nexport default function identity(x) {\n  return x;\n}\n\n\n// === app.js ===\n\n// 4. Import default (no braces) and named (with braces)\nimport identity, { clamp, MAX_SIZE } from './utils.js';\n\n// 5. Log clamped value\nconsole.log(clamp(150, 0, MAX_SIZE)); // 100\n\n// 6. Log identity result\nconsole.log(identity('hello')); // 'hello'",
+    "exampleCode": "// 🧠 Advanced Module Patterns\n\n// Re-exporting (barrel files)\n// index.js\nexport { User } from './User.js';\nexport { Post } from './Post.js';\nexport { Comment } from './Comment.js';\n\n// Now consumers can do:\n// import { User, Post, Comment } from './index.js';\n\n// Renaming on export\nexport { fetchUsers as getUsers } from './api.js';\n\n// Namespace re-export\nexport * as Utils from './utils.js';\n\n// Dynamic import for code splitting\nasync function loadChart() {\n  const { Chart } = await import('./chart.js');\n  new Chart(canvas, config);\n}\n\nbutton.addEventListener('click', loadChart);\n\n// CommonJS equivalents\n// --- utils.js (CJS) ---\nconst MAX_SIZE = 100;\nfunction clamp(value, min, max) {\n  return Math.min(Math.max(value, min), max);\n}\nfunction identity(x) { return x; }\nmodule.exports = { MAX_SIZE, clamp, identity };\n// OR: module.exports = { MAX_SIZE, clamp, default: identity };\n\n// --- app.js (CJS) ---\nconst { MAX_SIZE, clamp, default: identity } = require('./utils');\nconsole.log(clamp(150, 0, MAX_SIZE));\n\n// Detecting module system\nif (typeof module !== 'undefined' && module.exports) {\n  module.exports = { myFunc };\n} else {\n  export { myFunc };\n}",
+    "tests": [
+      { "id": "t1", "description": "Should use named export for MAX_SIZE", "check": "code => /export\\s+const\\s+MAX_SIZE/.test(code)" },
+      { "id": "t2", "description": "Should use named export for clamp", "check": "code => /export\\s+function\\s+clamp/.test(code)" },
+      { "id": "t3", "description": "Should use default export for identity", "check": "code => /export\\s+default\\s+function\\s+identity/.test(code)" },
+      { "id": "t4", "description": "Should import default without braces", "check": "code => /import\\s+identity\\s*,/.test(code)" },
+      { "id": "t5", "description": "Should import named exports with braces", "check": "code => /\\{\\s*clamp\\s*,\\s*MAX_SIZE\\s*\\}/.test(code)" },
+      { "id": "t6", "description": "Should use clamp with MAX_SIZE", "check": "code => /clamp\\s*\\(\\s*150\\s*,\\s*0\\s*,\\s*MAX_SIZE/.test(code)" }
+    ]
+  },
+  {
+    "id": "37",
+    "slug": "error-handling-diagnostics",
+    "title": "Error Handling & Diagnostics",
+    "icon": "AlertTriangle",
+    "overview": "Protect production workloads against unexpected application failures.",
+    "explanation": "## try / catch / finally\n\nThe `try/catch/finally` statement handles runtime errors gracefully:\n\n```js\ntry {\n  // Code that might throw\n  const data = JSON.parse(invalidJSON);\n} catch (error) {\n  // Handle the error\n  console.error(error.name);    // 'SyntaxError'\n  console.error(error.message); // 'Unexpected token...'\n  console.error(error.stack);   // Full call stack trace\n} finally {\n  // Always runs — even if try/catch returns\n  cleanup();\n}\n```\n\n**Key rules:**\n- `catch` only catches **synchronous** errors in the `try` block.\n- `finally` runs NO MATTER WHAT — even if `try` has a `return` statement.\n- If `finally` has a `return`, it OVERRIDES the `try`/`catch` return value.\n\n## try/catch Does NOT Catch Async Errors\n\n```js\ntry {\n  fetch('/api/data')          // This doesn't throw\n    .then(r => r.json())      // This might throw — but NOT caught here!\n    .catch(err => ...);       // This catches it\n} catch (err) {\n  // ❌ This never catches Promise rejections\n}\n```\n\n**Fix:** Use `async/await` with `try/catch`:\n```js\ntry {\n  const res = await fetch('/api/data');\n  const data = await res.json(); // ✅ Now catchable\n} catch (err) {\n  console.error(err); // ✅ Catches it\n}\n```\n\n## Custom Errors\n\nExtend the built-in `Error` class to create domain-specific errors:\n\n```js\nclass ValidationError extends Error {\n  constructor(field, message) {\n    super(message);\n    this.name = 'ValidationError';\n    this.field = field;\n  }\n}\n\nclass NotFoundError extends Error {\n  constructor(resource, id) {\n    super(`${resource} with id ${id} not found`);\n    this.name = 'NotFoundError';\n    this.statusCode = 404;\n  }\n}\n```\n\n**Why custom errors?**\n- You can `instanceof` check them: `if (err instanceof ValidationError)`\n- They carry extra context (field, statusCode)\n- They make error handling precise instead of generic.\n\n## Throwing Errors\n\n```js\nthrow new Error('Something went wrong');\nthrow new ValidationError('email', 'Invalid email format');\n```\n\n**Never throw strings:** `throw 'error'` loses the stack trace and can't be instanceof-checked.\n\n## Global Error Handlers\n\n```js\n// Uncaught synchronous errors\nwindow.onerror = (msg, url, line, col, error) => {\n  console.error('Global error:', error);\n};\n\n// Unhandled Promise rejections\nwindow.onunhandledrejection = (event) => {\n  console.error('Unhandled rejection:', event.reason);\n};\n```",
+    "keyRules": [
+      "try/catch only catches synchronous errors — use async/await for async errors",
+      "finally always runs, even if try has a return — its return overrides try's return",
+      "Always throw Error objects, never strings — strings lose stack traces",
+      "Extend Error class for domain-specific errors with extra context",
+      "Use window.onerror and onunhandledrejection as global safety nets"
+    ],
+    "task": "Create a `ValidationError` class extending `Error` that accepts `field` and `message`. Create a `validateAge(age)` function that throws `ValidationError` if age is not a number or is less than 0 or greater than 150. Write a `safeValidate(age)` function using try/catch/finally that calls `validateAge`, logs 'Validation complete' in `finally`, and returns `{ valid: true }` on success or `{ valid: false, error: err.message }` on failure.",
+    "hint": "In `ValidationError` constructor, call `super(message)` then set `this.name = 'ValidationError'` and `this.field = field`. In `safeValidate`, wrap the call in try/catch and always run finally.",
+    "learnings": [
+      { "title": "try / catch blocks", "desc": "Isolating experimental logic inside safe, monitored runtime zones." },
+      { "title": "Custom Errors", "desc": "Extending basic Error classes to dispatch application-specific debugging logs." }
+    ],
+    "starterCode": "// Task: Custom Errors with try/catch/finally\n\n// 1. Create ValidationError class extending Error\n//    Accept field and message, set name = 'ValidationError'\n\n// 2. Create validateAge(age) function\n//    Throw ValidationError if: not number, < 0, or > 150\n\n// 3. Create safeValidate(age) function\n//    try: call validateAge, return { valid: true }\n//    catch: return { valid: false, error: err.message }\n//    finally: log 'Validation complete'\n\n// 4. Test with valid and invalid ages",
+    "solutionCode": "// Task: Custom Errors with try/catch/finally\n\n// 1. ValidationError class\nclass ValidationError extends Error {\n  constructor(field, message) {\n    super(message);\n    this.name = 'ValidationError';\n    this.field = field;\n  }\n}\n\n// 2. validateAge function\nfunction validateAge(age) {\n  if (typeof age !== 'number' || isNaN(age)) {\n    throw new ValidationError('age', 'Age must be a number');\n  }\n  if (age < 0) {\n    throw new ValidationError('age', 'Age cannot be negative');\n  }\n  if (age > 150) {\n    throw new ValidationError('age', 'Age cannot exceed 150');\n  }\n}\n\n// 3. safeValidate function\nfunction safeValidate(age) {\n  try {\n    validateAge(age);\n    return { valid: true };\n  } catch (err) {\n    return { valid: false, error: err.message };\n  } finally {\n    console.log('Validation complete');\n  }\n}\n\n// 4. Test\nconsole.log(safeValidate(25));     // { valid: true }\nconsole.log(safeValidate(-5));     // { valid: false, error: 'Age cannot be negative' }\nconsole.log(safeValidate('abc'));  // { valid: false, error: 'Age must be a number' }\nconsole.log(safeValidate(200));    // { valid: false, error: 'Age cannot exceed 150' }\n\n// 'Validation complete' logged 4 times (finally always runs)",
+    "exampleCode": "// 🧠 Advanced Error Handling Patterns\n\n// Multiple error types with instanceof\nclass AuthError extends Error {\n  constructor(msg) { super(msg); this.name = 'AuthError'; this.status = 401; }\n}\n\nclass PermissionError extends Error {\n  constructor(msg) { super(msg); this.name = 'PermissionError'; this.status = 403; }\n}\n\nasync function adminAction() {\n  try {\n    // ... some logic that might throw\n  } catch (err) {\n    if (err instanceof AuthError) {\n      redirect('/login');\n    } else if (err instanceof PermissionError) {\n      showWarning('No access');\n    } else {\n      throw err; // re-throw unknown errors\n    }\n  }\n}\n\n// Error grouping with a base class\nclass AppError extends Error {\n  constructor(message, statusCode) {\n    super(message);\n    this.name = this.constructor.name;\n    this.statusCode = statusCode;\n  }\n}\n\nclass NotFoundError extends AppError {\n  constructor(resource) {\n    super(`${resource} not found`, 404);\n  }\n}\n\n// Retry with error handling\nasync function retry(fn, attempts = 3) {\n  for (let i = 0; i < attempts; i++) {\n    try {\n      return await fn();\n    } catch (err) {\n      if (i === attempts - 1) throw err;\n      console.warn(`Attempt ${i + 1} failed: ${err.message}`);\n    }\n  }\n}\n\n// Global safety net\nwindow.addEventListener('error', (e) => {\n  // e.error is the Error object\n  reportToService(e.error);\n});\n\nwindow.addEventListener('unhandledrejection', (e) => {\n  reportToService(e.reason);\n});",
+    "tests": [
+      { "id": "t1", "description": "Should define ValidationError extending Error", "check": "code => /class\\s+ValidationError\\s+extends\\s+Error/.test(code)" },
+      { "id": "t2", "description": "Should call super(message) in constructor", "check": "code => /super\\s*\\(\\s*message\\s*\\)/.test(code)" },
+      { "id": "t3", "description": "Should set this.name = 'ValidationError'", "check": "code => /this\\.name\\s*=\\s*['\"]ValidationError['\"]/.test(code)" },
+      { "id": "t4", "description": "Should throw ValidationError in validateAge", "check": "code => /throw\\s+new\\s+ValidationError/.test(code)" },
+      { "id": "t5", "description": "Should use try/catch/finally in safeValidate", "check": "code => /try\\s*\\{/.test(code) && /catch\\s*\\(/.test(code) && /finally\\s*\\{/.test(code)" },
+      { "id": "t6", "description": "Should test with both valid and invalid inputs", "check": "code => /safeValidate\\s*\\(/.test(code) && (code.match(/safeValidate\\s*\\(/g) || []).length >= 2" }
+    ]
+  },
+  {
+    "id": "38",
+    "slug": "regular-expressions",
+    "title": "Regular Expressions",
+    "icon": "Search",
+    "overview": "Parse and validate text patterns using powerful token matching expressions.",
+    "explanation": "## What are Regular Expressions?\n\nA RegEx (Regular Expression) is a pattern-matching language for searching, replacing, and validating strings. In JavaScript, you create them with literal syntax `/pattern/flags` or the constructor `new RegExp('pattern', 'flags')`.\n\n## Core Pattern Syntax\n\n**Character Classes:**\n- `[abc]` — any single character a, b, or c\n- `[a-z]` — any lowercase letter\n- `[^abc]` — NOT a, b, or c\n- `\\d` — digit [0-9]\n- `\\w` — word character [a-zA-Z0-9_]\n- `\\s` — whitespace (space, tab, newline)\n- `.` — any character (except newline)\n\n**Quantifiers:**\n- `*` — 0 or more\n- `+` — 1 or more\n- `?` — 0 or 1 (optional)\n- `{n}` — exactly n\n- `{n,m}` — between n and m\n- `{n,}` — n or more\n\n**Anchors:**\n- `^` — start of string\n- `$` — end of string\n- `\\b` — word boundary\n\n**Groups & Alternation:**\n- `(abc)` — capture group\n- `(?:abc)` — non-capturing group\n- `a|b` — alternation (a OR b)\n- `\\1`, `\\2` — backreferences to capture groups\n\n**Escaping:** `\\.` `\\*` `\\+` `\\?` `\\$` `\\^` `\\[` `\\]` `\\(` `\\)` `\\|` `\\\\`\n\n## Flags\n\n- **`g`** — global: find all matches (not just first)\n- **`i`** — case-insensitive\n- **`m`** — multiline: `^` and `$` match per line, not whole string\n- **`s`** — dotall: `.` matches newline too\n- **`u`** — unicode: full unicode support\n\n## RegExp Methods\n\n```js\nconst regex = /\\d+/g;\n\nregex.test('abc123');     // true — does it match?\n'abc123'.match(regex);   // ['123'] — get all matches\n'abc123'.search(regex);   // 3 — index of first match\n'abc123'.replace(regex, 'X'); // 'abcX' — replace\n'abc123'.split(regex);    // ['abc', ''] — split by pattern\n```\n\n**`match` with `g` flag** returns an array of all matches. Without `g`, it returns an array with extra info (index, input, groups).\n\n**`matchAll`** (ES2020): Returns an iterator of detailed match objects, requires `g` flag:\n```js\n[...'abc123def456'.matchAll(/(\\d+)/g)]\n// [{match: '123', index: 3, groups: {1: '123'}}, ...]\n```\n\n## Named Capture Groups\n\n```js\nconst dateRegex = /(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/;\nconst match = '2024-01-15'.match(dateRegex);\nconsole.log(match.groups.year);  // '2024'\nconsole.log(match.groups.month); // '01'\n```\n\n## Common Patterns\n\n```js\nconst email = /^[\\w.-]+@[\\w.-]+\\.\\w{2,}$/;\nconst phone = /^\\+?[\\d\\s-]{10,15}$/;\nconst url = /^https?:\\/\\/[\\w.-]+(?:\\.[\\w]{2,})(?:\\/\\S*)?$/;\nconst password = /^(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%]).{8,}$/;\n```",
+    "keyRules": [
+      "Use ^ and $ anchors for full-string validation, not partial matches",
+      "g flag makes match() return all matches; without it, you get extra details",
+      "Use non-capturing groups (?:...) when you don't need backreferences",
+      "Always escape special characters or use them inside character classes safely",
+      "Named capture groups (?<name>...) are more readable than numbered \\1, \\2"
+    ],
+    "task": "Create a regex pattern that validates a simple email format: one or more word characters/dots/hyphens, followed by `@`, followed by one or more word characters/dots/hyphens, followed by `.`, followed by 2 or more word characters. Use it to validate `['ali@test.com', 'invalid-email', 'hello@world.io', '@missing.com', 'no@dot']`. Log each email and whether it's valid.",
+    "hint": "Pattern: `/^[\\w.-]+@[\\w.-]+\\.\\w{2,}$/`. Use `.test(email)` in a loop or forEach.",
+    "learnings": [
+      { "title": "RegEx Patterns", "desc": "Constructing validation structures to check formats like emails and phone numbers." },
+      { "title": "Flags", "desc": "Modifying global searches via global (g), case-insensitive (i), and multiline (m) parameters." }
+    ],
+    "starterCode": "// Task: Email Validation with Regular Expressions\n\n// 1. Create the email regex pattern\n\n// 2. Create test array with valid and invalid emails\n\n// 3. Loop through and log each email + validity\n\n// 4. Bonus: Extract the domain from each valid email using match()",
+    "solutionCode": "// Task: Email Validation with Regular Expressions\n\n// 1. Create the email regex pattern\nconst emailRegex = /^[\\w.-]+@[\\w.-]+\\.\\w{2,}$/;\n\n// 2. Test array\nconst emails = [\n  'ali@test.com',\n  'invalid-email',\n  'hello@world.io',\n  '@missing.com',\n  'no@dot',\n  'user.name+tag@domain.co.uk'\n];\n\n// 3. Loop and validate\nemails.forEach(email => {\n  const isValid = emailRegex.test(email);\n  console.log(`${email}: ${isValid ? '✅ Valid' : '❌ Invalid'}`);\n});\n\n// 4. Bonus: Extract domains from valid emails\nconst domainRegex = /@([\\w.-]+\\.\\w{2,})$/;\nemails.forEach(email => {\n  const match = email.match(domainRegex);\n  if (match) {\n    console.log(`Domain of ${email}: ${match[1]}`);\n  }\n});\n\n// Output:\n// ali@test.com: ✅ Valid\n// invalid-email: ❌ Invalid\n// hello@world.io: ✅ Valid\n// @missing.com: ❌ Invalid\n// no@dot: ❌ Invalid\n// user.name+tag@domain.co.uk: ✅ Valid\n// Domain of ali@test.com: test.com\n// Domain of hello@world.io: world.io",
+    "exampleCode": "// 🧠 Advanced RegEx Techniques\n\n// Named capture groups for parsing\nconst urlRegex = /^(?<protocol>https?):\\/\\/(?<host>[\\w.-]+)(?<path>\\/\\S*)?$/;\nconst m = 'https://api.example.com/users?page=1'.match(urlRegex);\nconsole.log(m.groups.protocol); // 'https'\nconsole.log(m.groups.host);     // 'api.example.com'\nconsole.log(m.groups.path);     // '/users?page=1'\n\n// matchAll with capture groups\nconst text = 'Jan: 5, Feb: 12, Mar: 8';\nfor (const match of text.matchAll(/(\\w+):\\s*(\\d+)/g)) {\n  console.log(`${match[1]} = ${match[2]}`);\n}\n// 'Jan = 5', 'Feb = 12', 'Mar = 8'\n\n// replace with capture group references\nconst template = 'Hello {name}, you have {count} messages';\nconst result = template.replace(/\\{(\\w+)\\}/g, (match, key) => {\n  const data = { name: 'Ali', count: 5 };\n  return data[key] || match;\n});\nconsole.log(result); // 'Hello Ali, you have 5 messages'\n\n// Password strength checker\nfunction checkPasswordStrength(pwd) {\n  const checks = [\n    { name: 'length',     regex: /.{8,}/,           score: 1 },\n    { name: 'uppercase',  regex: /[A-Z]/,           score: 1 },\n    { name: 'lowercase',  regex: /[a-z]/,           score: 1 },\n    { name: 'digit',      regex: /\\d/,              score: 1 },\n    { name: 'special',    regex: /[!@#$%^&*(),.?\":{}|<>]/, score: 1 },\n  ];\n  return checks\n    .filter(c => c.regex.test(pwd))\n    .reduce((sum, c) => sum + c.score, 0);\n}\nconsole.log(checkPasswordStrength('Pass123!')); // 5",
+    "tests": [
+      { "id": "t1", "description": "Should create a regex pattern", "check": "code => /\\/[\\^\\w\\.\\[\\]-]+@[\\w\\.\\[\\]-]+\\/[a-z]*$/.test(code) || /new\\s+RegExp/.test(code)" },
+      { "id": "t2", "description": "Should use anchors ^ and $", "check": "code => /\\^/.test(code) && /\\$/.test(code)" },
+      { "id": "t3", "description": "Should have a test array of emails", "check": "code => /\\[\\s*['\"]/.test(code) && /@/.test(code)" },
+      { "id": "t4", "description": "Should use .test() for validation", "check": "code => /\\.test\\s*\\(/.test(code)" },
+      { "id": "t5", "description": "Should loop through emails", "check": "code => /\\.forEach|for\\s*\\(|for\\s+of/.test(code)" },
+      { "id": "t6", "description": "Should have both valid and invalid test cases", "check": "code => (code.match(/['\"][^'\"]+@[^'\"]+['\"]/g) || []).length >= 3" }
+    ]
+  },
+  {
+    "id": "39",
+    "slug": "dates-time-operations",
+    "title": "Dates & Time Operations",
+    "icon": "Calendar",
+    "overview": "Instantiate, convert, and format real-world timestamps.",
+    "explanation": "## The Date Object\n\nJavaScript has a built-in `Date` object for working with dates and times. It represents a single moment in time as the number of **milliseconds since January 1, 1970 UTC** (the Unix epoch).\n\n```js\nconst now = new Date();           // Current date & time\nconst specific = new Date(2024, 0, 15, 10, 30, 0); // Jan 15, 2024 10:30:00\nconst fromString = new Date('2024-01-15T10:30:00Z');\nconst fromMs = new Date(1705312200000);\n```\n\n**Critical gotcha:** Months are **0-indexed** (0 = January, 11 = December). Days are 1-indexed.\n\n## Getters & Setters\n\n```js\nconst d = new Date();\n\n// Getters (all local time)\nd.getFullYear();   // 2024\nd.getMonth();      // 0-11 (January = 0!)\nd.getDate();       // 1-31 (day of month)\nd.getDay();        // 0-6 (Sunday = 0!)\nd.getHours();      // 0-23\nd.getMinutes();    // 0-59\nd.getSeconds();    // 0-59\nd.getMilliseconds(); // 0-999\nd.getTime();       // Milliseconds since epoch\nd.getTimezoneOffset(); // Minutes offset from UTC\n\n// UTC versions\nd.getUTCFullYear(), d.getUTCHours(), etc.\n\n// Setters\nd.setFullYear(2025);\nd.setMonth(11); // December\nd.setDate(25);\nd.setHours(14);\n```\n\n**Setters mutate the original Date object and return the new timestamp.**\n\n## Date Arithmetic\n\n```js\nconst now = new Date();\nconst tomorrow = new Date(now);\ntomorrow.setDate(now.getDate() + 1);\n\nconst nextWeek = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);\n\n// Difference between two dates\nconst diff = date2.getTime() - date1.getTime(); // milliseconds\nconst days = Math.floor(diff / (1000 * 60 * 60 * 24));\n```\n\n## Formatting\n\nJavaScript's native formatting is limited:\n```js\nd.toDateString();     // 'Mon Jan 15 2024'\nd.toTimeString();     // '10:30:00 GMT+0500'\nd.toISOString();      // '2024-01-15T05:30:00.000Z' (ALWAYS UTC!)\nd.toLocaleDateString('en-US', { \n  year: 'numeric', month: 'long', day: 'numeric' \n}); // 'January 15, 2024'\nd.toLocaleDateString('hi-IN'); // '१५/१/२०२४'\n```\n\n**`toISOString()` is the most reliable for APIs and storage** — it's always in UTC.\n\n## Parsing Pitfalls\n\n```js\nnew Date('2024-01-15');    // Treated as UTC midnight ✅\nnew Date('2024-01-15T00:00:00'); // Treated as LOCAL time ❌ confusion!\nnew Date('2024/01/15');    // Treated as LOCAL time ❌\nnew Date('01-15-2024');    // May parse differently across browsers ❌\n```\n\n**Rule:** Always use `YYYY-MM-DDTHH:mm:ss.sssZ` format or the `Date(year, month, day)` constructor for reliability.\n\n## Time Constants\n\n```js\nconst MINUTE = 60 * 1000;\nconst HOUR = 60 * MINUTE;\nconst DAY = 24 * HOUR;\nconst WEEK = 7 * DAY;\n```",
+    "keyRules": [
+      "Months are 0-indexed (January = 0) — this is the #1 Date bug source",
+      "toISOString() always returns UTC — use it for API payloads and storage",
+      'Date string parsing is inconsistent — prefer YYYY-MM-DD format or constructor arguments',
+      "Setters mutate the original Date object — clone first if you need the original",
+      "getTime() returns milliseconds since epoch — use it for date arithmetic and comparison"
+    ],
+    "task": "Create a function `formatDate(date)` that returns a string in `'DD/MM/YYYY'` format (padded with zeros). Create a function `daysBetween(d1, d2)` that returns the number of full days between two dates. Test by formatting today's date and calculating days between '2024-01-01' and '2024-12-31'.",
+    "hint": "For padding: `String(date.getDate()).padStart(2, '0')`. For days: `Math.abs(d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24)` and round down.",
+    "learnings": [
+      { "title": "Date Object", "desc": "Tracking system ticks since Unix epochs and extracting component structures." },
+      { "title": "Time formatting", "desc": "Parsing international time zones and building clean, user-facing output templates." }
+    ],
+    "starterCode": "// Task: Date Formatting & Difference Calculation\n\n// 1. Create formatDate(date) → 'DD/MM/YYYY'\n//    Use padStart to ensure 2-digit day and month\n\n// 2. Create daysBetween(d1, d2) → number of full days\n//    Use getTime() and the DAY constant\n\n// 3. Format today's date and log it\n\n// 4. Calculate days between '2024-01-01' and '2024-12-31'\n\n// 5. Log both results",
+    "solutionCode": "// Task: Date Formatting & Difference Calculation\n\n// 1. formatDate function\nfunction formatDate(date) {\n  const day = String(date.getDate()).padStart(2, '0');\n  const month = String(date.getMonth() + 1).padStart(2, '0'); // +1 because 0-indexed!\n  const year = date.getFullYear();\n  return `${day}/${month}/${year}`;\n}\n\n// 2. daysBetween function\nconst DAY = 24 * 60 * 60 * 1000;\nfunction daysBetween(d1, d2) {\n  const diffMs = Math.abs(d2.getTime() - d1.getTime());\n  return Math.floor(diffMs / DAY);\n}\n\n// 3. Format today\nconst today = new Date();\nconsole.log('Today:', formatDate(today)); // e.g., '15/06/2025'\n\n// 4. Calculate days between two dates\nconst start = new Date('2024-01-01');\nconst end = new Date('2024-12-31');\nconst days = daysBetween(start, end);\n\n// 5. Log results\nconsole.log(`Days between 2024-01-01 and 2024-12-31: ${days}`); // 365",
+    "exampleCode": "// 🧠 Advanced Date Patterns\n\n// Add days/weeks/months safely\nfunction addDays(date, days) {\n  const result = new Date(date);\n  result.setDate(result.getDate() + days);\n  return result;\n}\n\nfunction addMonths(date, months) {\n  const result = new Date(date);\n  result.setMonth(result.getMonth() + months);\n  return result;\n}\n\n// Is today between two dates?\nfunction isBetween(date, start, end) {\n  const t = date.getTime();\n  return t >= start.getTime() && t <= end.getTime();\n}\n\n// Countdown formatter\nfunction timeUntil(targetDate) {\n  const now = new Date();\n  let diff = targetDate.getTime() - now.getTime();\n\n  if (diff <= 0) return 'Passed!';\n\n  const days = Math.floor(diff / (24 * 60 * 60 * 1000));\n  diff %= 24 * 60 * 60 * 1000;\n  const hours = Math.floor(diff / (60 * 60 * 1000));\n  diff %= 60 * 60 * 1000;\n  const mins = Math.floor(diff / (60 * 1000));\n\n  return `${days}d ${hours}h ${mins}m`;\n}\n\nconst newYear = new Date('2026-01-01T00:00:00');\nconsole.log(timeUntil(newYear));\n\n// Relative time formatter\nfunction relativeTime(date) {\n  const now = Date.now();\n  const diff = now - date.getTime();\n  const secs = Math.floor(diff / 1000);\n\n  if (secs < 60) return 'just now';\n  if (secs < 3600) return `${Math.floor(secs / 60)}m ago`;\n  if (secs < 86400) return `${Math.floor(secs / 3600)}h ago`;\n  return `${Math.floor(secs / 86400)}d ago`;\n}\n\n// Performance timer\nconsole.time('operation');\n// ... heavy work\nconsole.timeEnd('operation'); // 'operation: 42.5ms'",
+    "tests": [
+      { "id": "t1", "description": "Should define formatDate function", "check": "code => /function\\s+formatDate|const\\s+formatDate/.test(code)" },
+      { "id": "t2", "description": "Should use padStart for zero-padding", "check": "code => /padStart\\s*\\(\\s*2\\s*,\\s*['\"]0['\"]/.test(code)" },
+      { "id": "t3", "description": "Should add 1 to getMonth (0-indexed fix)", "check": "code => /getMonth\\s*\\(\\s*\\)\\s*\\+\\s*1|getMonth\\s*\\(\\s*\\)\\s*\\+/.test(code)" },
+      { "id": "t4", "description": "Should define daysBetween function", "check": "code => /function\\s+daysBetween|const\\s+daysBetween/.test(code)" },
+      { "id": "t5", "description": "Should use getTime() for date arithmetic", "check": "code => /getTime\\s*\\(\\s*\\)/.test(code)" },
+      { "id": "t6", "description": "Should test with specific dates", "check": "code => /2024-01-01|2024-12-31/.test(code)" }
+    ]
   },
 ]
 
@@ -932,263 +1326,458 @@ module.exports = {
 export const bugChallenges = [
   {
     id: "bug-01",
-    slug: "bug-useeffect-dependency",
-    title: "Missing useEffect Dependency",
+    slug: "bug-hoisting-tdz",
+    title: "The Temporal Dead Zone",
     difficulty: "Easy",
     icon: "Bug",
-    bugReport: "The counter doesn't update when the count state changes. The effect runs only once on mount instead of whenever count changes.",
-    description: "This component is supposed to log the count value to console every time it changes, but it only logs on the initial render. Find and fix the bug in the useEffect dependency array.",
-    tags: ["useEffect", "Dependencies", "Hooks"],
-    starterCode: `function App() {\n const [count, setCount] = useState(0);\n \n useEffect(() => {\n console.log("Count is: ", count);\n }, []);\n \n return (\n <div style={{ padding: 20 }}>\n <p>Count: {count}</p>\n <button onClick={() => setCount(count + 1)}>Increment</button>\n </div>\n );\n}`,
-    solutionCode: `function App() {\n const [count, setCount] = useState(0);\n \n useEffect(() => {\n console.log("Count is: ", count);\n }, [count]);\n \n return (\n <div style={{ padding: 20 }}>\n <p>Count: {count}</p>\n <button onClick={() => setCount(count + 1)}>Increment</button>\n </div>\n );\n}`,
+    bugReport: "A script tries to print a user's role, but throws a ReferenceError: Cannot access 'role' before initialization, even though the variable is declared right below the console.log.",
+    description: "Variables declared with 'let' and 'const' are hoisted to the top of their block but remain in a 'Temporal Dead Zone' (TDZ) until the line of declaration is executed. Accessing them before that line throws an error, unlike 'var' which would just return 'undefined'.",
+    tags: ["Hoisting", "Temporal Dead Zone", "let/const"],
+    buggyCode: `function showUser() {
+  console.log("User Role:", role);
+  let role = "Admin";
+}
+
+showUser();`,
+    solutionCode: `function showUser() {
+  let role = "Admin";
+  console.log("User Role:", role);
+}
+
+showUser();`,
     tests: [
-      { id: "bt1", description: "Should have count in dependency array", check: "code => /useEffect[\\s\\S]*?\\[\\s*count\\s*\\]/.test(code)" },
-      { id: "bt2", description: "Should use useState", check: "code => /useState\\s*\\(/.test(code)" },
-      { id: "bt3", description: "Should have useEffect", check: "code => /useEffect\\s*\\(/.test(code)" },
+      { id: "bt1", description: "Should declare 'let role' before using it", check: "code => /let\\s+role\\s*=/.test(code) && !/console\\.log[\\s\\S]*?let\\s+role/.test(code)" },
+      { id: "bt2", description: "Should still use 'let' or 'const'", check: "code => /let\\s+role|const\\s+role/.test(code)" },
+      { id: "bt3", description: "Should NOT use 'var' as a lazy fix", check: "code => !/var\\s+role/.test(code)" },
     ],
   },
   {
     id: "bug-02",
-    slug: "bug-stale-state-closure",
-    title: "Stale State in Closure",
-    difficulty: "Medium",
+    slug: "bug-var-block-scope",
+    title: "The Leaky Loop Variable",
+    difficulty: "Easy",
     icon: "Bug",
-    bugReport: "Clicking 'Add and Alert' button multiple times shows the same old value instead of the updated value.",
-    description: "The alert always shows the count value from when the handler was created, not the current value. This is a classic stale closure bug.",
-    tags: ["Closures", "State", "Async"],
-    buggyCode: `function App() {
-  const [count, setCount] = useState(0);
-  
-  function handleClick() {
-    setCount(count + 1);
-    alert("Count is now: " + count);
+    bugReport: "A function processes an array of items and is supposed to return the total count. Instead, it also unexpectedly returns the loop counter variable, polluting the outer scope.",
+    description: "The 'var' keyword is function-scoped, not block-scoped. When you declare 'var i' inside a for-loop, it leaks out of the loop block and becomes accessible in the entire function. This can accidentally overwrite outer variables or return unintended data.",
+    tags: ["Scope", "Block Scope", "var vs let"],
+    buggyCode: `function processItems() {
+  const items = ["Apple", "Banana", "Cherry"];
+  let count = 0;
+
+  for (var i = 0; i < items.length; i++) {
+    count++;
   }
-  
-  return (
-    <div style={{ padding: 20 }}>
-      <p>Count: {count}</p>
-      <button onClick={handleClick}>Add and Alert</button>
-    </div>
-  );
+
+  const result = { total: count, lastIndex: i };
+  return result;
+}
+
+const data = processItems();
+console.log("Total Items:", data.total);
+console.log("Expected lastIndex to be undefined, got:", data.lastIndex);
+if (data.lastIndex !== undefined) {
+  console.log("BUG: Loop variable leaked out of the block!");
+} else {
+  console.log("SAFE: Scope is contained.");
 }`,
-    solutionCode: `function App() {
-  const [count, setCount] = useState(0);
-  
-  function handleClick() {
-    setCount(prev => prev + 1);
-    setTimeout(() => {
-      setCount(current => {
-        alert("Count is now: " + current);
-        return current;
-      });
-    }, 0);
+    solutionCode: `function processItems() {
+  const items = ["Apple", "Banana", "Cherry"];
+  let count = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    count++;
   }
-  
-  return (
-    <div style={{ padding: 20 }}>
-      <p>Count: {count}</p>
-      <button onClick={handleClick}>Add and Alert</button>
-    </div>
-  );
+
+  // If we try to access 'i' here, it would throw a ReferenceError
+  const result = { total: count };
+  return result;
+}
+
+const data = processItems();
+console.log("Total Items:", data.total);
+if (data.lastIndex !== undefined) {
+  console.log("BUG: Loop variable leaked out of the block!");
+} else {
+  console.log("SAFE: Scope is contained.");
 }`,
     tests: [
-      { id: "bt1", description: "Should use functional state update", check: "code => /setCount\\s*\\(\\s*(prev|current|c)\\s*=>/.test(code)" },
-      { id: "bt2", description: "Should use useState", check: "code => /useState\\s*\\(/.test(code)" },
+      { id: "bt1", description: "Should use 'let' inside the for loop", check: "code => /for\\s*\\(\\s*let\\s+/.test(code)" },
+      { id: "bt2", description: "Should NOT use 'var' inside the for loop", check: "code => !/for\\s*\\(\\s*var\\s+/.test(code)" },
+      { id: "bt3", description: "Should remove the leaked 'i' from the returned object", check: "code => !/lastIndex\\s*:\\s*i/.test(code)" },
     ],
   },
   {
     id: "bug-03",
-    slug: "image-optimization-missing",
-    title: "The Unoptimized Image",
-    difficulty: "Easy",
+    slug: "bug-closure-loop-sync",
+    title: "The Synchronous Snapshot Failure",
+    difficulty: "Medium",
     icon: "Bug",
-    bugReport: "A product page uses a standard <img> tag to display images. This causes layout shift, no lazy loading, and missing optimization — hurting Lighthouse score significantly.",
-    description: "Next.js provides the Image component from 'next/image' that automatically handles lazy loading, responsive sizing, format conversion (WebP/AVIF), and blur placeholders. Replace the <img> tag with the Image component and add proper width, height, and alt attributes.",
-    tags: ["Image", "Performance", "next/image"],
-    buggyCode: `function App() {
-  return (
-    <div>
-      <h1>Product: Wireless Headphones</h1>
-      <img src="/headphones.jpg" alt="Headphones" />
-      <p>Price: $99.99</p>
-      <button>Add to Cart</button>
-    </div>
-  );
-}`,
-    solutionCode: `function App() {
-  const Image = (props) => (
-    <img 
-      {...props} 
-      style={{ maxWidth: "100%", height: "auto", objectFit: "cover" }} 
-    />
-  );
+    bugReport: "An array of 3 functions is created in a loop. Each function is supposed to return its loop index (0, 1, 2). But when executed, they all return 3.",
+    description: "Using 'var' in a loop creates a single variable in the function scope. All closures created in the loop share the exact same reference to 'i'. By the time the functions are called, the loop has finished, and 'i' is left at its final value (3).",
+    tags: ["Closures", "Loops", "var vs let"],
+    buggyCode: `function createCounters() {
+  const counters = [];
 
-  return (
-    <div>
-      <h1>Product: Wireless Headphones</h1>
-      <Image src="/headphones.jpg" alt="Headphones" width={500} height={500} />
-      <p>Price: $99.99</p>
-      <button>Add to Cart</button>
-    </div>
-  );
+  for (var i = 0; i < 3; i++) {
+    counters.push(function() {
+      return i;
+    });
+  }
+
+  return counters;
+}
+
+const myCounters = createCounters();
+const results = myCounters.map(fn => fn());
+
+console.log("Results:", results); // Expects [0, 1, 2]
+if (results[0] === 0 && results[1] === 1) {
+  console.log("SAFE: Counters work correctly.");
+} else {
+  console.log("BUG: All counters returned", results);
+}`,
+    solutionCode: `function createCounters() {
+  const counters = [];
+
+  for (let i = 0; i < 3; i++) {
+    counters.push(function() {
+      return i;
+    });
+  }
+
+  return counters;
+}
+
+const myCounters = createCounters();
+const results = myCounters.map(fn => fn());
+
+console.log("Results:", results); // Expects [0, 1, 2]
+if (results[0] === 0 && results[1] === 1) {
+  console.log("SAFE: Counters work correctly.");
+} else {
+  console.log("BUG: All counters returned", results);
 }`,
     tests: [
-      { id: "bt1", description: "Should define Image component", check: "code => /const\\s+Image\\s*=/.test(code)" },
-      { id: "bt2", description: "Should use <Image> component instead of <img>", check: "code => /<Image\\s/.test(code)" },
-      { id: "bt3", description: "Must include width prop", check: "code => /width\\s*=/.test(code)" },
-      { id: "bt4", description: "Must include height prop", check: "code => /height\\s*=/.test(code)" },
-      { id: "bt5", description: "Must include alt attribute", check: "code => /alt\\s*=/.test(code)" },
+      { id: "bt1", description: "Should change loop variable to 'let'", check: "code => /for\\s*\\(\\s*let\\s+/.test(code)" },
+      { id: "bt2", description: "Should keep the closure structure returning 'i'", check: "code => /return\\s+i;/.test(code)" },
+      { id: "bt3", description: "Should NOT use 'var'", check: "code => !/var\\s+i/.test(code)" },
     ],
   },
   {
     id: "bug-04",
-    slug: "stale-data-cache",
-    title: "The Ghost Data",
+    slug: "bug-arrow-this",
+    title: "The Vanishing Context",
     difficulty: "Medium",
     icon: "Bug",
-    bugReport: "A dashboard fetches user data and displays it. After updating data in the database, the dashboard still shows old stale data. The fetch has no revalidation configured.",
-    description: "By default, Next.js caches fetch requests indefinitely. To ensure fresh data, you need to add revalidation options. Use { next: { revalidate: 60 } } for time-based revalidation or { cache: 'no-store' } to always fetch fresh data.",
-    tags: ["Caching", "Revalidation", "Fetch"],
-    buggyCode: `function App() {
-  const [users, setUsers] = useState([]);
+    bugReport: "An object has a method that calls an inner arrow function to update a status. But 'this' is undefined inside the arrow function, causing a crash.",
+    description: "Arrow functions do not have their own 'this' context; they inherit it from the lexical scope where they are written. When an object method itself is an arrow function, 'this' does not bind to the object, but to the surrounding scope (global/undefined in modules).",
+    tags: ["this Context", "Arrow Functions", "Objects"],
+    buggyCode: `const server = {
+  status: "offline",
+  start: () => {
+    this.status = "online"; // Bug: 'this' is undefined here
+    console.log("Server status:", this.status);
+  }
+};
 
-  useEffect(() => {
-    fetch("https://api.example.com/users")
-      .then(res => res.json())
-      .then(data => setUsers(data));
-  }, []);
-
-  return (
-    <div>
-      <h1>Users Dashboard</h1>
-      {users.map(user => (
-        <div key={user.id}>
-          <p>{user.name} - {user.email}</p>
-        </div>
-      ))}
-    </div>
-  );
+try {
+  server.start();
+} catch (e) {
+  console.log("BUG CRASHED:", e.message);
 }`,
-    solutionCode: `function App() {
-  const [users, setUsers] = useState([]);
+    solutionCode: `const server = {
+  status: "offline",
+  start() { // Fix: Use regular method shorthand to bind 'this' to 'server'
+    this.status = "online";
+    console.log("Server status:", this.status);
+  }
+};
 
-  useEffect(() => {
-    fetch("https://api.example.com/users", { next: { revalidate: 60 } })
-      .then(res => res.json())
-      .then(data => setUsers(data));
-  }, []);
-
-  return (
-    <div>
-      <h1>Users Dashboard</h1>
-      {users.map(user => (
-        <div key={user.id}>
-          <p>{user.name} - {user.email}</p>
-        </div>
-      ))}
-    </div>
-  );
+try {
+  server.start();
+} catch (e) {
+  console.log("BUG CRASHED:", e.message);
 }`,
     tests: [
-      { id: "bt1", description: "Should use fetch", check: "code => /fetch\\s*\\(/.test(code)" },
-      { id: "bt2", description: "Must include next option in fetch", check: "code => /next\\s*:/.test(code)" },
-      { id: "bt3", description: "Must include revalidate with a number", check: "code => /revalidate\\s*:\\s*\\d+/.test(code)" },
+      { id: "bt1", description: "Should use a regular function or method shorthand", check: "code => /start\\s*\\(\\s*\\)\\s*\\{/.test(code)" },
+      { id: "bt2", description: "Should NOT define 'start' as an arrow function", check: "code => !/start\\s*:\\s*\\(\\s*\\)\\s*=>/.test(code) && !/start\\s*\\(\\s*\\)\\s*=>/.test(code)" },
+      { id: "bt3", description: "Should still use 'this.status'", check: "code => /this\\.status/.test(code)" },
     ],
   },
   {
     id: "bug-05",
-    slug: "server-action-wrong-place",
-    title: "The Broken Form",
-    difficulty: "Hard",
+    slug: "bug-type-coercion-math",
+    title: "The Invisible String",
+    difficulty: "Easy",
     icon: "Bug",
-    bugReport: "A form uses a server action to submit data, but the action is defined directly inside a Client Component without the 'use server' directive. The form submission fails silently.",
-    description: "Server Actions must either be defined in a separate file with 'use server' at the top, or marked inline with 'use server' before the function definition. When defining a server action inside a Client Component file, you must prefix the function with 'use server'.",
-    tags: ["Server Actions", "Forms", "use server"],
-    buggyCode: `function App() {
-  const [status, setStatus] = useState("");
+    bugReport: "A cart calculator adds a price string (50) and a tax number (5). Instead of 55, it returns 505 because of silent string concatenation.",
+    description: "The '+' operator in JavaScript is overloaded for both addition and string concatenation. If either operand is a string, JavaScript implicitly coerces the other operand to a string and concatenates them instead of doing math.",
+    tags: ["Type Coercion", "Operators", "Strings"],
+    buggyCode: `function calculateTotal(priceStr, taxNum) {
+  const total = priceStr + taxNum;
+  return total;
+}
 
-  function handleSubmit(formData) {
-    const name = formData.get("name");
-    const email = formData.get("email");
-    setStatus("Submitted: " + name);
-  }
+const finalPrice = calculateTotal("50", 5);
+console.log("Total Price:", finalPrice);
 
-  return (
-    <form action={handleSubmit}>
-      <input name="name" placeholder="Your name" />
-      <input name="email" placeholder="Your email" />
-      <button type="submit">Send</button>
-      <p>{status}</p>
-    </form>
-  );
+if (finalPrice === 55) {
+  console.log("SAFE: Math is correct.");
+} else {
+  console.log("BUG: Got string concatenation instead of addition.");
 }`,
-    solutionCode: `function App() {
-  const [status, setStatus] = useState("");
+    solutionCode: `function calculateTotal(priceStr, taxNum) {
+  // Fix: Explicitly convert string to number using Number()
+  const total = Number(priceStr) + taxNum;
+  return total;
+}
 
-  function handleSubmit(formData) {
-    "use server";
-    const name = formData.get("name");
-    const email = formData.get("email");
-    setStatus("Submitted: " + name);
-  }
+const finalPrice = calculateTotal("50", 5);
+console.log("Total Price:", finalPrice);
 
-  return (
-    <form action={handleSubmit}>
-      <input name="name" placeholder="Your name" />
-      <input name="email" placeholder="Your email" />
-      <button type="submit">Send</button>
-      <p>{status}</p>
-    </form>
-  );
+if (finalPrice === 55) {
+  console.log("SAFE: Math is correct.");
+} else {
+  console.log("BUG: Got string concatenation instead of addition.");
 }`,
     tests: [
-      { id: "bt1", description: "Must include 'use server' directive", check: "code => /use server/.test(code)" },
-      { id: "bt2", description: "Should have a form with action attribute", check: "code => /<form/.test(code) && /action\\s*=/.test(code)" },
-      { id: "bt3", description: "Should have name input", check: "code => /name\\s*=\\s*['\"]name['\"]/.test(code)" },
-      { id: "bt4", description: "Should have email input", check: "code => /name\\s*=\\s*['\"]email['\"]/.test(code)" },
+      { id: "bt1", description: "Should explicitly convert string to number", check: "code => /Number\\s*\\(\\s*priceStr\\s*\\)/.test(code) || /parseInt\\s*\\(\\s*priceStr/.test(code) || /\\+priceStr/.test(code)" },
+      { id: "bt2", description: "Should NOT just add them directly", check: "code => !/total\\s*=\\s*priceStr\\s*\\+\\s*taxNum/.test(code)" },
+      { id: "bt3", description: "Should keep the function parameters the same", check: "code => /calculateTotal\\s*\\(\\s*priceStr\\s*,\\s*taxNum/.test(code)" },
     ],
   },
   {
     id: "bug-06",
-    slug: "hydration-mismatch",
-    title: "The Time Traveler",
-    difficulty: "Hard",
+    slug: "bug-pass-by-reference",
+    title: "The Severed Connection",
+    difficulty: "Medium",
     icon: "Bug",
-    bugReport: "A component displays the current time using new Date().toLocaleTimeString(). It works in development but throws a hydration mismatch warning in production because server and client render different times.",
-    description: "When a component renders different output on the server vs client, React throws a hydration mismatch error. Date-based values cause this. Fix it by rendering a fallback on the server and updating to the real value in a useEffect on the client.",
-    tags: ["Hydration", "SSR", "useEffect"],
-    buggyCode: `function App() {
-  const time = new Date().toLocaleTimeString();
+    bugReport: "A function is supposed to completely replace a user's profile object with a default one. But after calling the function, the original object remains unchanged.",
+    description: "JavaScript passes objects by reference, but the reference itself is passed by value. If you reassign the parameter variable to a completely new object inside the function, you only break the link to the original object. You must mutate the existing object's properties instead of reassigning the variable.",
+    tags: ["References", "Objects", "Mutation"],
+    buggyCode: `function resetProfile(profile) {
+  profile = { name: "Guest", role: "viewer", active: false };
+}
 
-  return (
-    <div>
-      <h1>Current Time</h1>
-      <p>{time}</p>
-    </div>
-  );
+let user = { name: "Ali", role: "admin", active: true };
+resetProfile(user);
+
+console.log("User after reset:", user);
+if (user.name === "Guest") {
+  console.log("SAFE: Profile was reset.");
+} else {
+  console.log("BUG: Reassignment inside function did not affect outer object.");
 }`,
-    solutionCode: `function App() {
-  const [time, setTime] = useState("Loading...");
+    solutionCode: `function resetProfile(profile) {
+  // Fix: Mutate the existing object properties instead of reassigning the variable
+  profile.name = "Guest";
+  profile.role = "viewer";
+  profile.active = false;
+}
 
-  useEffect(() => {
-    setTime(new Date().toLocaleTimeString());
-  }, []);
+let user = { name: "Ali", role: "admin", active: true };
+resetProfile(user);
 
-  return (
-    <div>
-      <h1>Current Time</h1>
-      <p>{time}</p>
-    </div>
-  );
+console.log("User after reset:", user);
+if (user.name === "Guest") {
+  console.log("SAFE: Profile was reset.");
+} else {
+  console.log("BUG: Reassignment inside function did not affect outer object.");
 }`,
     tests: [
-      { id: "bt1", description: "Must use useState for time", check: "code => /useState\\s*\\(/.test(code)" },
-      { id: "bt2", description: "Must use useEffect", check: "code => /useEffect\\s*\\(/.test(code)" },
-      { id: "bt3", description: "Initial state should be a fallback string", check: "code => /useState\\s*\\(\\s*['\"]/.test(code)" },
-      { id: "bt4", description: "Should render time variable in UI", check: "code => /\\{time\\}/.test(code)" },
+      { id: "bt1", description: "Should mutate properties directly (e.g., profile.name = ...)", check: "code => /profile\\.name\\s*=/.test(code) && /profile\\.role\\s*=/.test(code)" },
+      { id: "bt2", description: "Should NOT reassign the 'profile' parameter to a new object", check: "code => !/profile\\s*=\\s*\\{/.test(code)" },
+      { id: "bt3", description: "Should still take profile as argument", check: "code => /resetProfile\\s*\\(\\s*profile\\s*\\)/.test(code)" },
     ],
   },
-];
+  {
+    id: "bug-07",
+    slug: "bug-foreach-return",
+    title: "The Undefined Chain",
+    difficulty: "Easy",
+    icon: "Bug",
+    bugReport: "An array of numbers is doubled using .forEach(). When trying to log the first element of the new array, it throws 'TypeError: Cannot read properties of undefined'.",
+    description: "Array.prototype.forEach() always returns 'undefined'. It is meant for side effects (like logging), not for creating new arrays. When you try to chain methods or assign the result of forEach to a variable, you get undefined instead of the mapped array.",
+    tags: ["Array Methods", "forEach vs map", "Return Values"],
+    buggyCode: `function getDoubled(numbers) {
+  const doubled = numbers.forEach(num => num * 2);
+  return doubled;
+}
+
+const nums = [1, 2, 3];
+const result = getDoubled(nums);
+
+try {
+  console.log("First doubled number:", result[0]);
+} catch (e) {
+  console.log("BUG CRASHED:", e.message);
+}`,
+    solutionCode: `function getDoubled(numbers) {
+  // Fix: Use .map() which returns a new array
+  const doubled = numbers.map(num => num * 2);
+  return doubled;
+}
+
+const nums = [1, 2, 3];
+const result = getDoubled(nums);
+
+try {
+  console.log("First doubled number:", result[0]);
+} catch (e) {
+  console.log("BUG CRASHED:", e.message);
+}`,
+    tests: [
+      { id: "bt1", description: "Should use .map() instead of .forEach()", check: "code => /\\.map\\s*\\(/.test(code)" },
+      { id: "bt2", description: "Should NOT use .forEach() for returning data", check: "code => !/\\.forEach\\s*\\(/.test(code)" },
+      { id: "bt3", description: "Should return the new array", check: "code => /return\\s+doubled/.test(code)" },
+    ],
+  },
+  {
+    id: "bug-08",
+    slug: "bug-destructure-defaults",
+    title: "The Collapsed Config",
+    difficulty: "Medium",
+    icon: "Bug",
+    bugReport: "A function tries to extract a nested 'timeout' value from a config object. If the config is missing the 'network' key, the app crashes with 'Cannot destructure property 'timeout' of undefined'.",
+    description: "When destructuring deeply nested objects, if an intermediate property is missing or undefined, JavaScript throws a TypeError. You must provide default values (like `= {}`) at each nesting level to prevent the crash.",
+    tags: ["Destructuring", "Defaults", "Nested Objects"],
+    buggyCode: `function startService(config) {
+  const { network: { timeout, retries } } = config;
+
+  console.log(\`Starting with timeout: \${timeout}, retries: \${retries}\`);
+}
+
+const prodConfig = { network: { timeout: 5000, retries: 3 } };
+const devConfig = { debug: true }; // Missing 'network' key
+
+console.log("--- Prod ---");
+startService(prodConfig);
+
+console.log("--- Dev ---");
+try {
+  startService(devConfig);
+} catch (e) {
+  console.log("BUG CRASHED:", e.message);
+}`,
+    solutionCode: `function startService(config) {
+  // Fix: Add default empty objects at each nesting level
+  const { network: { timeout = 1000, retries = 0 } = {} } = config;
+
+  console.log(\`Starting with timeout: \${timeout}, retries: \${retries}\`);
+}
+
+const prodConfig = { network: { timeout: 5000, retries: 3 } };
+const devConfig = { debug: true }; // Missing 'network' key
+
+console.log("--- Prod ---");
+startService(prodConfig);
+
+console.log("--- Dev ---");
+try {
+  startService(devConfig);
+} catch (e) {
+  console.log("BUG CRASHED:", e.message);
+}`,
+    tests: [
+      { id: "bt1", description: "Should use default empty object assignment in destructuring", check: "code => /=\\s*\\{\\s*\\}/.test(code)" },
+      { id: "bt2", description: "Should keep the nested destructuring syntax", check: "code => /network\\s*:\\s*\\{/.test(code)" },
+      { id: "bt3", description: "Should NOT destructure without defaults", check: "code => !/network\\s*:\\s*\\{[^}]*\\}\\s*\\)/.test(code) || /=\\s*\\{\\s*\\}/.test(code)" },
+    ],
+  },
+  {
+    id: "bug-09",
+    slug: "bug-async-try-catch",
+    title: "The Escaped Rejection",
+    difficulty: "Hard",
+    icon: "Bug",
+    bugReport: "An async function wraps a Promise inside a try...catch block. But when the Promise rejects, the catch block is completely ignored, and Node.js throws an UnhandledPromiseRejection warning/crash.",
+    description: "If you call an async function without the 'await' keyword inside a try...catch block, the execution moves to the next line immediately. The rejected Promise floats away unhandled. The catch block only catches synchronous errors or errors from awaited Promises.",
+    tags: ["Async/Await", "Error Handling", "Promises"],
+    buggyCode: `const riskyTask = () => Promise.reject(new Error("Database connection failed"));
+
+async function runPipeline() {
+  try {
+    console.log("Starting pipeline...");
+    riskyTask(); // Bug: Missing 'await'
+    console.log("Pipeline finished successfully!");
+  } catch (err) {
+    console.log("CAUGHT ERROR:", err.message);
+  }
+}
+
+runPipeline();`,
+    solutionCode: `const riskyTask = () => Promise.reject(new Error("Database connection failed"));
+
+async function runPipeline() {
+  try {
+    console.log("Starting pipeline...");
+    await riskyTask(); // Fix: Added 'await'
+    console.log("Pipeline finished successfully!");
+  } catch (err) {
+    console.log("CAUGHT ERROR:", err.message);
+  }
+}
+
+runPipeline();`,
+    tests: [
+      { id: "bt1", description: "Must use 'await' before riskyTask()", check: "code => /await\\s+riskyTask/.test(code)" },
+      { id: "bt2", description: "Should keep the try...catch structure", check: "code => /try\\s*\\{/.test(code) && /catch\\s*\\(/.test(code)" },
+      { id: "bt3", description: "Should NOT call riskyTask without await inside try", check: "code => !/riskyTask\\s*\\(\\s*\\)\\s*;/.test(code) || /await\\s+riskyTask/.test(code)" },
+    ],
+  },
+  {
+    id: "bug-10",
+    slug: "bug-object-reference-equality",
+    title: "The Identity Crisis",
+    difficulty: "Medium",
+    icon: "Bug",
+    bugReport: "A function compares a user's current settings against default settings to check if they are identical. Even though both objects have the exact same keys and values, the check fails and resets the user's settings unnecessarily.",
+    description: "In JavaScript, objects are compared by reference, not by value. Even if two objects look identical, `{ a: 1 } === { a: 1 }` is false because they live in different memory locations. To compare object values, you must compare their stringified versions or write a deep comparison.",
+    tags: ["Object Equality", "References", "Comparison"],
+    buggyCode: `function checkSettings(current, defaults) {
+  if (current === defaults) {
+    return "Match! Keeping current settings.";
+  }
+  return "Mismatch! Resetting to defaults...";
+}
+
+const defaultSettings = { theme: "dark", fontSize: 14 };
+const userSettings = { theme: "dark", fontSize: 14 };
+
+const result = checkSettings(userSettings, defaultSettings);
+console.log("Result:", result);
+
+if (result.includes("Mismatch")) {
+  console.log("BUG: Objects have same values but reference check failed.");
+} else {
+  console.log("SAFE: Objects matched correctly.");
+}`,
+    solutionCode: `function checkSettings(current, defaults) {
+  // Fix: Compare stringified objects to compare by value
+  if (JSON.stringify(current) === JSON.stringify(defaults)) {
+    return "Match! Keeping current settings.";
+  }
+  return "Mismatch! Resetting to defaults...";
+}
+
+const defaultSettings = { theme: "dark", fontSize: 14 };
+const userSettings = { theme: "dark", fontSize: 14 };
+
+const result = checkSettings(userSettings, defaultSettings);
+console.log("Result:", result);
+
+if (result.includes("Mismatch")) {
+  console.log("BUG: Objects have same values but reference check failed.");
+} else {
+  console.log("SAFE: Objects matched correctly.");
+}`,
+    tests: [
+      { id: "bt1", description: "Should use JSON.stringify for comparison", check: "code => /JSON\\.stringify\\s*\\(\\s*current\\s*\\)\\s*===\\s*JSON\\.stringify\\s*\\(\\s*defaults/.test(code)" },
+      { id: "bt2", description: "Should NOT use strict equality (===) directly on objects", check: "code => !/current\\s*===\\s*defaults/.test(code)" },
+      { id: "bt3", description: "Should keep the same function signature", check: "code => /checkSettings\\s*\\(\\s*current\\s*,\\s*defaults\\s*\\)/.test(code)" },
+    ],
+  }
+]
 
 // ═══════════════════════════════════════════════════════════════
 // MINI PROJECTS
@@ -1196,279 +1785,384 @@ export const bugChallenges = [
 export const miniProjects = [
   {
     id: "proj-01",
-    slug: "task-manager",
-    title: "Task Manager App",
+    slug: "student-grade-analyzer",
+    title: "Student Grade Analyzer",
     difficulty: "Beginner",
-    description: "Build a complete task manager with add, delete, toggle complete, and filter functionality. Learn state management patterns used in real Next.js apps.",
-    tags: ["useState", "Events", "Filtering", "CRUD"],
-    solutionCode: `function App() {
-  const [tasks, setTasks] = useState([]);
-  const [input, setInput] = useState("");
-  const [filter, setFilter] = useState("all");
+    description: "Build a student performance analyzer that processes a hardcoded dataset of 8 students. Calculate averages, find the topper, count pass/fail ratios, filter by attendance, and rank students — all using core array methods. Learn map, reduce, filter, sort, find, and template literals.",
+    tags: ["Array Methods", "Objects", "Conditions", "Template Literals", "Destructuring"],
+    hint: "Use .map() to add computed fields like average and passed status. Use .reduce() to find the topper by comparing averages. Use .filter() for pass/fail counting and low attendance. Finally use .sort() to rank.",
+    starterCode: `// Task: Build a Student Grade Analyzer\n\n// 1. Define an array of 8 student objects\n//    Each student: { name, math, science, english, attendance }\n\n// 2. Use .map() to add average, passed (all scores >= 50), eligible (passed + attendance >= 75)\n\n// 3. Use .reduce() to find the class topper (highest average)\n\n// 4. Calculate subject-wise class averages using .reduce()\n\n// 5. Use .filter() to count passed vs failed students\n\n// 6. Use .filter() to find students with attendance below 75%\n\n// 7. Use [...array].sort() to rank students by average (descending)\n\n// 8. Log everything with formatted output`,
+    solutionCode: `const analyzeStudents = () => {
+  const students = [
+    { name: "Aarav", math: 92, science: 85, english: 78, attendance: 95 },
+    { name: "Priya", math: 76, science: 91, english: 88, attendance: 88 },
+    { name: "Rohan", math: 45, science: 52, english: 60, attendance: 72 },
+    { name: "Sneha", math: 98, science: 95, english: 92, attendance: 98 },
+    { name: "Vikram", math: 67, science: 70, english: 65, attendance: 80 },
+    { name: "Ananya", math: 55, science: 48, english: 62, attendance: 68 },
+    { name: "Arjun", math: 88, science: 82, english: 90, attendance: 92 },
+    { name: "Kavya", math: 73, science: 77, english: 80, attendance: 85 }
+  ];
 
-  const addTask = () => {
-    if (!input.trim()) return;
-    setTasks([...tasks, { text: input.trim(), completed: false }]);
-    setInput("");
-  };
-  const toggle = (i) =>
-    setTasks(tasks.map((t, idx) => idx === i ? { ...t, completed: !t.completed } : t));
-  const remove = (i) =>
-    setTasks(tasks.filter((_, idx) => idx !== i));
+  const PASS_THRESHOLD = 50;
+  const MIN_ATTENDANCE = 75;
 
-  const filtered = tasks.filter((t) =>
-    filter === "all" ? true : filter === "active" ? !t.completed : t.completed
-  );
+  // 1. Add computed fields using .map()
+  const withAverage = students.map(s => {
+    const total = s.math + s.science + s.english;
+    const average = Number((total / 3).toFixed(1));
+    const passed = s.math >= PASS_THRESHOLD && s.science >= PASS_THRESHOLD && s.english >= PASS_THRESHOLD;
+    const eligible = passed && s.attendance >= MIN_ATTENDANCE;
+    return { ...s, average, passed, eligible };
+  });
 
-  return (
-    <div style={{ fontFamily: "system-ui", padding: 20, maxWidth: 400 }}>
-      <h1 style={{ color: "#e2e8f0", marginBottom: 4 }}>Task Manager</h1>
-      <p style={{ color: "#64748b", fontSize: 12, marginBottom: 16 }}>
-        {tasks.filter(t => !t.completed).length} tasks remaining
-      </p>
-      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && addTask()}
-          placeholder="Add a task..."
-          style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid #334155", background: "#1e1e2e", color: "#e2e8f0", outline: "none" }}
-        />
-        <button onClick={addTask} style={{ padding: "8px 16px", borderRadius: 6, background: "#7c3aed", color: "#fff", border: "none", cursor: "pointer", fontWeight: 600 }}>
-          Add
-        </button>
-      </div>
-      <div style={{ display: "flex", gap: 6, marginBottom: 16 }}>
-        {["all", "active", "completed"].map((f) => (
-          <button key={f} onClick={() => setFilter(f)} style={{ padding: "5px 12px", borderRadius: 6, border: "none", cursor: "pointer", background: filter === f ? "#7c3aed" : "#1e1e2e", color: filter === f ? "#fff" : "#64748b", fontSize: 12, textTransform: "capitalize" }}>
-            {f}
-          </button>
-        ))}
-      </div>
-      {filtered.map((task, i) => (
-        <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "#1e1e2e", borderRadius: 6, marginBottom: 8 }}>
-          <span style={{ flex: 1, color: "#e2e8f0", textDecoration: task.completed ? "line-through" : "none", opacity: task.completed ? 0.45 : 1, fontSize: 14 }}>
-            {task.text}
-          </span>
-          <button onClick={() => toggle(i)} style={{ padding: "4px 8px", borderRadius: 4, background: task.completed ? "#14532d" : "#1e293b", color: task.completed ? "#86efac" : "#64748b", border: "none", cursor: "pointer" }}>✓</button>
-          <button onClick={() => remove(i)} style={{ padding: "4px 8px", borderRadius: 4, background: "#1e1e2e", color: "#f87171", border: "none", cursor: "pointer" }}>✗</button>
-        </div>
-      ))}
-    </div>
-  );
-}`,
+  // 2. Find topper using .reduce()
+  const topper = withAverage.reduce((best, s) => s.average > best.average ? s : best);
+
+  // 3. Subject averages using .reduce()
+  const mathAvg = Number((students.reduce((sum, s) => sum + s.math, 0) / students.length).toFixed(1));
+  const scienceAvg = Number((students.reduce((sum, s) => sum + s.science, 0) / students.length).toFixed(1));
+  const englishAvg = Number((students.reduce((sum, s) => sum + s.english, 0) / students.length).toFixed(1));
+
+  // 4. Pass/Fail count using .filter()
+  const passedCount = withAverage.filter(s => s.passed).length;
+  const failedCount = withAverage.length - passedCount;
+
+  // 5. Low attendance using .filter()
+  const lowAttendance = withAverage.filter(s => s.attendance < MIN_ATTENDANCE);
+
+  // 6. Rank students using .sort()
+  const ranked = [...withAverage].sort((a, b) => b.average - a.average);
+
+  // Output
+  console.log("========================================");
+  console.log("    STUDENT PERFORMANCE ANALYSIS");
+  console.log("========================================\\n");
+
+  console.log("--- Ranked Students ---");
+  ranked.forEach((s, i) => {
+    const status = s.passed ? "PASS" : "FAIL";
+    const elig = s.eligible ? "ELIGIBLE" : "NOT ELIGIBLE";
+    console.log(\`#\${i + 1} \${s.name} | Avg: \${s.average}% | \${status} | Attendance: \${s.attendance}% | \${elig}\`);
+  });
+
+  console.log(\`\\n--- Class Topper ---\`);
+  console.log(\`\${topper.name} with \${topper.average}% average\`);
+
+  console.log(\`\\n--- Subject Averages ---\`);
+  console.log(\`Math: \${mathAvg}% | Science: \${scienceAvg}% | English: \${englishAvg}%\`);
+
+  console.log(\`\\n--- Pass/Fail Ratio ---\`);
+  console.log(\`Passed: \${passedCount} | Failed: \${failedCount} | Pass Rate: \${((passedCount / students.length) * 100).toFixed(0)}%\`);
+
+  console.log(\`\\n--- Low Attendance Warning (<\${MIN_ATTENDANCE}%) ---\`);
+  if (lowAttendance.length === 0) {
+    console.log("All students meet attendance requirements.");
+  } else {
+    lowAttendance.forEach(s => {
+      console.log(\`Warning: \${s.name} - \${s.attendance}% attendance\`);
+    });
+  }
+};
+
+analyzeStudents();`,
     tests: [
-      { id: "pt-1", description: "Should have an input to add tasks", check: (c) => /<input/.test(c) },
-      { id: "pt-2", description: "Should use useState for tasks array", check: (c) => /useState\s*\(\s*\[/.test(c) },
-      { id: "pt-3", description: "Should render tasks using .map()", check: (c) => /\.map\s*\(/.test(c) },
-      { id: "pt-4", description: "Tasks should have 'completed' property", check: (c) => /completed/.test(c) },
-      { id: "pt-5", description: "Should be able to toggle task completion", check: (c) => /completed\s*:\s*!/.test(c) },
-      { id: "pt-6", description: "Should be able to delete tasks", check: (c) => /\.filter\s*\(/.test(c) },
-      { id: "pt-7", description: "Should have All, Active, Completed filters", check: (c) => c.includes("all") && c.includes("active") && c.includes("completed") },
-      { id: "pt-8", description: "Should show remaining task count", check: (c) => /\.length/.test(c) },
+      { id: "pa-1", description: "Should define a students array with objects", check: "code => /const\\s+students\\s*=\\s*\\[/.test(code)" },
+      { id: "pa-2", description: "Should use .map() to add computed fields", check: "code => /\\.map\\s*\\(/.test(code)" },
+      { id: "pa-3", description: "Should use .reduce() to find topper or calculate sums", check: "code => /\\.reduce\\s*\\(/.test(code)" },
+      { id: "pa-4", description: "Should use .filter() for pass/fail or attendance", check: "code => /\\.filter\\s*\\(/.test(code)" },
+      { id: "pa-5", description: "Should use .sort() to rank students", check: "code => /\\.sort\\s*\\(/.test(code)" },
+      { id: "pa-6", description: "Should use spread operator to copy array before sort", check: "code => /\\[\\s*\\.\\.\\./.test(code)" },
+      { id: "pa-7", description: "Should use template literals for output", check: "code => /console\\.log\\s*\\(\\s*\`/.test(code)" },
+      { id: "pa-8", description: "Should use conditional logic (ternary or if)", check: "code => /\\?.*:/g.test(code) || /if\\s*\\(/g.test(code)" },
     ],
     steps: [],
   },
   {
     id: "proj-02",
-    slug: "weather-dashboard",
-    title: "Weather Dashboard",
+    slug: "secure-password-generator",
+    title: "Secure Password Generator",
     difficulty: "Intermediate",
-    description: "Build a weather dashboard that displays mock weather data with search, temperature unit toggle, and a 5-day forecast view.",
-    tags: ["Mock Data", "Conditional Rendering", "Toggle", "Mapping"],
-    solutionCode: `function App() {
-  const [search, setSearch] = useState("");
-  const [city, setCity] = useState("Mumbai");
-  const [unit, setUnit] = useState("C");
-
-  const weatherData = {
-    Mumbai: { temp: 32, condition: "Sunny", emoji: "☀️", humidity: 70 },
-    London: { temp: 15, condition: "Rainy", emoji: "🌧️", humidity: 85 },
-    Tokyo: { temp: 22, condition: "Cloudy", emoji: "☁️", humidity: 60 },
-  };
-
-  const forecastData = [
-    { day: "Mon", high: 33, low: 25, condition: "Sunny", emoji: "☀️" },
-    { day: "Tue", high: 34, low: 26, condition: "Sunny", emoji: "☀️" },
-    { day: "Wed", high: 31, low: 24, condition: "Cloudy", emoji: "☁️" },
-    { day: "Thu", high: 29, low: 23, condition: "Rainy", emoji: "🌧️" },
-    { day: "Fri", high: 30, low: 24, condition: "Partly Cloudy", emoji: "⛅" },
+    description: "Build a password generator that creates multiple passwords from different configurations (strong, medium, simple). It must use character sets, enforce constraints, guarantee at least one number/symbol when enabled, and shuffle using the Fisher-Yates algorithm. Learn string manipulation, Math.random, array splicing, and algorithm implementation.",
+    tags: ["Math.random", "Fisher-Yates Shuffle", "String Manipulation", "Array Splice", "Validation"],
+    hint: "Build charset by concatenating strings based on options. Pick required chars first, fill the rest, insert required chars at random positions with .splice(), then Fisher-Yates shuffle the entire array. Finally .join('') it.",
+    starterCode: `// Task: Build a Secure Password Generator\n\n// 1. Define CHARSETS object: { lower, upper, numbers, symbols }\n\n// 2. Create generatePassword(length, options) function\n//    options: { useSymbols: true/false, useNumbers: true/false }\n\n// 3. Build charset string by concatenating based on options\n\n// 4. Pick 1 required char from each enabled type (number, symbol)\n\n// 5. Fill remaining length with random chars from charset\n\n// 6. Insert required chars at random positions using .splice()\n\n// 7. Implement Fisher-Yates shuffle on the full array\n\n// 8. Return .join('') result\n\n// 9. Create 3 configs (strong/medium/simple) and generate 3 passwords each`,
+    solutionCode: `const initPasswordGenerator = () => {
+  const configs = [
+    { length: 16, useSymbols: true, useNumbers: true, count: 3, label: "Strong (16 chars, all types)" },
+    { length: 12, useSymbols: false, useNumbers: true, count: 3, label: "Medium (12 chars, no symbols)" },
+    { length: 8, useSymbols: false, useNumbers: false, count: 3, label: "Simple (8 chars, letters only)" }
   ];
 
-  const convertTemp = (temp) => (unit === "C" ? temp : Math.round((temp * 9) / 5 + 32));
-
-  const handleSearch = () => {
-    if (search.trim()) {
-      setCity(search.trim());
-      setSearch("");
-    }
+  const CHARSETS = {
+    lower: "abcdefghijklmnopqrstuvwxyz",
+    upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    numbers: "0123456789",
+    symbols: "!@#$%^&*()_+~\`|}{[]:;?><,./-="
   };
 
-  const current = weatherData[city];
+  const generatePassword = (length, options) => {
+    let charset = CHARSETS.lower + CHARSETS.upper;
+    let requiredChars = [];
 
-  return (
-    <div style={{ fontFamily: "system-ui", padding: 20, maxWidth: 500, background: "#0f172a", color: "#e2e8f0" }}>
-      <h1 style={{ marginBottom: 16 }}>Weather Dashboard</h1>
-      <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search city (Mumbai, London, Tokyo)..."
-          style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid #334155", background: "#1e293b", color: "#fff" }}
-        />
-        <button onClick={handleSearch} style={{ padding: "8px 16px", borderRadius: 6, background: "#3b82f6", color: "#fff", border: "none", cursor: "pointer" }}>
-          Search
-        </button>
-        <button onClick={() => setUnit(unit === "C" ? "F" : "C")} style={{ padding: "8px 16px", borderRadius: 6, background: "#10b981", color: "#fff", border: "none", cursor: "pointer" }}>
-          °{unit}
-        </button>
-      </div>
+    if (options.useNumbers) {
+      charset += CHARSETS.numbers;
+      requiredChars.push(CHARSETS.numbers[Math.floor(Math.random() * CHARSETS.numbers.length)]);
+    }
+    if (options.useSymbols) {
+      charset += CHARSETS.symbols;
+      requiredChars.push(CHARSETS.symbols[Math.floor(Math.random() * CHARSETS.symbols.length)]);
+    }
 
-      {current ? (
-        <div style={{ padding: 20, background: "#1e293b", borderRadius: 8, marginBottom: 20, textAlign: "center" }}>
-          <h2>{city} {current.emoji}</h2>
-          <p style={{ fontSize: 48, margin: "10px 0", fontWeight: "bold" }}>{convertTemp(current.temp)}°{unit}</p>
-          <p style={{ color: "#94a3b8" }}>{current.condition} • Humidity: {current.humidity}%</p>
-        </div>
-      ) : (
-        <p style={{ color: "#f87171", textAlign: "center", padding: 20, background: "#1e293b", borderRadius: 8 }}>City not found</p>
-      )}
+    if (length < requiredChars.length) {
+      console.error("Error: Password length too short for required character types.");
+      return null;
+    }
 
-      <h3 style={{ marginBottom: 12 }}>5-Day Forecast</h3>
-      <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 10 }}>
-        {forecastData.map((day, i) => (
-          <div key={i} style={{ padding: 12, background: i === 0 ? "#3b82f6" : "#1e293b", borderRadius: 8, minWidth: 80, textAlign: "center", flex: 1 }}>
-            <p style={{ fontWeight: "bold", margin: "0 0 8px 0" }}>{day.day}</p>
-            <p style={{ fontSize: 24, margin: "0 0 8px 0" }}>{day.emoji}</p>
-            <p style={{ fontSize: 14, margin: 0 }}>H: {convertTemp(day.high)}°</p>
-            <p style={{ fontSize: 14, margin: 0, color: i === 0 ? "#e0e7ff" : "#94a3b8" }}>L: {convertTemp(day.low)}°</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}`,
+    let passwordArray = [];
+    for (let i = 0; i < length - requiredChars.length; i++) {
+      passwordArray.push(charset[Math.floor(Math.random() * charset.length)]);
+    }
+
+    requiredChars.forEach(char => {
+      const randomIndex = Math.floor(Math.random() * (passwordArray.length + 1));
+      passwordArray.splice(randomIndex, 0, char);
+    });
+
+    // Fisher-Yates Shuffle
+    for (let i = passwordArray.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [passwordArray[i], passwordArray[j]] = [passwordArray[j], passwordArray[i]];
+    }
+
+    return passwordArray.join("");
+  };
+
+  configs.forEach(config => {
+    console.log(\`\\n[ \${config.label} ]\`);
+    console.log("-".repeat(42));
+    for (let i = 0; i < config.count; i++) {
+      const pwd = generatePassword(config.length, config);
+      if (pwd) {
+        const strength = pwd.length >= 16 && config.useSymbols ? "STRONG" : pwd.length >= 12 ? "MEDIUM" : "WEAK";
+        console.log(\`  [\${i + 1}] \${pwd}  (\${strength})\`);
+      }
+    }
+  });
+
+  const totalGenerated = configs.reduce((sum, c) => sum + c.count, 0);
+  console.log("\\n" + "=".repeat(42));
+  console.log(\`Generated \${totalGenerated} passwords across 3 configurations.\`);
+};
+
+initPasswordGenerator();`,
     tests: [
-      { id: "pw-1", description: "Should have mock weather data with at least 3 cities", check: (c) => (c.match(/temp\s*:/g) || []).length >= 3 },
-      { id: "pw-2", description: "Should have a search input", check: (c) => /<input/.test(c) },
-      { id: "pw-3", description: "Should display temperature", check: (c) => /convertTemp/.test(c) || /temp/.test(c) },
-      { id: "pw-4", description: "Should handle city not found case", check: (c) => /not found/i.test(c) },
-      { id: "pw-5", description: "Should have unit state (C or F)", check: (c) => /useState\s*\(\s*["']C["']\s*\)/.test(c) },
-      { id: "pw-6", description: "Should convert C to F", check: (c) => (/9\s*\/\s*5/.test(c) || /1\.8/.test(c)) && /\+\s*32/.test(c) },
-      { id: "pw-7", description: "Should display the unit symbol", check: (c) => /°/.test(c) },
-      { id: "pw-8", description: "Should have 5 days of forecast data", check: (c) => (c.match(/day:\s*["']/g) || []).length >= 5 },
-      { id: "pw-9", description: "Each forecast day should have high and low temp", check: (c) => /high/.test(c) && /low/.test(c) },
-      { id: "pw-10", description: "Should render forecast using .map()", check: (c) => /\.map\s*\(/.test(c) },
+      { id: "pc-1", description: "Should define CHARSETS object with lower, upper, numbers, symbols", check: "code => /CHARSETS/.test(code) && /lower/.test(code) && /symbols/.test(code)" },
+      { id: "pc-2", description: "Should use Math.random and Math.floor to pick chars", check: "code => /Math\\.random/.test(code) && /Math\\.floor/.test(code)" },
+      { id: "pc-3", description: "Should implement Fisher-Yates shuffle algorithm", check: "code => /passwordArray\\.length\\s*-\\s*1/.test(code) && /\\[passwordArray\\[i\\],\\s*passwordArray\\[j\\]\\]\\s*=\\s*\\[passwordArray\\[j\\],\\s*passwordArray\\[i\\]\\]/.test(code)" },
+      { id: "pc-4", description: "Should use .splice() to insert required characters", check: "code => /\\.splice\\s*\\(/.test(code)" },
+      { id: "pc-5", description: "Should have input validation (length check)", check: "code => /length\\s*<\\s*requiredChars/.test(code) || /length\\s*<\\s*\\d/.test(code)" },
+      { id: "pc-6", description: "Should join array into final string password", check: "code => /\\.join\\s*\\(\\s*['\"]['\"]\\s*\\)/.test(code)" },
+      { id: "pc-7", description: "Should use .forEach() to iterate over configs", check: "code => /configs\\.forEach/.test(code) || /\\.forEach\\s*\\(\\s*config/.test(code)" },
+      { id: "pc-8", description: "Should use .reduce() to count total passwords", check: "code => /\\.reduce\\s*\\(/.test(code)" },
     ],
     steps: [],
   },
   {
     id: "proj-03",
-    slug: "markdown-notes",
-    title: "Markdown Notes App",
+    slug: "library-management-system",
+    title: "Library Management System",
     difficulty: "Advanced",
-    description: "Build a notes app with markdown-style text formatting, localStorage persistence, search, and delete functionality.",
-    tags: ["localStorage", "String Processing", "Search", "Persistence"],
-    solutionCode: `function App() {
-  const [notes, setNotes] = useState([]);
-  const [content, setContent] = useState("");
-  const [search, setSearch] = useState("");
+    description: "Build a full OOP-based library system with Book, Member, and Library classes. Support book issuance with validation (max limit per member type, duplicate issue prevention), returns, availability checks, genre filtering, and a transaction log. Demonstrate with 7 books and 3 members. Learn classes, encapsulation, method chaining, and complex state management.",
+    tags: ["Classes", "OOP", "Encapsulation", "Method Chaining", "Array Methods", "State Management"],
+    hint: "Book class tracks isIssued/issuedTo. Member class tracks issuedBooks array and maxBooks based on type. Library class holds all arrays and methods. In issueBook(), validate everything before mutating state. Use return this for chaining in addBook/registerMember.",
+    starterCode: `// Task: Build a Library Management System\n\n// 1. Create Book class\n//    Props: id, title, author, genre, year, isIssued, issuedTo\n//    Method: getInfo() returns formatted string\n\n// 2. Create Member class\n//    Props: id, name, type ("student"/"faculty"), maxBooks, issuedBooks[]\n//    Method: canIssue() checks if under limit\n\n// 3. Create Library class\n//    Props: name, books[], members[], transactions[]\n//    Methods: addBook(), registerMember(), issueBook(), returnBook(),\n//            getAvailableBooks(), getBooksByGenre(), getStats()\n\n// 4. issueBook(bookId, memberId) must validate:\n//    - Book exists and is not already issued\n//    - Member exists and hasn't reached maxBooks\n//    - Then update book status, member's issuedBooks, and transactions log\n\n// 5. returnBook(bookId) must:\n//    - Remove bookId from member's issuedBooks using .filter()\n//    - Reset book's issued status\n//    - Add to transactions log\n\n// 6. Add 7 books, 3 members, run issue/return operations, log results`,
+    solutionCode: `class Book {
+  constructor(id, title, author, genre, year) {
+    this.id = id;
+    this.title = title;
+    this.author = author;
+    this.genre = genre;
+    this.year = year;
+    this.isIssued = false;
+    this.issuedTo = null;
+  }
 
-  // Load notes on mount
-  useEffect(() => {
-    const saved = localStorage.getItem("markdown-notes");
-    if (saved) {
-      try { setNotes(JSON.parse(saved)); } catch(e) {}
+  getInfo() {
+    const status = this.isIssued ? "Issued to " + this.issuedTo : "Available";
+    return "[" + this.id + "] \\"" + this.title + "\\" by " + this.author + " (" + this.year + ") - " + status;
+  }
+}
+
+class Member {
+  constructor(id, name, type) {
+    this.id = id;
+    this.name = name;
+    this.type = type;
+    this.maxBooks = type === "faculty" ? 5 : 3;
+    this.issuedBooks = [];
+  }
+
+  canIssue() {
+    return this.issuedBooks.length < this.maxBooks;
+  }
+}
+
+class Library {
+  constructor(name) {
+    this.name = name;
+    this.books = [];
+    this.members = [];
+    this.transactions = [];
+  }
+
+  addBook(book) {
+    this.books.push(book);
+    return this;
+  }
+
+  registerMember(member) {
+    this.members.push(member);
+    return this;
+  }
+
+  findBookById(id) {
+    return this.books.find(b => b.id === id);
+  }
+
+  findMemberById(id) {
+    return this.members.find(m => m.id === id);
+  }
+
+  issueBook(bookId, memberId) {
+    const book = this.findBookById(bookId);
+    const member = this.findMemberById(memberId);
+
+    if (!book) return { success: false, msg: "Book #" + bookId + " not found." };
+    if (!member) return { success: false, msg: "Member #" + memberId + " not found." };
+    if (book.isIssued) return { success: false, msg: "\\"" + book.title + "\\" is already issued." };
+    if (!member.canIssue()) return { success: false, msg: member.name + " has reached max limit (" + member.maxBooks + ")." };
+
+    book.isIssued = true;
+    book.issuedTo = member.name;
+    member.issuedBooks.push(book.id);
+    this.transactions.push({ type: "issue", bookId: bookId, memberId: memberId, date: "2025-01-15" });
+
+    return { success: true, msg: "Issued \\"" + book.title + "\\" to " + member.name };
+  }
+
+  returnBook(bookId) {
+    const book = this.findBookById(bookId);
+    if (!book) return { success: false, msg: "Book #" + bookId + " not found." };
+    if (!book.isIssued) return { success: false, msg: "\\"" + book.title + "\\" is not issued." };
+
+    const member = this.members.find(m => m.issuedBooks.includes(bookId));
+    if (member) {
+      member.issuedBooks = member.issuedBooks.filter(id => id !== bookId);
     }
-  }, []);
 
-  // Save notes whenever they change
-  useEffect(() => {
-    localStorage.setItem("markdown-notes", JSON.stringify(notes));
-  }, [notes]);
+    book.isIssued = false;
+    book.issuedTo = null;
+    this.transactions.push({ type: "return", bookId: bookId, date: "2025-01-15" });
 
-  const parseMarkdown = (text) => {
-    let html = text.replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
-    html = html.replace(/\\*(.*?)\\*/g, '<em>$1</em>');
-    return { __html: html };
-  };
+    return { success: true, msg: "Returned \\"" + book.title + "\\"" };
+  }
 
-  const saveNote = () => {
-    if (!content.trim()) return;
-    const newNote = {
-      id: Date.now(),
-      content: content.trim(),
-      createdAt: new Date().toLocaleDateString()
+  getAvailableBooks() {
+    return this.books.filter(b => !b.isIssued);
+  }
+
+  getBooksByGenre(genre) {
+    return this.books.filter(b => b.genre.toLowerCase() === genre.toLowerCase());
+  }
+
+  getStats() {
+    const available = this.getAvailableBooks().length;
+    const issued = this.books.length - available;
+    const genres = [...new Set(this.books.map(b => b.genre))];
+    return {
+      total: this.books.length,
+      available: available,
+      issued: issued,
+      genres: genres,
+      members: this.members.length,
+      transactions: this.transactions.length
     };
-    setNotes([...notes, newNote]);
-    setContent("");
-  };
+  }
+}
 
-  const deleteNote = (id) => {
-    setNotes(notes.filter(n => n.id !== id));
-  };
+// --- Demo ---
+const runDemo = () => {
+  const lib = new Library("Central JS Library");
 
-  const filteredNotes = notes.filter(n =>
-    n.content.toLowerCase().includes(search.toLowerCase())
-  );
+  lib.addBook(new Book("B001", "Eloquent JavaScript", "Marijn Haverbeke", "Programming", 2018));
+  lib.addBook(new Book("B002", "You Don't Know JS", "Kyle Simpson", "Programming", 2015));
+  lib.addBook(new Book("B003", "Clean Code", "Robert C. Martin", "Engineering", 2008));
+  lib.addBook(new Book("B004", "The Pragmatic Programmer", "Andrew Hunt", "Engineering", 2019));
+  lib.addBook(new Book("B005", "Design Patterns", "Gang of Four", "Programming", 1994));
+  lib.addBook(new Book("B006", "JS: The Good Parts", "Douglas Crockford", "Programming", 2008));
+  lib.addBook(new Book("B007", "Refactoring", "Martin Fowler", "Engineering", 2018));
 
-  return (
-    <div style={{ fontFamily: "system-ui", padding: 20, maxWidth: 500, margin: "0 auto", background: "#0f172a", color: "#e2e8f0", minHeight: "100vh" }}>
-      <h1 style={{ marginBottom: 16 }}>Markdown Notes</h1>
+  lib.registerMember(new Member("M001", "Arjun", "student"));
+  lib.registerMember(new Member("M002", "Dr. Sharma", "faculty"));
+  lib.registerMember(new Member("M003", "Priya", "student"));
 
-      <input
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        placeholder="Search notes..."
-        style={{ width: "100%", padding: 10, borderRadius: 6, marginBottom: 16, background: "#1e293b", color: "#fff", border: "1px solid #334155", boxSizing: "border-box" }}
-      />
+  console.log("=== ISSUING BOOKS ===\\n");
+  const ops = [
+    lib.issueBook("B001", "M001"),
+    lib.issueBook("B002", "M001"),
+    lib.issueBook("B003", "M001"),
+    lib.issueBook("B004", "M002"),
+    lib.issueBook("B005", "M002"),
+    lib.issueBook("B001", "M003"),
+    lib.issueBook("B006", "M001"),
+  ];
+  ops.forEach(op => {
+    console.log("  [" + (op.success ? "OK" : "X") + "] " + op.msg);
+  });
 
-      <textarea
-        value={content}
-        onChange={(e) => setContent(e.target.value)}
-        placeholder="Type your note here... use **bold** and *italic*"
-        style={{ width: "100%", height: 100, padding: 10, borderRadius: 6, background: "#1e293b", color: "#e2e8f0", border: "1px solid #334155", boxSizing: "border-box", marginBottom: 8, resize: "vertical" }}
-      />
-      
-      <button onClick={saveNote} style={{ padding: "8px 16px", background: "#8b5cf6", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", marginBottom: 24, fontWeight: "bold", width: "100%" }}>
-        Save Note
-      </button>
+  console.log("\\n=== RETURNING BOOK ===\\n");
+  const ret = lib.returnBook("B001");
+  console.log("  [" + (ret.success ? "OK" : "X") + "] " + ret.msg);
 
-      <div>
-        {filteredNotes.length === 0 ? (
-          <p style={{ color: "#94a3b8", textAlign: "center", padding: 20 }}>No notes found</p>
-        ) : (
-          filteredNotes.map(note => (
-            <div key={note.id} style={{ background: "#1e293b", padding: 16, borderRadius: 8, marginBottom: 12, position: "relative", border: "1px solid #334155" }}>
-              <p style={{ fontSize: 12, color: "#94a3b8", marginBottom: 8, borderBottom: "1px solid #334155", paddingBottom: 4 }}>
-                {note.createdAt}
-              </p>
-              <div 
-                style={{ lineHeight: "1.5" }}
-                dangerouslySetInnerHTML={parseMarkdown(note.content)} 
-              />
-              <button onClick={() => deleteNote(note.id)} style={{ position: "absolute", top: 12, right: 12, background: "transparent", color: "#f87171", border: "none", cursor: "pointer", fontSize: 16, padding: 4 }}>
-                ✗
-              </button>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
-  );
-}`,
+  console.log("\\n=== RE-ISSUE AFTER RETURN ===\\n");
+  const reissue = lib.issueBook("B001", "M003");
+  console.log("  [" + (reissue.success ? "OK" : "X") + "] " + reissue.msg);
+
+  console.log("\\n=== AVAILABLE BOOKS ===\\n");
+  lib.getAvailableBooks().forEach(b => console.log("  " + b.getInfo()));
+
+  console.log("\\n=== BOOKS: PROGRAMMING ===\\n");
+  lib.getBooksByGenre("Programming").forEach(b => console.log("  " + b.getInfo()));
+
+  console.log("\\n=== TRANSACTION LOG ===\\n");
+  lib.transactions.forEach((t, i) => {
+    console.log("  " + (i + 1) + ". " + t.type.toUpperCase() + " Book#" + t.bookId + " on " + t.date);
+  });
+
+  console.log("\\n=== LIBRARY STATS ===\\n");
+  const s = lib.getStats();
+  console.log("  Total Books: " + s.total);
+  console.log("  Available: " + s.available + " | Issued: " + s.issued);
+  console.log("  Genres: " + s.genres.join(", "));
+  console.log("  Members: " + s.members);
+  console.log("  Transactions: " + s.transactions);
+};
+
+runDemo();`,
     tests: [
-      { id: "pm-1", description: "Should have a textarea for input", check: (c) => /<textarea/.test(c) },
-      { id: "pm-2", description: "Should have a markdown parsing function", check: (c) => /replace\s*\(/.test(c) && /<strong|em>/.test(c) },
-      { id: "pm-3", description: "Should handle **bold** markdown", check: (c) => /\*\*/.test(c) },
-      { id: "pm-4", description: "Should use dangerouslySetInnerHTML", check: (c) => /dangerouslySetInnerHTML/.test(c) },
-      { id: "pm-5", description: "Should use useEffect for loading and saving to localStorage", check: (c) => /useEffect\s*\(/.test(c) && /localStorage/.test(c) },
-      { id: "pm-6", description: "Should save and load notes from localStorage", check: (c) => /localStorage\.setItem/.test(c) && /localStorage\.getItem/.test(c) },
-      { id: "pm-7", description: "Each note should have id and createdAt", check: (c) => /id:/.test(c) && /createdAt/.test(c) },
-      { id: "pm-8", description: "Should have search state", check: (c) => /useState/.test(c) && /search/i.test(c) },
-      { id: "pm-9", description: "Should filter notes based on search query", check: (c) => /\.filter\s*\(/.test(c) && /toLowerCase/.test(c) },
-      { id: "pm-10", description: "Should have a delete function", check: (c) => /\.filter\s*\(\s*[a-zA-Z0-9_]+\s*=>\s*[a-zA-Z0-9_]+\.id\s*!==/.test(c) },
-      { id: "pm-11", description: "Should handle empty search results", check: (c) => /no notes/i.test(c) || /not found/i.test(c) },
+      { id: "pl-1", description: "Should define a Book class", check: "code => /class\\s+Book\\s*\\{/.test(code)" },
+      { id: "pl-2", description: "Should define a Member class", check: "code => /class\\s+Member\\s*\\{/.test(code)" },
+      { id: "pl-3", description: "Should define a Library class", check: "code => /class\\s+Library\\s*\\{/.test(code)" },
+      { id: "pl-4", description: "Book should have isIssued property initialized to false", check: "code => /this\\.isIssued\\s*=\\s*false/.test(code)" },
+      { id: "pl-5", description: "Should use .find() to locate books or members by id", check: "code => /\\.find\\s*\\(\\s*\\w+\\s*=>/.test(code)" },
+      { id: "pl-6", description: "Should use .filter() to get available books or remove from issuedBooks", check: "code => /\\.filter\\s*\\(/.test(code)" },
+      { id: "pl-7", description: "Should use .push() to add items to arrays", check: "code => /\\.push\\s*\\(/.test(code)" },
+      { id: "pl-8", description: "Should use .includes() to check if member has a book", check: "code => /\\.includes\\s*\\(/.test(code)" },
+      { id: "pl-9", description: "Should use .map() with Set to get unique genres", check: "code => /new\\s+Set/.test(code) && /\\.map\\s*\\(/.test(code)" },
+      { id: "pl-10", description: "Should return 'this' for method chaining", check: "code => /return\\s+this;/.test(code)" },
+      { id: "pl-11", description: "Should have conditional validation in issueBook", check: "code => /if\\s*\\(!book\\)/.test(code) || /if\\s*\\(book\\.isIssued\\)/.test(code)" },
+      { id: "pl-12", description: "Should use .forEach() to log operations or books", check: "code => /\\.forEach\\s*\\(/.test(code)" },
     ],
     steps: [],
   }

@@ -59,7 +59,7 @@ const Navbar = () => {
           {/* Action Buttons (Desktop) - Updated to Yellow/Orange Gradient and Glow */}
           <div className="hidden md:flex items-center space-x-4">
             <Link
-              href="/get-started"
+              href="/learn"
               className="bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-400 hover:to-orange-500 transition-all duration-200 active:scale-[0.97] text-white px-5 py-2.5 rounded-md text-sm font-semibold shadow-lg shadow-orange-950/40 shadow-[0_0_15px_rgba(249,115,22,0.3)] hover:shadow-[0_0_20px_rgba(249,115,22,0.5)] outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030303] focus-visible:ring-orange-500"
             >
               Get Started
@@ -103,15 +103,9 @@ const Navbar = () => {
               </li>
             ))}
             <li className="pt-4 flex flex-col gap-3 px-3">
-              <Link
-                href="/signin"
-                className="w-full text-center border border-gray-700 text-gray-300 hover:text-white hover:bg-gray-800 px-4 py-2 rounded-md font-medium"
-              >
-                Sign in
-              </Link>
               {/* Mobile "Get Started" Button updated to Yellow/Orange Gradient */}
               <Link
-                href="/get-started"
+                href="/learn"
                 className="w-full text-center bg-gradient-to-r from-yellow-500 to-orange-600 hover:from-yellow-400 hover:to-orange-500 text-white px-4 py-2 rounded-md font-medium shadow-lg shadow-orange-950/20"
               >
                 Get Started

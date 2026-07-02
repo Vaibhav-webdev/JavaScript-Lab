@@ -66,46 +66,48 @@ export default function LearnPage() {
   return (
     <div className="min-h-screen bg-[#050508] text-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-800/40">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600/8 via-transparent to-purple-600/8" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-purple-600/10 rounded-full blur-[120px]" />
+      <section className="relative overflow-hidden border-b border-zinc-800/40">
+        <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-transparent to-orange-500/10" />
 
-      <div className="relative max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-16">
+        {/* Top Center Glowing Orb: Orange/Amber blur */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-500/10 rounded-full blur-[120px]" />
 
-        {/* Go Back Button */}
-        <div className="flex justify-start mb-8">
-          <button
-            onClick={() => router.back()}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/70 px-4 py-2 text-sm font-medium text-slate-300 transition-all duration-200 hover:border-purple-500 hover:bg-slate-800 hover:text-white active:scale-95"
-          >
-            <ArrowLeft size={18} />
-            Go Back
-          </button>
-        </div>
+        <div className="relative max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-16">
 
-        {/* Hero Content */}
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 mb-5">
-            <GraduationCapIcon size={14} className="text-purple-400" />
-            <span className="text-purple-300 text-xs font-semibold">
-              Interactive Learning Platform
-            </span>
+          {/* Go Back Button */}
+          <div className="flex justify-start mb-8">
+            <button
+              onClick={() => router.push("/")}
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-lg border border-yellow-900 bg-gradient-to-r from-yellow-500/10 to-orange-500/10 px-4 py-2 text-sm font-medium text-zinc-400 transition-all duration-200 hover:border-orange-500 hover:from-yellow-500/10 hover:to-orange-500/10 hover:text-white hover:shadow-[0_0_20px_rgba(249,115,22,0.2)] active:scale-95"
+            >
+              <ArrowLeft size={18} className="text-orange-400 transition-colors group-hover:text-yellow-400" />
+              <span className="text-gray-300">Go Back</span>
+            </button>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-3">
-            Learn{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
-              Next.js
-            </span>
-          </h1>
+          {/* Hero Content */}
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 mb-5">
+              <GraduationCapIcon size={14} className="text-orange-400" />
+              <span className="text-orange-300 text-xs font-semibold">
+                Interactive Learning Platform
+              </span>
+            </div>
 
-          <p className="text-slate-400 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
-            Master Next.js through interactive lessons, debug real-world bugs,
-            and build hands-on mini projects — all in your browser.
-          </p>
+            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-3">
+              Learn{" "}
+              <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+                Next.js
+              </span>
+            </h1>
+
+            <p className="text-slate-400 text-sm md:text-base max-w-xl mx-auto leading-relaxed">
+              Master Next.js through interactive lessons, debug real-world bugs,
+              and build hands-on mini projects — all in your browser.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-10 md:py-14 space-y-14 md:space-y-20">
         {/* LEARNING PHASE */}
@@ -113,7 +115,7 @@ export default function LearnPage() {
           <SectionHeader
             icon={BookOpen}
             title="Learning Phase"
-            subtitle="14 comprehensive topics covering every aspect of Next.js"
+            subtitle="39 comprehensive topics covering every aspect of Next.js"
             headingId="learning-heading"
           />
           <motion.div
@@ -129,25 +131,28 @@ export default function LearnPage() {
                 <motion.div key={topic.id} variants={item}>
                   <Link
                     href={`/learn/${topic.slug}`}
-                    className="group block rounded-xl border border-slate-800/50 bg-white/[0.02] hover:bg-white/[0.04] hover:border-purple-500/30 transition-all duration-300 overflow-hidden"
+                    className="group block rounded-xl border border-yellow-900/30 bg-orange-300/2 hover:bg-yellow-300/4 hover:border-orange-500 transition-all duration-300 overflow-hidden"
                   >
                     <div className="p-4">
                       <div className="flex items-start justify-between mb-3">
-                        <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600/15 to-purple-600/15 border border-purple-500/15 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                          <Icon size={17} className="text-purple-400" />
+                        {/* Fixed: Changed purple border to orange/20 and purple icon to yellow-400 */}
+                        <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-yellow-500/15 to-orange-500/15 border border-orange-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                          <Icon size={17} className="text-yellow-400" />
                         </div>
-                        <span className="text-slate-700 text-[10px] font-bold">
-                          {topic.id.replace(/^\D+/g, "") || "1"}/14
+
+                        {/* Muted counter text that fits perfectly in a dark theme */}
+                        <span className="text-zinc-500 text-[10px] font-bold tracking-wider">
+                          {topic.id.replace(/^\D+/g, "") || "1"}/39
                         </span>
                       </div>
-                      <h3 className="text-[13px] font-semibold text-white group-hover:text-purple-300 transition-colors leading-snug mb-1.5">
+                      <h3 className="text-[13px] font-semibold text-white group-hover:text-yellow-400 transition-colors leading-snug mb-1.5">
                         {topic.title}
                       </h3>
                       <p className="text-slate-500 text-[11px] leading-relaxed line-clamp-2">
                         {topic.overview}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1 px-4 py-2 border-t border-slate-800/30 text-slate-600 group-hover:text-purple-400 transition-colors">
+                    <div className="flex items-center gap-1 px-4 py-2 border-t border-slate-800/30 text-slate-600 group-hover:text-yellow-500 transition-colors">
                       <span className="text-[10px] font-semibold">
                         {topic.learnings?.length || 0} concepts
                       </span>
@@ -184,7 +189,7 @@ export default function LearnPage() {
                 <motion.div key={bug.id} variants={item}>
                   <Link
                     href={`/learn/${bug.slug}`}
-                    className="group block rounded-xl border border-slate-800/50 bg-white/[0.02] hover:bg-white/[0.04] hover:border-red-500/30 transition-all duration-300 overflow-hidden"
+                    className="group block rounded-xl border border-red-800/10 bg-orange-300/2 hover:bg-red-300/4 hover:border-red-500/30 transition-all duration-300 overflow-hidden"
                   >
                     <div className="p-4">
                       <div className="flex items-start justify-between mb-3">
@@ -254,7 +259,7 @@ export default function LearnPage() {
                 <motion.div key={proj.id} variants={item}>
                   <Link
                     href={`/learn/${proj.slug}`}
-                    className="group block rounded-xl border border-slate-800/50 bg-white/[0.02] hover:bg-white/[0.04] hover:border-emerald-500/30 transition-all duration-300 overflow-hidden"
+                    className="group block rounded-xl border border-slate-800/50 bg-white/[0.02] hover:bg-emerald-300/4 hover:border-emerald-500/30 transition-all duration-300 overflow-hidden"
                   >
                     <div className="p-5">
                       <div className="flex items-start justify-between mb-3">
@@ -328,14 +333,8 @@ export default function LearnPage() {
 function SectionHeader({ icon: Icon, title, subtitle, headingId }) {
   return (
     <div className="flex items-start gap-3 mb-6">
-      <div
-        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border border-white/5"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(139,92,246,0.15), rgba(96,165,250,0.15))",
-        }}
-      >
-        <Icon size={20} className="text-purple-400" />
+      <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border border-orange-500/20 bg-gradient-to-br from-yellow-500/15 to-orange-500/15 shadow-[0_0_15px_rgba(249,115,22,0.05)]">
+        <Icon size={20} className="text-orange-400" />
       </div>
       <div>
         <h2 id={headingId} className="text-lg md:text-xl font-bold text-white">

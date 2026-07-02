@@ -2,173 +2,138 @@
 
 import { useMemo } from "react";
 
-// ── Iframe base styles ─────────────────────────────────────────────────────────
 const IFRAME_STYLES = `
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: #0d0d0d;
     color: #e2e8f0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    padding: 20px;
+    font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    padding: 24px;
     min-height: 100vh;
   }
-  .error-box {
-    color: #f87171;
-    background: rgba(239,68,68,0.10);
-    border: 1px solid rgba(239,68,68,0.35);
-    border-radius: 8px;
-    padding: 16px;
-    font-size: 12px;
-    font-family: monospace;
-    white-space: pre-wrap;
-    word-break: break-word;
-    line-height: 1.6;
+  .output-container { display: flex; flex-direction: column; gap: 12px; }
+  .log-line {
+    font-size: 14px; line-height: 1.6; color: #e2e8f0;
+    padding: 12px 16px; background: #141414;
+    border: 1px solid #1e293b; border-radius: 8px;
+    word-break: break-word; white-space: pre-wrap;
+  }
+  .log-line.error { color: #f87171; background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.3); }
+  .log-line.warn { color: #fbbf24; background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); }
+  .log-label {
+    color: #64748b; margin-right: 12px; font-size: 11px;
+    font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;
   }
   .idle-msg {
-    color: #334155;
-    text-align: center;
-    margin-top: 60px;
-    font-family: monospace;
-    font-size: 12px;
-    line-height: 2;
+    color: #334155; text-align: center; margin-top: 60px;
+    font-family: monospace; font-size: 13px; line-height: 2;
   }
 `;
 
-/**
- * Strips Next.js / module-specific syntax so raw JSX can execute in a
- * vanilla Babel + React CDN iframe environment.
- */
 function cleanCode(raw) {
   if (!raw || !raw.trim()) return "";
   let c = raw;
-
-  // 1. Remove `import ... from '...'`
   c = c.replace(/import\s+[\s\S]*?from\s*['"`][^'"`]*['"`]\s*;?\n?/gi, "");
-  
-  // 2. Remove bare side-effect imports
   c = c.replace(/import\s*['"`][^'"`]*['"`]\s*;?\n?/gi, "");
-  
-  // 3. Remove `export default`
   c = c.replace(/export\s+default\s+/g, "");
-  
-  // 4. Remove named exports from line starts
   c = c.replace(/^\s*export\s+(?!default)/gm, "");
-  
   return c.trim();
 }
 
-/**
- * Builds a complete self-contained HTML document
- */
 function buildSrcdoc(rawCode) {
   const cleaned = cleanCode(rawCode);
   const safe = cleaned.replace(/<\/script>/gi, "<\\/script>");
 
-  // FIX: Removed backslashes from ${IFRAME_STYLES} and ${safe} below
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>${IFRAME_STYLES}</style>
 </head>
 <body>
   <div id="root">
-    <p class="idle-msg">⏳ Click <b>Check</b> to compile &amp; preview your code.</p>
+    <p class="idle-msg">⏳ Click <b>Check</b> to run your JavaScript code securely.</p>
   </div>
 
-  <script id="jsx-src" type="text/plain">${safe}</script>
+  <script id="js-src" type="text/plain">${safe}</script>
 
   <script>
-    window.addEventListener('DOMContentLoaded', function () {
-      var rootEl  = document.getElementById('root');
-      var rawCode = document.getElementById('jsx-src').textContent.trim();
+    (function() {
+      var rootEl = document.getElementById('root');
+      var rawCode = document.getElementById('js-src').textContent.trim();
 
       if (!rawCode) return;
 
-      try {
-        // Forcing Babel to use 'classic' runtime to prevent injected imports
-        var transpiled = Babel.transform(rawCode, {
-          presets: [
-            ['react', { runtime: 'classic' }]
-          ],
-          filename: 'component.jsx',
-        }).code;
+      rootEl.innerHTML = '';
+      var outputEl = document.createElement('div');
+      outputEl.className = 'output-container';
+      rootEl.appendChild(outputEl);
 
-        // Execute in a sandboxed scope
-        var runner = new Function(
-          'React',
-          'ReactDOM',
-          [
-            'const {',
-            '  useState, useEffect, useReducer, useRef, useMemo,',
-            '  useCallback, useContext, createContext, useId, useTransition,',
-            '  useLayoutEffect, useImperativeHandle, forwardRef,',
-            '} = React;',
-            '',
-            transpiled,
-            '',
-            'if (typeof Home      !== "undefined") return Home;',
-            'if (typeof Page      !== "undefined") return Page;',
-            'if (typeof App       !== "undefined") return App;',
-            'if (typeof Component !== "undefined") return Component;',
-            'if (typeof Counter   !== "undefined") return Counter;',
-            'if (typeof Timer     !== "undefined") return Timer;',
-            'if (typeof TodoApp   !== "undefined") return TodoApp;',
-            'if (typeof TodoList  !== "undefined") return TodoList;',
-            'if (typeof Form      !== "undefined") return Form;',
-            'if (typeof Card      !== "undefined") return Card;',
-            'if (typeof Modal     !== "undefined") return Modal;',
-            'if (typeof Navbar    !== "undefined") return Navbar;',
-            'if (typeof Dashboard !== "undefined") return Dashboard;',
-            'if (typeof Profile   !== "undefined") return Profile;',
-            'if (typeof Layout    !== "undefined") return Layout;',
-            '',
-            'return null;',
-          ].join('\\n')
-        );
+      var workerCode = [
+        'self.fetch=function(){throw new Error("Blocked")};',
+        'self.XMLHttpRequest=function(){throw new Error("Blocked")};',
+        'self.WebSocket=function(){throw new Error("Blocked")};',
+        'self.importScripts=function(){throw new Error("Blocked")};',
+        'self.onmessage=function(e){',
+        '  try{',
+        '    function f(a){if(a===null)return"null";if(a===undefined)return"undefined";if(typeof a==="object"){try{return JSON.stringify(a,null,2)}catch(e){return String(a)}}return String(a)}',
+        '    console.log=function(){self.postMessage({t:"log",a:[].slice.call(arguments).map(f)})};',
+        '    console.error=function(){self.postMessage({t:"error",a:[].slice.call(arguments).map(f)})};',
+        '    console.warn=function(){self.postMessage({t:"warn",a:[].slice.call(arguments).map(f)})};',
+        '    new Function(e.data)();',
+        '    self.postMessage({t:"done"});',
+        '  }catch(err){',
+        '    self.postMessage({t:"error",a:["\\ud83d\\udc1b "+(err.message||err)]});',
+        '  }',
+        '};'
+      ].join('\\n');
 
-        var Comp = runner(React, ReactDOM);
+      var blob = new Blob([workerCode], { type: 'application/javascript' });
+      var url = URL.createObjectURL(blob);
+      var w = new Worker(url);
 
-        // Render
-        if (Comp) {
-          var root = ReactDOM.createRoot(rootEl);
-          root.render(React.createElement(Comp));
-        } else {
-          rootEl.innerHTML =
-            '<div class="error-box"><b>⚠ No renderable component found</b>\\n\\n' +
-            'Component function ka naam Home, Page, App, ya Component hona chahiye.\\n' +
-            '"export default function Home() {...}" pattern use karo.</div>';
+      w.onmessage = function(e) {
+        var m = e.data;
+        if (m.t === 'done') {
+          w.terminate();
+          URL.revokeObjectURL(url);
+          return;
         }
+        var d = document.createElement('div');
+        d.className = 'log-line' + (m.t === 'error' ? ' error' : m.t === 'warn' ? ' warn' : '');
+        var lbl = m.t === 'error' ? 'Error' : m.t === 'warn' ? 'Warn' : 'Log';
+        var txt = m.a.join(' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        d.innerHTML = '<span class="log-label">' + lbl + '</span>' + txt;
+        outputEl.appendChild(d);
+      };
 
-      } catch (err) {
-        rootEl.innerHTML =
-          '<div class="error-box"><b>🐛 Compilation / Runtime Error:</b>\\n\\n' +
-          String(err.message || err) + '</div>';
-      }
-    });
+      w.onerror = function(err) {
+        var d = document.createElement('div');
+        d.className = 'log-line error';
+        d.innerHTML = '<span class="log-label">Error</span>' + (err.message || 'Unknown error');
+        outputEl.appendChild(d);
+        w.terminate();
+        URL.revokeObjectURL(url);
+      };
+
+      w.postMessage(rawCode);
+    })();
   </script>
 </body>
 </html>`;
 }
 
-// ── PreviewPanel Component ─────────────────────────────────────────────────────
 export default function PreviewPanel({ code, refreshKey }) {
-  // Rebuild the srcdoc dynamically when editor code changes
+  const srcdoc = useMemo(() => buildSrcdoc(code ?? ""), [code, refreshKey]);
 
-  const srcdoc = useMemo(() => buildSrcdoc(code ?? ""), [code]);
-
+  // ✅ CRITICAL FIX: key on the OUTER div forces complete remount
   return (
-    <div className="relative w-full h-full bg-black overflow-hidden">
+    <div key={refreshKey} className="relative w-full h-full bg-black overflow-hidden">
       <iframe
-        key={refreshKey}
         srcDoc={srcdoc}
-        sandbox="allow-scripts allow-same-origin"
-        title="Component Preview"
+        sandbox="allow-scripts"
+        title="Secure JS Sandbox"
         className="w-full h-full border-0"
         style={{ background: "#000" }}
       />

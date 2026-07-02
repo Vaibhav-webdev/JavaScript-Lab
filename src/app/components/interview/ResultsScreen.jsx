@@ -30,7 +30,7 @@ export default function ResultsScreen({ results, onReset }) {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-[#06060f] overflow-hidden px-4 py-12">
+    <div className="relative min-h-screen flex items-center justify-center bg-[#0f0c06] overflow-hidden px-4 py-12">
       {/* Ambient glow */}
       <div
         aria-hidden
@@ -40,7 +40,7 @@ export default function ResultsScreen({ results, onReset }) {
           className="w-[480px] h-[480px] rounded-full opacity-20"
           style={{
             background:
-              "radial-gradient(ellipse at center, #7c3aed 0%, #3b82f6 50%, transparent 72%)",
+              "radial-gradient(ellipse at center, #fbbf24 0%, #f97316 50%, transparent 72%)", // Updated colors
             filter: "blur(80px)",
           }}
         />
@@ -53,7 +53,7 @@ export default function ResultsScreen({ results, onReset }) {
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.05 }}
           className="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-6
-            bg-gradient-to-br from-amber-500/25 to-purple-600/25
+            bg-gradient-to-br from-yellow-500/25 to-orange-600/25
             border border-amber-500/30"
         >
           <Trophy size={34} className="text-amber-400" />
@@ -77,11 +77,11 @@ export default function ResultsScreen({ results, onReset }) {
           className="text-slate-400 text-base mb-8"
         >
           You solved{" "}
-          <span className="text-white font-semibold">{solvedCount}/3</span>{" "}
+          <span className="text-yellow-300 font-semibold">{solvedCount}/3</span>{" "}
           challenges in{" "}
-          <span className="text-purple-300 font-semibold">{formatTime(timeUsed)}</span>{" "}
+          <span className="text-green-400 font-semibold">{formatTime(timeUsed)}</span>{" "}
           of{" "}
-          <span className="text-slate-300">{formatTime(totalTime)}</span>
+          <span className="text-white">{formatTime(totalTime)}</span>
         </motion.p>
 
         {/* Question result cards */}
@@ -102,7 +102,7 @@ export default function ResultsScreen({ results, onReset }) {
                 key={q.id}
                 variants={cardVariants}
                 className="flex items-center justify-between text-left
-                  bg-[#0e0e22] border border-slate-800/60 rounded-xl px-5 py-4"
+                  bg-yellow-300/10 border border-yellow-800/40 rounded-xl px-5 py-4"
               >
                 {/* Left: index + title + meta */}
                 <div className="flex-1 min-w-0">
@@ -162,10 +162,10 @@ export default function ResultsScreen({ results, onReset }) {
           <button
             onClick={onReset}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm text-white
-              bg-gradient-to-r from-purple-600 to-blue-600
-              hover:from-purple-500 hover:to-blue-500
+              bg-gradient-to-r from-yellow-600 to-orange-600
+              hover:from-yellow-500 hover:to-orange-500
               transition-all duration-200 active:scale-[0.97]
-              shadow-lg shadow-purple-900/30"
+              shadow-lg shadow-yellow-900/30 cursor-pointer"
           >
             <RotateCcw size={15} />
             Try again

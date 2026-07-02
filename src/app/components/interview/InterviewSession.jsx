@@ -23,7 +23,7 @@ const CodeEditor = dynamic(() => import("./CodeEditor"), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center h-full bg-[#0d0d1f]">
-      <div className="w-5 h-5 border-2 border-purple-500/40 border-t-purple-500 rounded-full animate-spin" />
+      <div className="w-5 h-5 border-2 border-yellow-500/40 border-t-yellow-500 rounded-full animate-spin" />
     </div>
   ),
 });
@@ -112,13 +112,22 @@ export default function InterviewSession({
   const [testResults, setTestResults] = useState(undefined);
   const allPassed = Array.isArray(testResults) && testResults.every(Boolean);
 
+  // ── REFS TO FIX STALE CLOSURE BUG ──
+  // Ye refs hamesha latest values ko hold karenge
+  const questionRef = useRef(question);
+  const codeRef = useRef(code);
+
+  // Sync refs with latest values on every render
+  questionRef.current = question;
+  codeRef.current = code;
+
   // ── CUSTOM RESIZE STATES & REF ──
   const containerRef = useRef(null);
   const [leftWidth, setLeftWidth] = useState(50);
   const [leftTopHeight, setLeftTopHeight] = useState(42);
   const [rightTopHeight, setRightTopHeight] = useState(55);
   const [isDragging, setIsDragging] = useState(false);
-  
+
   // ── MOBILE TAB STATE ──
   const [activeTab, setActiveTab] = useState("editor");
 
@@ -127,32 +136,38 @@ export default function InterviewSession({
     setPreviewCode(question.buggyCode);
     setPreviewKey((k) => k + 1);
     setTestResults(undefined);
-    // Auto-switch to editor when question changes on mobile
     setActiveTab("editor");
   }, [currentIdx, question.buggyCode]);
 
-  const handleCheck = useCallback(() => {
+  // ── FIXED: Using refs to always get fresh values ──
+  function handleCheck() {
+    // Ye function har render pe fresh banta hai
+    // Toh `question` aur `code` HAMESHA current hain
     const results = question.tests.map((t) => {
       try {
         return t.check(code);
-      } catch {
+      } catch (err) {
+        console.error("Test execution error:", err);
         return false;
       }
     });
+
     setTestResults(results);
     setPreviewCode(code);
     setPreviewKey((k) => k + 1);
-  }, [code, question.tests]);
+  }
 
+  // ── FIXED: Same pattern for handleNext ──
   const handleNext = useCallback(() => {
-    recordResult(question.id, { solved: true });
+    recordResult(questionRef.current.id, { solved: true });
     onNext();
-  }, [question.id, recordResult, onNext]);
+  }, [recordResult, onNext]);
 
+  // ── FIXED: Same pattern for handleSkip ──
   const handleSkip = useCallback(() => {
-    recordResult(question.id, { solved: false, skipped: true });
+    recordResult(questionRef.current.id, { solved: false, skipped: true });
     onSkip();
-  }, [question.id, recordResult, onSkip]);
+  }, [recordResult, onSkip]);
 
   // ── UNIVERSAL DRAG HANDLER (Mouse + Touch for iPad) ──
   const createDragHandler = (type) => (e) => {
@@ -199,7 +214,6 @@ export default function InterviewSession({
   };
 
   return (
-    // 'h-[100dvh]' is crucial for mobile to avoid the browser URL bar hiding the bottom tabs
     <div className="flex flex-col h-[100dvh] bg-[#050505] overflow-hidden select-none">
       {/* ── Top Bar ── */}
       <TopBar
@@ -214,26 +228,24 @@ export default function InterviewSession({
       />
 
       {/* ── Main Workspace Area ── */}
-      <div 
-        ref={containerRef} 
+      <div
+        ref={containerRef}
         className="flex-1 min-h-0 relative flex flex-row overflow-hidden"
       >
         {isDragging && (
           <div className="absolute inset-0 z-40 bg-transparent cursor-grabbing" />
         )}
 
-        {/* ─────────────────── LEFT COLUMN (Question & Editor) ─────────────────── */}
-        <div 
-          className={`flex-col h-full min-w-0 ${
-            activeTab === 'question' || activeTab === 'editor' ? 'flex w-full' : 'hidden'
-          } md:flex md:w-[var(--desktop-width)]`}
+        {/* ─────────────────── LEFT COLUMN ─────────────────── */}
+        <div
+          className={`flex-col h-full min-w-0 ${activeTab === 'question' || activeTab === 'editor' ? 'flex w-full' : 'hidden'
+            } md:flex md:w-[var(--desktop-width)]`}
           style={{ "--desktop-width": `${leftWidth}%` }}
         >
           {/* Question Info Panel */}
-          <div 
-            className={`border-b border-gray-800/60 overflow-hidden flex-shrink-0 ${
-              activeTab === 'question' ? 'flex h-full' : 'hidden'
-            } md:block md:h-[var(--desktop-left-top)]`}
+          <div
+            className={`border-b border-gray-800/60 overflow-hidden flex-shrink-0 ${activeTab === 'question' ? 'flex h-full' : 'hidden'
+              } md:block md:h-[var(--desktop-left-top)]`}
             style={{ "--desktop-left-top": `${leftTopHeight}%` }}
           >
             <AnimatePresence mode="wait">
@@ -250,29 +262,28 @@ export default function InterviewSession({
             </AnimatePresence>
           </div>
 
-          {/* Vertical drag handle (Left Column - Desktop Only) */}
+          {/* Vertical drag handle (Left Column) */}
           <div
             onMouseDown={createDragHandler("leftVertical")}
             onTouchStart={createDragHandler("leftVertical")}
-            className="hidden md:flex h-[4px] w-full bg-slate-800/80 hover:bg-purple-600/60 active:bg-purple-500 transition-colors duration-150 cursor-row-resize items-center justify-center relative group z-50 flex-shrink-0"
+            className="hidden md:flex h-[4px] w-full bg-slate-800/80 hover:bg-yellow-600/60 active:bg-yellow-500 transition-colors duration-150 cursor-row-resize items-center justify-center relative group z-50 flex-shrink-0"
           >
-            <div className="absolute z-50 rounded-full flex flex-row gap-[4px] px-2.5 py-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-purple-600/40 shadow-xl">
+            <div className="absolute z-50 rounded-full flex flex-row gap-[4px] px-2.5 py-[5px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a2e] border border-yellow-600/40 shadow-xl">
               {[0, 1, 2, 3].map((i) => (
-                <span key={i} className="block w-[3px] h-[3px] rounded-full bg-purple-400/90" />
+                <span key={i} className="block w-[3px] h-[3px] rounded-full bg-yellow-400/90" />
               ))}
             </div>
           </div>
 
           {/* Code Editor Panel */}
-          <div className={`flex-1 min-h-0 flex-col border-r border-slate-800/60 ${
-            activeTab === 'editor' ? 'flex' : 'hidden'
-          } md:flex`}>
+          <div className={`flex-1 min-h-0 flex-col border-r border-slate-800/60 ${activeTab === 'editor' ? 'flex' : 'hidden'
+            } md:flex`}>
             <div className="flex items-center justify-between px-4 py-1.5 bg-black border-b border-slate-800/50 flex-shrink-0">
               <span className="text-slate-600 text-[10px] font-semibold tracking-widest uppercase">
                 Editor
               </span>
               <span className="text-slate-700 text-[10px] font-mono">
-                JavaScript · JSX
+                JavaScript
               </span>
             </div>
             <div className="flex-1 min-h-0">
@@ -281,7 +292,7 @@ export default function InterviewSession({
           </div>
         </div>
 
-        {/* ─────────────────── MAIN HORIZONTAL HANDLE (Desktop Only) ─────────────────── */}
+        {/* ─────────────────── MAIN HORIZONTAL HANDLE ─────────────────── */}
         <div
           onMouseDown={createDragHandler("horizontal")}
           onTouchStart={createDragHandler("horizontal")}
@@ -294,17 +305,15 @@ export default function InterviewSession({
           </div>
         </div>
 
-        {/* ─────────────────── RIGHT COLUMN (Preview & Tests) ─────────────────── */}
-        <div 
-          className={`flex-col h-full min-w-0 flex-1 ${
-            activeTab === 'preview' || activeTab === 'tests' ? 'flex w-full' : 'hidden'
-          } md:flex`}
+        {/* ─────────────────── RIGHT COLUMN ─────────────────── */}
+        <div
+          className={`flex-col h-full min-w-0 flex-1 ${activeTab === 'preview' || activeTab === 'tests' ? 'flex w-full' : 'hidden'
+            } md:flex`}
         >
           {/* Preview Panel */}
-          <div 
-            className={`flex-col overflow-hidden flex-shrink-0 ${
-              activeTab === 'preview' ? 'flex h-full' : 'hidden'
-            } md:flex md:h-[var(--desktop-right-top)]`}
+          <div
+            className={`flex-col overflow-hidden flex-shrink-0 ${activeTab === 'preview' ? 'flex h-full' : 'hidden'
+              } md:flex md:h-[var(--desktop-right-top)]`}
             style={{ "--desktop-right-top": `${rightTopHeight}%` }}
           >
             <div className="flex items-center justify-between px-4 py-3 bg-[#141414] border-b border-slate-800/50 flex-shrink-0">
@@ -323,7 +332,7 @@ export default function InterviewSession({
             </div>
           </div>
 
-          {/* Vertical drag handle (Right Column - Desktop Only) */}
+          {/* Vertical drag handle (Right Column) */}
           <div
             onMouseDown={createDragHandler("rightVertical")}
             onTouchStart={createDragHandler("rightVertical")}
@@ -337,9 +346,8 @@ export default function InterviewSession({
           </div>
 
           {/* Test Panel */}
-          <div className={`flex-1 min-h-0 ${
-            activeTab === 'tests' ? 'block' : 'hidden'
-          } md:block`}>
+          <div className={`flex-1 min-h-0 ${activeTab === 'tests' ? 'block' : 'hidden'
+            } md:block`}>
             <TestPanel
               tests={question.tests}
               results={testResults}
@@ -354,29 +362,29 @@ export default function InterviewSession({
 
       {/* ─────────────────── MOBILE BOTTOM TAB BAR ─────────────────── */}
       <div className="md:hidden flex items-center justify-around bg-[#080808] border-t border-slate-800/70 p-2 pb-safe z-30 flex-shrink-0">
-        <button 
-          onClick={() => setActiveTab('question')} 
+        <button
+          onClick={() => setActiveTab('question')}
           className={`flex flex-col items-center gap-1 p-2 w-16 rounded-lg transition-colors ${activeTab === 'question' ? 'text-purple-400 bg-purple-500/15' : 'text-slate-500 hover:text-slate-300'}`}
         >
           <AlignLeft size={20} />
           <span className="text-[10px] font-semibold">Task</span>
         </button>
-        <button 
-          onClick={() => setActiveTab('editor')} 
+        <button
+          onClick={() => setActiveTab('editor')}
           className={`flex flex-col items-center gap-1 p-2 w-16 rounded-lg transition-colors ${activeTab === 'editor' ? 'text-purple-400 bg-purple-500/15' : 'text-slate-500 hover:text-slate-300'}`}
         >
           <Code size={20} />
           <span className="text-[10px] font-semibold">Code</span>
         </button>
-        <button 
-          onClick={() => setActiveTab('preview')} 
+        <button
+          onClick={() => setActiveTab('preview')}
           className={`flex flex-col items-center gap-1 p-2 w-16 rounded-lg transition-colors ${activeTab === 'preview' ? 'text-purple-400 bg-purple-500/15' : 'text-slate-500 hover:text-slate-300'}`}
         >
           <LayoutTemplate size={20} />
           <span className="text-[10px] font-semibold">Preview</span>
         </button>
-        <button 
-          onClick={() => setActiveTab('tests')} 
+        <button
+          onClick={() => setActiveTab('tests')}
           className={`flex flex-col items-center gap-1 p-2 w-16 rounded-lg transition-colors ${activeTab === 'tests' ? 'text-purple-400 bg-purple-500/15' : 'text-slate-500 hover:text-slate-300'}`}
         >
           <CheckCircle2 size={20} />
@@ -387,7 +395,6 @@ export default function InterviewSession({
   );
 }
 
-// ── Top Bar Component ──────────────────────────────────────────────────────────
 function TopBar({
   questions,
   currentIdx,
@@ -404,54 +411,73 @@ function TopBar({
   const diff = DIFFICULTY_STYLES[currentQ.difficulty] || { bg: 'bg-gray-500/10', text: 'text-gray-400', border: 'border-gray-500/20', dot: 'bg-gray-400', label: 'Unknown' };
 
   return (
-    // Fixed layout for mobile avoiding awkward heights causing overflow
-    <div className="h-[60px] md:h-[65px] flex-shrink-0 flex items-center justify-between px-4 md:px-8 bg-[#0a0a0a] border-b border-slate-800/70 backdrop-blur-sm z-20">
-      <div className="flex items-center gap-2 md:gap-3">
-        <div className="flex items-center gap-1 md:gap-1.5 overflow-x-auto no-scrollbar">
+    <div className="h-[65px] md:h-[70px] flex-shrink-0 flex items-center justify-between px-4 md:px-8 bg-[#0a0a0a] border-b border-slate-800/70 backdrop-blur-sm z-20 gap-4">
+
+      {/* LEFT SECTION */}
+      <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="flex items-center gap-1.5 md:gap-2 py-1.5">
           {questions.map((_, i) => (
             <button
               key={i}
               aria-label={`Question ${i + 1}`}
-              className={`min-w-6 w-6 h-6 md:w-7 md:h-7 flex items-center justify-center rounded-full text-[10px] md:text-xs font-bold border transition-all duration-300
-                ${
-                  i === currentIdx
-                    ? "bg-purple-600 border-purple-500 text-white scale-110 shadow-lg shadow-purple-900/50"
-                    : i < currentIdx
-                    ? "bg-slate-700 border-slate-600 text-slate-300"
-                    : "bg-transparent border-slate-700 text-slate-500"
+              className={`min-w-[26px] w-[26px] h-[26px] md:min-w-[30px] md:w-[30px] md:h-[30px] flex items-center justify-center rounded-full text-[11px] md:text-xs font-bold border transition-all duration-300 flex-shrink-0
+                ${i === currentIdx
+                  ? "bg-orange-500 border-amber-400 text-white scale-110 shadow-md shadow-orange-500/20"
+                  : i < currentIdx
+                    ? "bg-slate-800 border-slate-700 text-slate-300"
+                    : "bg-transparent border-slate-800 text-slate-600"
                 }`}
             >
               {i + 1}
             </button>
           ))}
         </div>
-        <span className="text-slate-500 text-[10px] md:text-sm hidden sm:block whitespace-nowrap">
+
+        <span className="text-slate-500 text-xs hidden md:block whitespace-nowrap font-medium ml-1">
           Challenge {currentIdx + 1} of {questions.length}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 md:gap-3">
+      {/* RIGHT SECTION */}
+      <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
         <span className={`hidden lg:inline-flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-full border ${diff.bg} ${diff.text} ${diff.border}`}>
           <span className={`w-1.5 h-1.5 rounded-full ${diff.dot}`} />
           {diff.label}
         </span>
 
-        <span className="text-slate-600 text-xs hidden sm:block">
+        <span className="text-slate-500 text-xs hidden sm:block font-medium">
           {Math.floor(currentQ.timeLimit / 60)} min
         </span>
 
-        <div className={`flex items-center gap-1.5 px-2 py-1 md:px-3 md:py-1.5 rounded-lg font-mono font-bold text-xs md:text-sm border transition-all duration-500 ${isDanger ? "bg-red-500/15 border-red-500/40 text-red-400 animate-pulse" : isWarning ? "bg-amber-500/15 border-amber-500/40 text-amber-400" : "bg-slate-800/60 border-slate-700/50 text-slate-200"}`}>
-          <Clock size={13} />
+        <div className={`flex items-center gap-1.5 px-2.5 py-1 md:px-3 md:py-1.5 rounded-lg font-mono font-bold text-xs md:text-sm border transition-all duration-500 
+          ${isDanger
+            ? "bg-red-500/10 border-red-500/30 text-red-400 animate-pulse"
+            : isWarning
+              ? "bg-amber-500/10 border-amber-500/30 text-amber-400"
+              : "bg-slate-900 border-slate-800 text-slate-300"
+          }`}
+        >
+          <Clock size={14} />
           {formatTime(timeLeft)}
         </div>
 
         {allPassed ? (
-          <button onClick={onNext} className="flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white transition-all duration-150 active:scale-95">
-            {isLastQuestion ? (<><Flag size={12} /> <span className="hidden sm:inline">Finish</span></>) : (<><span className="hidden sm:inline">Next</span> <ChevronRight size={12} /></>)}
+          <button
+            onClick={onNext}
+            className="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white transition-all duration-150 active:scale-95 shadow-sm shadow-orange-600/20"
+          >
+            {isLastQuestion ? (
+              <><Flag size={13} /> <span>Finish</span></>
+            ) : (
+              <><span>Next</span> <ChevronRight size={13} /></>
+            )}
           </button>
         ) : (
-          <button onClick={onSkip} className="flex items-center gap-1 px-2 md:px-3 py-1.5 text-[10px] md:text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200 border border-slate-700/50 hover:border-slate-600 transition-all duration-150 active:scale-95">
-            <SkipForward size={13} /> <span className="hidden sm:inline">Skip</span>
+          <button
+            onClick={onSkip}
+            className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-400 hover:text-slate-200 border border-slate-800 hover:border-slate-700 bg-slate-900/50 transition-all duration-150 active:scale-95"
+          >
+            <SkipForward size={13} /> <span className="hidden sm:inline ml-0.5">Skip</span>
           </button>
         )}
       </div>
