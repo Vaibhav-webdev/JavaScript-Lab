@@ -1,8 +1,63 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Privacy Policy - Native Crush',
-  description: 'Privacy Policy for Native Crush',
+  title: "Privacy Policy | ScriptCrush",
+
+  description:
+    "Read the Privacy Policy of ScriptCrush. Learn how we handle your information, cookies, third-party services, security, and your privacy while using our interactive JavaScript learning platform.",
+
+  keywords: [
+    "ScriptCrush Privacy Policy",
+    "JavaScript Learning Platform",
+    "Privacy Policy",
+    "Data Protection",
+    "Cookies",
+    "User Privacy",
+    "Online Coding Platform",
+    "JavaScript Tutorials",
+  ],
+
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+
+  openGraph: {
+    title: "Privacy Policy | ScriptCrush",
+
+    description:
+      "Read the official Privacy Policy for ScriptCrush, the interactive JavaScript learning platform.",
+
+    url: "https://scriptcrush.vercel.app/privacy-policy",
+
+    siteName: "ScriptCrush",
+
+    type: "article",
+
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "ScriptCrush Privacy Policy",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Privacy Policy | ScriptCrush",
+
+    description:
+      "Learn how ScriptCrush protects your privacy while you learn JavaScript.",
+
+    images: ["/og-image.png"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const PrivacyPolicy = () => {
@@ -19,44 +74,204 @@ const PrivacyPolicy = () => {
         <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2 tracking-tight">Privacy Policy</h1>
         <p className="text-sm text-gray-500 mb-8">Last updated: June 2026</p>
 
-        <div className="space-y-8 border-t border-gray-800 pt-8">
-          <section>
-            <h2 className="text-xl font-semibold text-white mb-3">1. Introduction</h2>
-            <p className="leading-relaxed">
-              Welcome to <strong>Script Crush</strong>. We value your learning experience above all else. This Privacy Policy informs you about our stance on data collection and privacy while using our platform.
+        <div className="space-y-10 border-t border-gray-800 pt-8">
+
+          <section aria-labelledby="introduction">
+            <h2
+              id="introduction"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              1. Introduction
+            </h2>
+
+            <p className="leading-8">
+              Welcome to <strong>ScriptCrush</strong>, an interactive JavaScript
+              learning platform designed to help developers learn by building real
+              projects, solving coding challenges, fixing bugs, practicing interview
+              questions, and experimenting inside an online code editor.
+            </p>
+
+            <p className="leading-8 mt-4">
+              Your privacy is important to us. This Privacy Policy explains what
+              information may be collected while using ScriptCrush, how it is used,
+              and the choices you have regarding your information.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-white mb-3">2. Data Collection</h2>
-            <p className="leading-relaxed text-orange-400 font-medium">
-              We do not collect, store, or process any personal data from our users.
+          <section aria-labelledby="information">
+            <h2
+              id="information"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              2. Information We Collect
+            </h2>
+
+            <p className="leading-8">
+              You can browse most parts of ScriptCrush without creating an account.
+              We do not intentionally collect personal information unless you choose
+              to provide it voluntarily.
             </p>
-            <p className="leading-relaxed mt-2">
-              You can browse, learn, and practice React Native code components freely on this website without needing to create an account or provide any personal information such as names, emails, or phone numbers.
+
+            <p className="leading-8 mt-4">
+              Depending on future features, we may collect information such as:
+            </p>
+
+            <ul className="list-disc pl-6 mt-4 space-y-2 text-gray-400">
+              <li>Name (only if account registration is available)</li>
+              <li>Email address</li>
+              <li>Profile information</li>
+              <li>Learning progress</li>
+              <li>Challenge submissions</li>
+              <li>Interview practice history</li>
+            </ul>
+
+            <p className="leading-8 mt-4">
+              We only collect information necessary to improve your learning
+              experience.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-white mb-3">3. Tracking and Cookies</h2>
-            <p className="leading-relaxed">
-              Native Crush does not use tracking cookies, analytics tools (like Google Analytics), or any background scripts to monitor your behavior or track your session across the internet. Your learning environment is completely private.
+          <section aria-labelledby="usage">
+            <h2
+              id="usage"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              3. How We Use Information
+            </h2>
+
+            <p className="leading-8">
+              Information collected may be used to:
+            </p>
+
+            <ul className="list-disc pl-6 mt-4 space-y-2 text-gray-400">
+              <li>Provide interactive JavaScript learning experiences.</li>
+              <li>Save your coding progress.</li>
+              <li>Improve coding challenges and projects.</li>
+              <li>Enhance platform performance and stability.</li>
+              <li>Respond to support requests.</li>
+              <li>Protect the platform against abuse.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="cookies">
+            <h2
+              id="cookies"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              4. Cookies
+            </h2>
+
+            <p className="leading-8">
+              ScriptCrush may use essential cookies or similar technologies to keep
+              the platform secure, remember preferences, and improve the user
+              experience.
+            </p>
+
+            <p className="leading-8 mt-4">
+              We do not use cookies to sell your personal information.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-white mb-3">4. Third-Party Links</h2>
-            <p className="leading-relaxed">
-              Our website may contain links to official documentation (like React Native or Expo docs). We are not responsible for the privacy practices or content of these external third-party websites.
+          <section aria-labelledby="analytics">
+            <h2
+              id="analytics"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              5. Analytics
+            </h2>
+
+            <p className="leading-8">
+              To improve ScriptCrush, we may use privacy-friendly analytics tools to
+              understand overall platform usage, identify performance issues, and make
+              improvements.
+            </p>
+
+            <p className="leading-8 mt-4">
+              Analytics data is used in aggregate and is not intended to personally
+              identify individual users.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-white mb-3">5. Changes to This Policy</h2>
-            <p className="leading-relaxed">
-              We may update our Privacy Policy from time to time. Any changes will be posted on this page with an updated modification date.
+          <section aria-labelledby="third-party">
+            <h2
+              id="third-party"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              6. Third-Party Services
+            </h2>
+
+            <p className="leading-8">
+              ScriptCrush may link to third-party educational resources including
+              official JavaScript documentation, MDN Web Docs, GitHub repositories,
+              and other trusted developer resources.
+            </p>
+
+            <p className="leading-8 mt-4">
+              We are not responsible for the privacy practices of external websites.
+              Please review their privacy policies before sharing any information.
             </p>
           </section>
+
+          <section aria-labelledby="security">
+            <h2
+              id="security"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              7. Data Security
+            </h2>
+
+            <p className="leading-8">
+              We take reasonable measures to protect information against unauthorized
+              access, misuse, disclosure, or destruction. However, no internet-based
+              service can guarantee absolute security.
+            </p>
+          </section>
+
+          <section aria-labelledby="children">
+            <h2
+              id="children"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              8. Children's Privacy
+            </h2>
+
+            <p className="leading-8">
+              ScriptCrush is intended for learners and developers. If we become aware
+              that personal information has been submitted in violation of applicable
+              laws, we will take appropriate steps to remove that information.
+            </p>
+          </section>
+
+          <section aria-labelledby="changes">
+            <h2
+              id="changes"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              9. Changes to This Privacy Policy
+            </h2>
+
+            <p className="leading-8">
+              We may update this Privacy Policy from time to time as ScriptCrush
+              evolves. The updated version will always be published on this page with
+              the latest revision date.
+            </p>
+          </section>
+
+          <section aria-labelledby="contact">
+            <h2
+              id="contact"
+              className="text-xl font-semibold text-white mb-3"
+            >
+              10. Contact Us
+            </h2>
+
+            <p className="leading-8">
+              If you have any questions regarding this Privacy Policy or how
+              ScriptCrush handles information, please contact us through our Contact
+              page once it becomes available.
+            </p>
+          </section>
+
         </div>
       </div>
     </main>

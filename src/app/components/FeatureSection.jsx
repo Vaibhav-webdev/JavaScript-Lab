@@ -73,7 +73,7 @@ const fadeInUp = {
 
 export default function FeaturesSection() {
     return (
-        <section id='features' className="w-full bg-[#060608] text-white py-20 sm:py-28 relative overflow-hidden">
+        <section id='features' aria-labelledby="features-heading" className="w-full bg-[#060608] text-white py-20 sm:py-28 relative overflow-hidden">
             {/* Background Radial Glow Effect */}
             <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] sm:w-[1000px] h-[350px] sm:h-[500px] bg-orange-600/5 blur-[140px] rounded-full pointer-events-none" />
 
@@ -109,7 +109,7 @@ export default function FeaturesSection() {
                 </motion.div>
 
                 {/* Features Grid - Semantic UL used for better SEO crawler indexing */}
-                <motion.div
+                <motion.ul
                     variants={staggerContainer}
                     initial="hidden"
                     whileInView="visible"
@@ -117,7 +117,7 @@ export default function FeaturesSection() {
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-6xl mx-auto"
                 >
                     {features.map((feature, idx) => (
-                        <motion.div
+                        <motion.li
 
                             key={idx}
 
@@ -151,9 +151,9 @@ export default function FeaturesSection() {
 
                             </p>
 
-                        </motion.div>
+                        </motion.li>
                     ))}
-                </motion.div>
+                </motion.ul>
 
             </div>
         </section>

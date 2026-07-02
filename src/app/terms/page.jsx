@@ -1,8 +1,61 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Terms of Service - Native Crush',
-  description: 'Terms of Service for Native Crush',
+  title: "Terms of Service",
+
+  description:
+    "Read the Terms of Service for ScriptCrush, the interactive JavaScript learning platform. Understand your rights, responsibilities, acceptable use, intellectual property, and platform policies.",
+
+  keywords: [
+    "ScriptCrush Terms",
+    "Terms of Service",
+    "JavaScript Learning Platform",
+    "User Agreement",
+    "Educational Platform",
+    "Coding Platform Terms",
+  ],
+
+  alternates: {
+    canonical: "/terms",
+  },
+
+  openGraph: {
+    title: "Terms of Service | ScriptCrush",
+
+    description:
+      "Official Terms of Service for ScriptCrush.",
+
+    url: "https://scriptcrush.vercel.app/terms",
+
+    siteName: "ScriptCrush",
+
+    type: "article",
+
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "ScriptCrush Terms of Service",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title: "Terms of Service | ScriptCrush",
+
+    description:
+      "Read the official Terms of Service for ScriptCrush.",
+
+    images: ["/og-image.png"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const TermsOfService = () => {
@@ -23,28 +76,28 @@ const TermsOfService = () => {
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">1. Acceptance of Terms</h2>
             <p className="leading-relaxed">
-              By accessing and using <strong>Native Crush</strong>, you agree to comply with and be bound by these Terms of Service. If you do not agree to these terms, please do not use our platform.
+              By accessing and using <strong>ScriptCrush</strong>, you agree to comply with and be bound by these Terms of Service. If you do not agree to these terms, please do not use our platform.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">2. Educational Use Only</h2>
             <p className="leading-relaxed">
-              All materials, code snippets, labs, and tutorials provided on Native Crush are strictly for educational and training purposes. They are designed to help you practice and learn React Native development.
+              All materials, code snippets, labs, and tutorials provided on ScriptCrush are strictly for educational and training purposes. They are designed to help you practice and learn React Native development.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">3. Intellectual Property</h2>
             <p className="leading-relaxed">
-              The layout, design, graphics, and original educational content belong to Native Crush. However, any React Native code you write, experiment with, or build inside our interactive platforms belongs entirely to you.
+              The layout, design, graphics, and original educational content belong to ScriptCrush. However, any React Native code you write, experiment with, or build inside our interactive platforms belongs entirely to you.
             </p>
           </section>
 
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">4. Limitation of Liability</h2>
             <p className="leading-relaxed">
-              Native Crush is provided on an &quot;as-is&quot; basis. We make no guarantees that the tutorials or code practice sessions will always be uninterrupted or error-free. We are not liable for any issues caused in your production environments based on educational practices learned here.
+              ScriptCrush is provided on an &quot;as-is&quot; basis. We make no guarantees that the tutorials or code practice sessions will always be uninterrupted or error-free. We are not liable for any issues caused in your production environments based on educational practices learned here.
             </p>
           </section>
 

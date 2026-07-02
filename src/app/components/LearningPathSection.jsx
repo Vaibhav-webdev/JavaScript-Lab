@@ -455,7 +455,7 @@ export default function LearningPathSection() {
   const activeTopic = nextJsTopics.find(topic => topic.id === activeTopicId);
 
   return (
-    <section id='roadmap' className="w-full bg-[#060608] py-20 px-4 sm:px-6 lg:px-8 flex justify-center">
+    <section id='roadmap' aria-labelledby="roadmap-heading" className="w-full bg-[#060608] py-20 px-4 sm:px-6 lg:px-8 flex justify-center">
       {/* Main Container */}
       <div className="w-full max-w-6xl bg-[#121214] border border-white/[0.04] rounded-3xl p-6 sm:p-10 lg:p-14 flex flex-col lg:flex-row gap-12 lg:gap-16 backdrop-blur-md">
         
