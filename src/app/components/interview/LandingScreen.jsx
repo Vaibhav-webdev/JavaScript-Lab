@@ -59,7 +59,7 @@ export default function LandingScreen({ onStart }) {
         {/* Title */}
         <h1 className="text-4xl sm:text-5xl font-bold text-white mb-3 tracking-tight"
         >
-          Mock Next.js Interview
+          Mock JavaScript Interview
         </h1>
 
         {/* Subtitle */}
