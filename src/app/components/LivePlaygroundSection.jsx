@@ -21,9 +21,8 @@ export default function LivePlayground() {
         const scriptOutput = [
             { text: "$ node index.js", delay: 100, type: "cmd" },
             { text: "Starting data analysis...", delay: 600, type: "log" },
-            { text: "Filtering active users...", delay: 1200, type: "log" },
-            { text: "Result: [ 'Alice', 'Charlie' ]", delay: 1800, type: "success" },
-            { text: "Process exited with code 0", delay: 2000, type: "system" }
+            { text: "Result: [ 'Alice', 'Charlie' ]", delay: 1200, type: "success" },
+            { text: "Process exited with code 0", delay: 1800, type: "system" }
         ];
 
         scriptOutput.forEach((line, index) => {
